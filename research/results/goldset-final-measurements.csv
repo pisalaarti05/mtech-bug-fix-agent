@@ -1,0 +1,31 @@
+fingerprint,repository,preflight_status,preflight_exclusion_reason,no_retrieval_status,no_retrieval_failure_stage,no_retrieval_input_tokens,no_retrieval_output_tokens,no_retrieval_generation_seconds,no_retrieval_run_seconds,no_retrieval_retrieved_chunk_count,retrieval_status,retrieval_failure_stage,retrieval_input_tokens,retrieval_output_tokens,retrieval_generation_seconds,retrieval_run_seconds,retrieval_retrieved_chunk_count
+d57a9b84b7e0e0a5,adafruit/Adafruit_Blinka,verified,,failed,post_replacement_test_setup,1282,280,22.178,27.463,0,failed,post_replacement_test_setup,3072,209,14.065,18.929,3
+4230d3494a74646a,facelessuser/coloraide,verified,,failed,regression_test,593,420,23.119,28.347,0,failed,regression_test,2671,418,24.984,30.295,3
+75a5370543910058,Turbo87/utm,verified,,failed,post_replacement_test_setup,1640,768,42.578,46.991,0,failed,post_replacement_test_setup,1772,768,42.216,46.919,3
+c304ae845892b914,severity1/claude-code-auto-memory,verified,,failed,regression_test,862,679,36.992,41.555,0,failed,regression_test,1254,679,37.091,41.078,1
+ada727b29342f643,tkem/cachetools,verified,,failed,post_replacement_test_setup,591,429,23.57,27.685,0,failed,regression_test,2181,430,24.869,28.921,3
+0c84e45ae788c375,benroeder/conductor,verified,,failed,regression_test,797,259,14.329,19.068,0,failed,regression_test,2579,259,15.993,19.75,3
+17d7d4e46d5fb87b,fabiocaccamo/python-fsutil,verified,,failed,regression_test,268,103,5.531,10.571,0,failed,regression_test,1878,103,6.985,11.268,3
+f39fa3805acc57a4,leapfrogonline/rstr,verified,,failed,post_replacement_test_setup,1054,768,41.948,46.172,0,failed,post_replacement_test_setup,2091,768,42.386,46.297,2
+0638c8604b49432d,maldoinc/wireup,verified,,failed,post_replacement_test_setup,2337,142,8.992,13.426,0,failed,post_replacement_test_setup,3072,533,31.664,36.474,3
+ae6f9c83668deb64,defnull/multipart,verified,,failed,post_replacement_test_setup,3072,768,44.445,48.327,0,failed,post_replacement_test_setup,3072,768,45.341,49.296,0
+2229bf578d0bd979,desgeeko/pdfsyntax,verified,,failed,regression_test,427,225,12.479,16.288,0,failed,regression_test,2678,225,13.996,18.292,3
+8fb47a9f168ce29d,wshobson/agents,verified,,failed,post_replacement_test_setup,1162,768,41.656,46.406,0,failed,post_replacement_test_setup,3072,768,44.614,48.944,3
+6e4e66296f7f4e3a,psf/requests,not_verified,pytest exited with code 2 before the test could run,excluded,,,,,,,excluded,,,,,,
+6cf7ce0860562173,ikegami-yukino/jaconv,verified,,failed,post_replacement_test_setup,1361,768,41.872,46.495,0,failed,post_replacement_test_setup,3072,768,44.45,48.586,3
+196539643abedf5d,patrick-kidger/tinyio,verified,,failed,post_replacement_test_setup,3072,768,44.536,49.474,0,failed,post_replacement_test_setup,3072,768,44.777,49.3,3
+d0c977c89fd10608,terryyin/lizard,verified,,failed,post_replacement_test_setup,1884,33,3.602,7.809,0,failed,post_replacement_test_setup,3072,768,44.948,49.695,3
+327ccfcf29deb3e4,bastikr/boolean.py,verified,,passed,,3072,768,45.291,55.725,0,passed,,3072,768,44.721,55.509,2
+8cad04fc82ab6d27,iamsinghrajat/async-cache,verified,,failed,post_replacement_test_setup,1693,437,24.035,28.924,0,failed,post_replacement_test_setup,3072,591,35.0,40.099,3
+18e0333d2b348bc5,jfhbrook/pyee,verified,,failed,post_replacement_test_setup,2126,84,5.849,9.74,0,failed,post_replacement_test_setup,3072,768,44.892,49.803,3
+99848a07ced6fb0f,wan9yu/argus-redact,verified,,failed,regression_test,598,394,21.081,25.738,0,failed,regression_test,3056,394,23.549,28.753,3
+468917a9246d3cc7,Textualize/rich,not_verified,test also failed on the reference fix,excluded,,,,,,,excluded,,,,,,
+99e8e6e0b16fb43c,altcha-org/altcha-lib-py,verified,,failed,post_replacement_test_setup,1272,768,41.581,46.12,0,failed,post_replacement_test_setup,2584,768,44.001,48.012,3
+ef8289b71c6cbf6a,brean/python-pathfinding,verified,,passed,,374,208,11.472,15.57,0,passed,,1854,208,12.573,16.73,3
+d762a60589310ac6,miguelgrinberg/python-engineio,verified,,failed,regression_test,2064,106,7.003,13.029,0,failed,post_replacement_test_setup,3072,768,45.001,50.868,3
+be32c6e6e82d4dd8,mgedmin/findimports,verified,,failed,post_replacement_test_setup,3072,768,44.59,49.317,0,failed,post_replacement_test_setup,3072,768,44.73,48.765,2
+67f7339e51349955,witt3rd/oh-my-hermes,verified,,failed,regression_test,491,291,16.008,20.36,0,failed,regression_test,2532,291,17.472,21.478,3
+733fcb73c1605b1d,regebro/svg.path,verified,,failed,post_replacement_test_setup,3072,768,44.821,49.206,0,failed,post_replacement_test_setup,3072,768,45.001,49.031,3
+93c567091761c62d,toumorokoshi/deepmerge,verified,,failed,regression_test,376,197,10.862,14.634,0,failed,regression_test,1319,205,11.866,15.611,3
+ed807d3de3288cc3,ArchiveBox/abx-plugins,verified,,failed,regression_test,543,320,17.474,22.302,0,failed,regression_test,2637,320,19.829,24.147,3
+238968471d3cb282,fla9ua/markdown_to_mrkdwn,verified,,failed,regression_test,889,694,37.717,41.611,0,failed,regression_test,1411,684,37.383,41.281,3
