@@ -2,7 +2,7 @@
 
 An MTech research prototype that compares bug-fix suggestions from one language model with and without automatically retrieved Python code. It works on a disposable clone, records the exact commit, validates the suggested patch, and can run a test command before saving a local JSON record.
 
-The research plan remains the source of truth for the model, benchmark, Colab feasibility, and final experiment. Goldset is the current small-benchmark candidate; one Colab verification is still required before it is frozen.
+The current status is in [PROJECT_STATUS.md](PROJECT_STATUS.md), the roadmap is in [PROJECT_PLAN.md](PROJECT_PLAN.md), and the local file/report inventory is in [PROJECT_FILES.md](PROJECT_FILES.md). The Goldset final protocol and 30-record sample are frozen; the remaining Colab final evaluation has not yet been run. For account transfer, start with [HANDOFF.md](HANDOFF.md).
 
 ## Current implementation
 
@@ -50,11 +50,14 @@ Run records are saved under artifacts/runs/, which is ignored by Git. Do not put
 
 ## Google Colab
 
-Colab is used for the feasibility pilot and model inference. The SWE-bench Lite official harness did not fit the available runtime (98 GiB free disk, Docker unavailable). The notebook now checks one Goldset record as a smaller Python benchmark candidate. Goldset prompts use a behavior specification and buggy code, not a full GitHub issue report; report results with that scope if adopted.
+Colab was used for feasibility and development pilots. The SWE-bench Lite official harness was not supported by the available runtime. Goldset prompts use a behavior specification and buggy code, not a full GitHub issue report. The completed pilots are development evidence only. Continue the frozen final evaluation with [`notebooks/colab_final_evaluation.ipynb`](notebooks/colab_final_evaluation.ipynb), one cell at a time, following the current status and protocol files.
 
 ## Project structure
 
 - PROJECT_PLAN.md — implementation, research, and reporting roadmap.
+- PROJECT_STATUS.md — current completion status and next action.
+- PROJECT_FILES.md — local file inventory, including the read-only Project Report Part I source.
+- HANDOFF.md — new-account setup and copyable initial prompt.
 - src/bugfix_agent/ — Python application.
 - research/ — literature review, experiment protocol, and results notes.
 - data/ — dataset notes and local data; benchmark data is not committed.
