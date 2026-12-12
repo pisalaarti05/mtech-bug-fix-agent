@@ -204,7 +204,7 @@ The paper is ready for submission when the related-work review supports a specif
 
 ## 10. Resource-first operating rule
 
-A runtime restart is a new hardware environment. Always run the notebook resource cell first and inspect its report before downloading model weights. The current pilot ladder is Qwen2.5-Coder-7B-Instruct when at least 11 GiB GPU memory is free and 20 GiB disk remains; 3B when at least 6 GiB GPU memory and 12 GiB disk remain; 1.5B when at least 4.5 GiB GPU memory and 8 GiB disk remain. Without CUDA or below these limits, stop before model download and select a suitable GPU runtime. Use the token budgets printed by the resource cell. If loading fails from memory pressure, record the error, restart, remeasure, and step down one tier. Never change models between paired conditions. Record the resource report, model ID and immutable model revision, quantization, token limits, and runtime errors in run artifacts. These thresholds are conservative pilot starting points, not a guarantee of successful loading.
+A runtime restart is a new hardware environment. Always run the notebook resource cell first and inspect its report before downloading model weights. The current pilot ladder is Qwen2.5-Coder-7B-Instruct when at least 11 GiB GPU memory is free and 20 GiB disk remains; 3B when at least 6 GiB GPU memory and 12 GiB disk remain; 1.5B when at least 4.5 GiB GPU memory and 8 GiB disk remain. Without CUDA or below these limits, stop before model download and select a suitable GPU runtime. Use the token budgets printed by the resource cell. If loading fails from memory pressure, record the error, restart, remeasure, and step down one tier. Never change models between paired conditions. Record the resource report, model ID and immutable model revision, quantization, token limits, and runtime errors in run artifacts. These thresholds are conservative pilot starting points, not a guarantee of successful loading. For the frozen final evaluation, use only the pinned 7B snapshot. If the resource check fails, reconnect to a compatible GPU runtime and recheck resources before continuing.
 
 ## 11. Beginner hand-holding and error recovery
 
@@ -216,9 +216,13 @@ When an error occurs, take ownership of diagnosis: inspect the saved notebook ou
 
 **Frozen evaluation plan:** Phase 4 is complete. The protocol is in `research/protocol/experiment-protocol.md`, and the fixed sample is in `research/protocol/goldset-evaluation-sample.csv`. The sample uses 30 public Goldset records from 30 repositories; Goldset's separate hidden portion is unpublished, so document this as a public-data evaluation with contamination risk. The final comparison uses the same Qwen2.5-Coder-7B-Instruct snapshot, prompts, token budget, retrieval settings, and tests in both conditions. Keep the Nov. 3 3B baseline and Nov. 24 7B refinement as separate development results; do not compare them as a controlled model-size comparison.
 
-**Next planned stage:** run `notebooks/colab_final_evaluation.ipynb` in this order: **1. Check GPU and disk resources**; **2. Download the project, pinned Goldset data, and task list**; **3. Verify the 30 task tests before using the model**; **4. Install model libraries and load the fixed model**; **5. Run each task with retrieval off and on**; **6. Review the paired results and download the run records**. The notebook is pinned to the 7B snapshot used in the refinement, cannot silently step down to another model, and saves resumable JSON plus a downloadable archive. Guide the user one cell at a time and inspect each result before proceeding. If the runtime restarts, begin again with the resource check.
+**Final evaluation sequence:** run `notebooks/colab_final_evaluation.ipynb` in this order: **1. Check GPU and disk resources**; **2. Download the project, pinned Goldset data, and task list**; **3. Verify the 30 task tests before using the model**; **4. Install model libraries and load the fixed model**; **5. Run each task with retrieval off and on**; **6. Review the paired results and download the run records**. The notebook is pinned to the 7B snapshot used in the refinement, cannot silently step down to another model, and saves resumable JSON plus a downloadable archive. Guide the user one cell at a time and inspect each result before proceeding. If the runtime restarts, begin again with the resource check.
 
 
-## 12. Approval gate
+## 12. Report and evidence
+
+The final report draft and exportable measurements are versioned in the canonical repository. Review the report with the project guide before institutional submission. The archived notebook is the execution record. Further experiments require a new protocol and a fresh sample.
+
+## 13. Approval gate
 
 The issue-driven project scope and Goldset feasibility direction have been confirmed in the conversation. Revisit scope only if the user asks to change it or the benchmark protocol proves infeasible.
