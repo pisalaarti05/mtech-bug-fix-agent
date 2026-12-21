@@ -1,4 +1,4 @@
-"""Prepare only the five development cases. Never include them in final scores."""
+"""Prepare five development cases and screen public candidates without generation."""
 import argparse
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ PILOT = ("4e210790188a0356", "cbafae4011f8117b", "1f881a956841fe4f",
          "d2509b7ca26e23a0", "ce753d7eea707e6a")
 
 
-def strict_pool(pool,toks):
+def strict_pool(pool,toks,config):
     """Screen public sources only. Export identities and statuses, never code or logs."""
     from concurrent.futures import ThreadPoolExecutor
     from threading import Lock
@@ -36,7 +36,7 @@ def strict_pool(pool,toks):
                 task={k:rec[k] for k in ('fingerprint','spec','source_before','granularity')}
                 task['chunks']=[cpu.asdict(c) for c in cpu.eligible_chunks(before,rel,rec['test_file'])]
                 with lock:
-                    plan=prepare(task,toks,cpu.CONFIG,i)
+                    plan=prepare(task,toks,config,i)
             with lock, tempfile.TemporaryDirectory() as tmp:
                 job=Path(tmp)/'job'
                 cpu.evaluate(rec,job,Path(tmp),[],'prepare')
@@ -59,7 +59,7 @@ def strict_pool(pool,toks):
         list(workers.map(screen,enumerate(pool)))
 
 
-def candidate_screen(records, toks):
+def candidate_screen(records, toks, config):
     """Upper bound only. No candidate code runs or enters the model."""
     import csv
     from hashlib import sha256
@@ -86,7 +86,7 @@ def candidate_screen(records, toks):
                 cpu.validate(dict(r,goldset_revision=cpu.CONFIG['goldset']))
                 for tok in toks.values():
                     cap=output_budget(len(tok.encode(r['source_before'],add_special_tokens=False)),cpu.CONFIG['output_cap'])
-                    if len(chat_ids(tok,prompt(r,[],'','')))+cap+cpu.CONFIG['feedback_limit']+16>cpu.CONFIG['input_limit']:
+                    if len(chat_ids(tok,prompt(r,[],'','')))+cap+cpu.CONFIG['feedback_limit']+16>config['input_limit']:
                         reason='budget'
             except ValueError:
                 reason='validation'
@@ -98,7 +98,7 @@ def candidate_screen(records, toks):
     return pending
 
 
-def records(toks=None, pending=None):
+def records(toks=None, pending=None, config=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "goldset"
         cpu.worker.checkout({"repo":"andysalvo/goldset"}, cpu.CONFIG["goldset"], folder)
@@ -119,7 +119,7 @@ def records(toks=None, pending=None):
         if set(cases) != set(PILOT):
             raise ValueError("missing pinned development tasks")
         if toks:
-            pending.extend(candidate_screen(pool,toks))
+            pending.extend(candidate_screen(pool,toks,config or cpu.CONFIG))
         return cases
 
 
@@ -128,7 +128,9 @@ def main(root):
     with tempfile.TemporaryDirectory() as tmp:
         cpu.worker.build(Path(tmp))
     pending=[]
-    cases = records(toks,pending)
+    screen_config=dict(cpu.CONFIG,input_limit=6144)
+    print("SCREEN_LIMIT",screen_config["input_limit"])
+    cases = records(toks,pending,screen_config)
     summary = {}
     for i, fp in enumerate(PILOT):
         started = time.perf_counter()
@@ -159,7 +161,7 @@ def main(root):
         print("DEVELOPMENT", fp, json.dumps(summary[fp]), flush=True)
         save(root/"eligibility.json", summary)
     if __import__('os').environ.get('GITHUB_ACTIONS')=='true':
-        strict_pool(pending,toks)
+        strict_pool(pending,toks,screen_config)
     if not any(r["status"]=="ready" for r in summary.values()):
         raise SystemExit("No eligible development tasks")
 
