@@ -1,0 +1,189 @@
+{
+  "run": 50737323720,
+  "revision": "caf7a0004c01b0cd640320b3f6e2cb8b53f33aba",
+  "cases": {
+    "4e210790188a0356": {
+      "status": "excluded",
+      "reason": "strict preflight failed",
+      "controls": [
+        [
+          "unresolved",
+          "IncompleteParseError",
+          1,
+          1700
+        ],
+        [
+          "pass",
+          null,
+          1,
+          1958
+        ],
+        [
+          "unresolved",
+          "IncompleteParseError",
+          1,
+          1700
+        ],
+        [
+          "pass",
+          null,
+          1,
+          1958
+        ]
+      ],
+      "seconds": 2.519
+    },
+    "cbafae4011f8117b": {
+      "status": "ready",
+      "match": {
+        "baseline": {
+          "deepseek": 774,
+          "qwen": 566
+        },
+        "bm25": {
+          "deepseek": 1954,
+          "qwen": 1536
+        },
+        "random": {
+          "deepseek": 1989,
+          "qwen": 1515
+        },
+        "deviation": {
+          "deepseek": 0.01791197543500512,
+          "qwen": -0.013671875
+        },
+        "trial": 4,
+        "scores": [
+          342.0389927608885,
+          260.7928787886382,
+          71.48464595451384
+        ]
+      },
+      "budgets": {
+        "qwen": 1024,
+        "deepseek": 1024
+      },
+      "identity": "7d2b5ff89ed8c6f21cb96b61f0b33ae1c26201f7c767952fcac82d9e7f7826fc",
+      "controls": [
+        [
+          "assertion",
+          "AssertionError",
+          1,
+          10
+        ],
+        [
+          "pass",
+          null,
+          1,
+          17
+        ],
+        [
+          "assertion",
+          "AssertionError",
+          1,
+          10
+        ],
+        [
+          "pass",
+          null,
+          1,
+          17
+        ]
+      ],
+      "seconds": 3.717
+    },
+    "1f881a956841fe4f": {
+      "status": "excluded",
+      "reason": "strict preflight failed",
+      "controls": [
+        [
+          "unresolved",
+          "ValueError",
+          1,
+          16
+        ],
+        [
+          "pass",
+          null,
+          1,
+          16
+        ],
+        [
+          "unresolved",
+          "ValueError",
+          1,
+          16
+        ],
+        [
+          "pass",
+          null,
+          1,
+          16
+        ]
+      ],
+      "seconds": 2.132
+    },
+    "d2509b7ca26e23a0": {
+      "status": "excluded",
+      "reason": "strict preflight failed",
+      "controls": [
+        [
+          "unresolved",
+          "ValueError",
+          1,
+          12
+        ],
+        [
+          "pass",
+          null,
+          1,
+          12
+        ],
+        [
+          "unresolved",
+          "ValueError",
+          1,
+          12
+        ],
+        [
+          "pass",
+          null,
+          1,
+          12
+        ]
+      ],
+      "seconds": 2.879
+    },
+    "ce753d7eea707e6a": {
+      "status": "excluded",
+      "reason": "no fitting positive BM25 context",
+      "controls": [
+        [
+          "assertion",
+          "AssertionError",
+          1,
+          8
+        ],
+        [
+          "pass",
+          null,
+          1,
+          8
+        ],
+        [
+          "assertion",
+          "AssertionError",
+          1,
+          8
+        ],
+        [
+          "pass",
+          null,
+          1,
+          8
+        ]
+      ],
+      "seconds": 2.389
+    }
+  }
+}
