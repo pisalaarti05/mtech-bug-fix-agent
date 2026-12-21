@@ -1,7 +1,10 @@
-"""Private Linux Docker host only. Run from repo root with the original zip."""
+"""Private Docker host with Linux containers only. Run from repo root with the original zip."""
 import csv
 from hashlib import sha256
 import json
+import os
+import stat
+import public_controls
 from pathlib import Path
 import shutil
 import sys
@@ -10,6 +13,24 @@ import zipfile
 
 from public_controls import HERE, CASES, build, controls, probe
 from inventory import rows
+
+
+def private_checkout(task, revision, folder):
+    # Git for Windows marks packed objects read-only. Keep Git metadata
+    # outside the disposable case tree so only source reaches the worker.
+    from public_controls import run
+    meta = folder.parent / (folder.name + "-git")
+    run("git", "init", "-q", "--separate-git-dir", str(meta), str(folder))
+    run("git", "-C", str(folder), "fetch", "-q", "--depth=1",
+        "https://github.com/" + task["repo"] + ".git", revision)
+    run("git", "-C", str(folder), "checkout", "-q", "--detach", revision)
+    (folder / ".git").unlink()
+    for path in folder.rglob("*"):
+        if path.is_symlink() or (path.is_file() and path.suffix == ".pyc"):
+            path.unlink()
+    for path in meta.rglob("*"):
+        if path.is_file() and not path.is_symlink():
+            path.chmod(stat.S_IREAD | stat.S_IWRITE)
 
 
 def reconstruct(task, record, original, expected):
@@ -56,6 +77,8 @@ def replay(task, pair, archive, root):
 
 
 def main(path):
+    if os.name == "nt":
+        public_controls.checkout = private_checkout
     if sha256(Path(path).read_bytes()).hexdigest() != "311c794483f466a5558b1fc736a05dbf480143e2f20a0b8fcb5c62e9079e3cf7":
         raise ValueError("wrong archive")
     tasks = rows(HERE.parent / "protocol/goldset-evaluation-sample.csv")
