@@ -1,4 +1,5 @@
-> **Phase 3 complete · 21 December 2026.** [Frozen feasibility protocol](research/v2/protocol.md) for 23 fresh repositories. [Pilot evidence](research/v2/phase3.md) is excluded from scoring. Phase 4 is next. No final generations yet.
+> **Phase 4 underway.** [Batch 1 instructions](research/v2/phase4.md). All five plans matched the [frozen protocol](research/v2/protocol.md) in CPU simulation. Awaiting owner-run first attempts. No scored generations recorded.
+
 
 
 
