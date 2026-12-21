@@ -27,7 +27,7 @@ def checkout(task, revision, folder):
 
 def build(folder):
     shutil.copyfile(HERE / "probe.py", folder / "probe.py")
-    (folder / "Dockerfile").write_text("""FROM python:3.13-slim
+    (folder / "Dockerfile").write_text("""FROM python:3.13.18-slim
 RUN python -m pip install --no-cache-dir pytest==8.4.2
 COPY probe.py /probe.py
 ENV PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HOME=/tmp
@@ -54,6 +54,10 @@ def classify(e, module, relative, ids, digest):
         if (sorted(e["reports"]) == sorted(expected) and e["exit"] == status
                 and sorted(e["assertion"]) == sorted(assertions)):
             return "pass" if status == 0 else "assertion"
+    if (module == "pathfinding.core.world" and e.get("attribute") == ["int", "cleanup"]
+            and e.get("exception", [])[:2] == ["AttributeError", "cleanup"]
+            and e["exit"] == 1 and sorted(e["reports"]) == sorted(expected)):
+        return "diagnostic_attribute_error"
     return "unresolved"
 
 
@@ -86,10 +90,20 @@ def controls(task, folder, records):
     test = task["test_file"]
     shutil.copyfile(after / test, before / test)
     ids = [task["fail_to_pass"]]
+    buggy_outcomes = []
     for i in (1, 2):
         for label, tree, expected in [("buggy", before, "assertion"), ("developer", after, "pass")]:
-            if probe(tree, task, relative, ids, label + str(i)) != expected:
+            verdict = probe(tree, task, relative, ids, label + str(i))
+            if label == "buggy":
+                buggy_outcomes.append(verdict)
+                if verdict == "diagnostic_attribute_error":
+                    continue
+            if verdict != expected:
                 raise ValueError("preflight failed")
+    if len(set(buggy_outcomes)) != 1:
+        raise ValueError("unstable preflight")
+    if buggy_outcomes[0] != "assertion":
+        print("EXCLUDED from scoring: diagnostic replay only", task["fingerprint"])
     if task["fingerprint"] == CASES[0]:
         return  # Private malformed files are screened separately.
     candidate = (after / relative).read_bytes().strip()
