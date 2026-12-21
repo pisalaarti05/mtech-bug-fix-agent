@@ -1,0 +1,17 @@
+# Phase 4 | Private execution
+
+Use [the notebook](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase4.ipynb) on a fresh free T4 per model and wave. Only the owner operates Colab. Keep all downloads private. The CPU script reads the default Windows Downloads directory. Each batch number is one-based. Run batch 1 first.
+
+| Batch | Manifest positions | Slot 0 | Slot 1 |
+|---|---|---|---|
+| 1 | 1–5 | Qwen | DeepSeek |
+| 2 | 6–10 | DeepSeek | Qwen |
+| 3 | 11–15 | Qwen | DeepSeek |
+| 4 | 16–20 | DeepSeek | Qwen |
+| 5 | 21–23 | Qwen | DeepSeek |
+
+1. Choose the batch, first wave, slot 0 and resume off. Run the four code cells in order. Cell 2 verifies every plan before model loading. Cell 3 warms the model. Cell 4 generates three arms per task. Allow multiple downloads. Confirm the last file has no numeric suffix before releasing the session. Record session seconds and any quota delays. Repeat with slot 1.
+2. If interrupted, start a fresh session with the same batch, wave and slot and enable resume. Upload the most recent cumulative checkpoint for that run when prompted. Only downloaded attempts survive session loss. If the runtime is intact and only a download failed, rerun cell 4 to reuse local attempts. Keep the original files. Never substitute a different run for a failed result.
+3. With Docker Desktop running, from the Windows checkout run `python research/v2/batch23.py 1 first`. Change 1 only for later batches. This verifies both private bundles and repeats the controls on clean checkouts. Stop on evidence mismatch, unresolved verification, missing downloads, systematic failures or any cap hit requiring review. Share only the terminal summary. Never execute generated code directly.
+4. After first-wave audit, choose revision and the same batch, first slot 0 then slot 1 in separate sessions. Cell 2 takes the corresponding study23-b1-MODEL-review.json from private-phase4/b1 beside the checkout. A resume also needs the revision checkpoint. Only failed cells receive independent feedback and neutral branches. Confirm both final revision downloads and run `python research/v2/batch23.py 1 revision`.
+5. Verify each batch before moving on. A completed first batch has 30 first attempts. The number of second attempts is twice the number of verified first failures. Review every pass and every cap hit. Keep the private-phase4 directory outside Git. Stop at the [protocol cutoff](protocol.md).
