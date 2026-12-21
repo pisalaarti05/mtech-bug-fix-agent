@@ -107,6 +107,11 @@ def pinned_tokenizer(spec):
                                         trust_remote_code=False, use_fast=True)
     if not tok.chat_template or tok.eos_token_id is None or spec["eot"] not in tok.get_vocab():
         raise ValueError("Missing native template or end token")
+    from hashlib import sha256
+    if (sha256(tok.chat_template.encode()).hexdigest() != spec["template_sha256"]
+            or tok.eos_token_id != spec["eos_id"]
+            or tok.convert_tokens_to_ids(spec["eot"]) != spec["eos_id"]):
+        raise ValueError("Chat template or end token changed")
     chat_ids(tok, "Return a Python integer.")
     return tok
 
