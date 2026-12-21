@@ -117,3 +117,26 @@ class Experiment(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate(bad,self.model,"qwen","A",CFG,self.folder)
         self.assertEqual(self.model.calls,[])
+
+class CandidateGate(unittest.TestCase):
+    def test_failure_attribution(self):
+        import sys
+        from copy import deepcopy
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'research/v2'))
+        import batch23 as b
+        ids=['a','b']
+        def verdict(e):
+            out=dict(verdict='unresolved',applied_sha256='hash',reports=[dict(evidence=e)])
+            return b.classify_candidate(out,ids,'m','m.py')['verdict']
+        evidence=dict(exit=1,errors=0,calls=1,collected=ids,origin='/case/m.py',
+            disk='hash',loads=[['m','/case/m.py','hash']],assertion=[],exception=['TypeError'],
+            reports=[[n,p,'failed' if (n,p)==('a','call') else 'passed']
+                     for n in ids for p in ('setup','call','teardown')])
+        self.assertEqual(verdict(evidence),'runtime')
+        self.assertEqual(verdict(dict(evidence,assertion=['a'],exception=['AssertionError'])),'assertion')
+        for patch in [dict(exit=2),dict(errors=1),dict(calls=0),dict(loads=[]),
+                      dict(collected=['a']),dict(exception=[]),dict(reports=evidence['reports'][:-1])]:
+            self.assertEqual(verdict(dict(evidence,**patch)),'unresolved')
+        bad=deepcopy(evidence)
+        bad['reports'][0][-1]='failed'
+        self.assertEqual(verdict(bad),'unresolved')
