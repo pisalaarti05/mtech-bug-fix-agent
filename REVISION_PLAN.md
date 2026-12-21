@@ -1,3 +1,15 @@
+# RepoWise AI revision log
+
+[Implementation plan](docs/repowise/IMPLEMENTATION_PLAN.md) · [Feasibility assessment](docs/repowise/FEASIBILITY.md)
+
+| Date | Status | Evidence | Next step |
+|---|---|---|---|
+| 21 Dec 2026 | Design and desktop preflight complete. No implementation, live API calls, model runs or guide approval. | Plan 2dd3a13 and assessment cdf1795. Local model server unavailable during preflight. | Phase 0 only when requested. Validate offline inference, fixture controls, resource use and rollback. Student runs Colab. No paid calls authorized. |
+
+## Previous study retained for traceability
+
+The following v2 log is historical. Batch 2 and Study 1.2 remain paused. RepoWise is a separate evaluation.
+
 # M.Tech bug-fix agent | Revision plan v2
 
 21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 paused for review · Additional spending limit ₹0
