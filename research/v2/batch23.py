@@ -9,6 +9,34 @@ from bugfix_agent.benchmark import run_v2_wave
 cpu=s.dev.cpu
 cfg=s.config
 clock=time.perf_counter
+# Amendment 1.1 applies only to study candidates, never to eligibility controls.
+RUN_ERROR='A designated regression test raised an exception. Recheck behavior against the specification.'
+s.v2.MESSAGES['runtime']=RUN_ERROR
+original_score=cpu.score
+
+def classify_candidate(out,ids,module,rel):
+    if out['verdict']!='unresolved' or len(out['reports'])!=1:
+        return out
+    e=out['reports'][0]['evidence']
+    path='/case/'+rel
+    if (e.get('exit')!=1 or e.get('errors')!=0 or not e.get('calls') or
+        sorted(e['collected'])!=sorted(ids) or e.get('origin')!=path or
+        e.get('disk')!=out['applied_sha256'] or e.get('loads')!=[[module,path,out['applied_sha256']]]):
+        return out
+    expected={(node,phase) for node in ids for phase in ('setup','call','teardown')}
+    if len(e['reports'])!=len(expected) or {(n,p) for n,p,_ in e['reports']}!=expected:
+        return out
+    if any(v!='passed' and (p!='call' or v!='failed') for _,p,v in e['reports']):
+        return out
+    failed={n for n,p,v in e['reports'] if v=='failed'}
+    if failed and set(e['assertion'])<=failed and e.get('exception'):
+        out['verdict']='assertion' if set(e['assertion'])==failed else 'runtime'
+    return out
+
+def study_score(record,tree,rel,attempt,root):
+    out=original_score(record,tree,rel,attempt,root)
+    return classify_candidate(out,record['fail_to_pass'],record['module'].removesuffix('.__init__'),rel)
+
 
 def require(ok):
     if not ok:
@@ -78,6 +106,7 @@ def validate_attempt(a,plan,name,arm,b,parent=None,result=None):
     require((a['model'],a['arm'],a['branch'],a['plan'])==(name,arm,b,digest(plan)))
     require(a['parent']==(digest(parent) if parent else None) and a['feedback']==feedback)
     require(a['prompt']==s.study_prompt(plan['task'],plan['contexts'][arm],parent and parent['code'],feedback))
+    require(a['feedback_type']==(result['verdict'] if feedback else None))
     require(a['key']==digest([plan,name,arm,b,digest(parent),feedback,a['input_ids']]))
     require(a['cap']==plan['budgets'][name] and len(a['input_ids'])==a['input_tokens']<=plan['limits'][name])
     require(s.corrected(a['raw'],plan['task']['source_before'])==(a['code'],a['extraction'],a['completeness']))
@@ -151,7 +180,11 @@ def gpu(batch,name,wave,plans,adapter,download,review=None,resume=None):
         spec=adapter.spec
         def generate_ids(self,x,cap):
             s.require_open()
-            return adapter.generate_ids(x,cap)
+            raw,u=adapter.generate_ids(x,cap)
+            body=u['output_ids'][:-1] if u['stop_reason']=='eos' else u['output_ids']
+            require(raw==self.tokenizer.decode(body,skip_special_tokens=False,clean_up_tokenization_spaces=False))
+            u['session']=getattr(adapter,'session',{})
+            return raw,u
     for pos,i in enumerate(ids,1):
         k=str(i)
         folder=base/k
@@ -182,6 +215,7 @@ def replay(batch,wave):
     s.verify()
     s.install()
     require(wave in ('first','revision'))
+    cpu.score=study_score
     root=cpu.ROOT.parent/'private-phase4'/f'b{batch}'
     names=s.model_order(batch-1)
     for name in names:
@@ -212,7 +246,9 @@ def replay(batch,wave):
         start=clock()
         with tempfile.TemporaryDirectory() as tmp:
             cpu.evaluate(r,folder,Path(tmp),names,wave)
-        save(folder/(wave+'.time.json'),clock()-start)
+        timing=folder/(wave+'.time.json')
+        if not timing.exists():
+            save(timing,clock()-start)
         for name in names:
             for arm in 'ABC':
                 cell=folder/name/arm
