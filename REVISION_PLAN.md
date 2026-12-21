@@ -1,6 +1,6 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Implementation pending · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 in progress · Additional spending limit ₹0
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -15,7 +15,7 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 
 ## 1 · Repair the evaluator before using GPU time
 
-- [ ] Create a v2 development branch. Record v1 code, data, package and model revisions. Locate the 56 archived candidates, reconcile by fingerprint and condition. Update README, PROJECT_STATUS and HANDOFF pointers without deleting historical results. V1 had two recorded passes per arm and one remaining after the paper's syntax audit. Neither rate is a verified v2 result.
+- [x] Create a v2 development branch. Record v1 code, data, package and model revisions. Locate the 56 archived candidates, reconcile by fingerprint and condition. Update README, PROJECT_STATUS and HANDOFF pointers without deleting historical results. V1 had two recorded passes per arm and one remaining after the paper's syntax audit. Neither rate is a verified v2 result.
 - [ ] Trace src/bugfix_agent/benchmark.py (run_goldset_record) through the installed Goldset replacement and pytest helpers. Add an instrumented verifier. Reproduce boolean.py and python-pathfinding first. Compare raw response, extracted replacement, actual on-disk file and imported source. Check function boundaries, indentation, code fences, package shadowing and cached imports. Do not assume a cause.
 - [ ] In a disposable, isolated worker without secrets, credentials or mounted personal drives, use a clean buggy checkout for each candidate. Keep tests and reference fixes outside model context. Restrict network during testing, set resource/time limits and separate dependency setup. Do not run untrusted code in a credentialed notebook process.
 - [ ] Preflight twice with identical test IDs. Require the intended assertion failure on buggy code and a real pass on the developer fix. Exclude flaky, missing, skipped or zero-test cases with reasons. Restore the buggy revision before generation. Save the actual interpreter and dependency versions. Compile the entire modified module under the same interpreter used for testing (target Python 3.13.18 where available).
@@ -75,3 +75,5 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | Date | Completed | Evidence | Next |
 |---|---|---|---|
 | 2026-12-21 | Plan drafted, no new runs | This document | Locate v1 records and reproduce disputed passes |
+| 2026-12-21 | Created v2-development from bcf2872. Updated v1 pointers through c60367f. Reconciled 56/56 candidates across 28 pairs at 688f949. | [Inventory](research/v2/replay.csv) | Trace disputed passes |
+| 2026-12-21 | Traced pinned helpers and tested offline gates at fa3c08e. Two synthetic tests passed. Both boolean.py files failed compilation. Both python-pathfinding files compiled. | [Audit](research/v2/audit.md) at ff3a95d | Raw pre-extraction text unavailable. Provision isolated worker, capture imports and exact test IDs, repeat preflight and replay. All 56 unresolved. |
