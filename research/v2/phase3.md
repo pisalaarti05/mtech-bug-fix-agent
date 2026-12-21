@@ -49,7 +49,7 @@ Both sets of controls reproduced assertion/pass twice. All 12 verdicts matched t
 | Model and rule | A target | B BM25 | C random |
 |---|---|---|---|
 | Qwen original | extraction | extraction | extraction |
-| Qwen diagnostic | collection | collection | pass twice, 13 calls each |
+| Qwen diagnostic | collection | collection | one test passed twice, 13 target-module function calls per run |
 | DeepSeek both rules | extraction | syntax | extraction |
 
 The diagnostic pass is excluded from the original score. These observations cover one development repository only. Setup took 22.42 s, original replay 13.33 s and diagnostic replay 19.07 s. At 100 identical tasks one original replay per task plus setup would take about 0.38 CPU-host hours elapsed, excluding screening, revisions and retries. Do not extrapolate this as guaranteed throughput.
@@ -89,3 +89,19 @@ Operator timings for original CPU replays were 13.33 and 14.30 seconds, plus 22.
 ### Decision
 
 Do not carry the original parser into a scored study. [Independent parser tests](test_parser.py) passed for embedded examples, malformed and multiple blocks, prose, missing definitions and incomplete syntax. The diagnostic parser is a candidate for a separately versioned pilot. Preserve the original records and never select a parser based on the outcome of an individual attempt.
+
+## Phase 3 closeout | 21 December 2026
+
+[Aggregate evidence](feasibility_metrics.json) and [private verification script](verify_feasibility.py). Both pinned models consumed exactly 6,144 synthetic input tokens on Tesla T4. Qwen generated 17 tokens in 12.82 seconds and peaked at 6.33 GiB. DeepSeek generated 85 tokens in 18.76 seconds and peaked at 7.20 GiB. Both reached EOS. The second report contained the digest of the validated first download. This establishes cross-session file recovery. An abrupt crash between downloads could still lose work. The 128-token output cap did not exercise worst-case 4,096-token decoding.
+
+The private verifier rechecked original identities, corrected extraction, raw output digests, on-disk candidate hashes, repeated controls and test reports for 18 saved candidates. The corrected parser produced the same distribution in each stage.
+
+| Stage | Pass | Collection | Extraction | Syntax |
+|---|---:|---:|---:|---:|
+| First | 1 | 2 | 2 | 1 |
+| Feedback | 1 | 2 | 2 | 1 |
+| Neutral | 1 | 2 | 2 | 1 |
+
+All passes came from Qwen C on the same etils task. Each distinct applied candidate passed a single designated pytest case twice. The trace counted 13 target-module function calls per run. Earlier references to 13 tests were incorrect. The original parser rejected the first attempt, which triggered both revisions. The frozen rule would stop after this first pass. Neither later pass is a recovery. Preserve the original 0/18 separately and exclude all development attempts from final scoring.
+
+For 23 similar tasks, first generation alone projects to 0.86 GPU hours. Including both retries on every arm projects to 2.60 generation hours. Five batches with the pilot's four-load cycle add about 1.44 hours. Reserve a planning allowance of 15 minutes per batch for warm-up, operator idle and transfers, bringing this illustrative total to 5.29 GPU hours. CPU replay projects to about 0.24 elapsed host hours including five two-wave setups. Pilot timings include checkout inside replay and do not isolate it. Measure it separately in Phase 4. Larger tasks and more executed tests may cost substantially more. Free T4 access was observed twice. Future availability is unguaranteed.
