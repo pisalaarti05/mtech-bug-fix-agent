@@ -1,4 +1,4 @@
-# Phase 3 pilot | First wave audited
+# Phase 3 pilot | First Docker replay verified
 
 Only the project owner runs Colab. [Open the pilot](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase3.ipynb). Code is pinned to 993afc8 and the etils plan must match the Phase 2 digest before model loading. The other four cases remain excluded. No development or synthetic task enters final scoring.
 
@@ -41,3 +41,24 @@ The original rule rejected all three Qwen replacements because of embedded fence
 Run `python research/v2/pilot_cpu.py` from the Windows checkout with Docker Desktop running and the original Downloads files in place. The script repeats the controls and records both scoring paths outside Git. Use only original review bundles for corresponding revisions. Inspect unresolved results before proceeding. The project owner runs Colab.
 
 Still open are isolated verdicts, actual failure revisions, hard-disconnect recovery, CPU and free GPU capacity estimates, sample screening, cutoff and protocol freeze. Do not start final scoring.
+
+## 21 December 2026 | Isolated first-wave replay verified
+
+Both sets of controls reproduced assertion/pass twice. All 12 verdicts matched their attempt hashes and saved reports. The two scoring paths used the same raw outputs. Both original review bundles matched disk evidence.
+
+| Model and rule | A target | B BM25 | C random |
+|---|---|---|---|
+| Qwen original | extraction | extraction | extraction |
+| Qwen diagnostic | collection | collection | pass twice, 13 calls each |
+| DeepSeek both rules | extraction | syntax | extraction |
+
+The diagnostic pass is excluded from the original score. These observations cover one development repository only. Setup took 22.42 s, original replay 13.33 s and diagnostic replay 19.07 s. At 100 identical tasks one original replay per task plus setup would take about 0.38 CPU-host hours elapsed, excluding screening, revisions and retries. Do not extrapolate this as guaranteed throughput.
+
+### Owner-run revision wave
+
+1. Open [the revision notebook](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase3_revision.ipynb) on a fresh free T4. Use slot 0 and leave resume unchecked. Run four code cells in order. At cell 2 upload qwen-review.json from the private-phase3 folder beside the checkout.
+2. Confirm REVIEW OK before loading. Allow multiple downloads. Cell 4 saves five intermediate checkpoints and revision-qwen-complete.json. Record session time and verify the final download before releasing the runtime.
+3. Repeat on a fresh free T4 with slot 1 and deepseek-review.json. Keep revision-deepseek-complete.json. If disconnected, use the same slot with resume checked and upload the review followed by the latest checkpoint. Simulated restart from checkpoint 3 passed for both slots. Real recovery remains untested.
+4. Keep both complete bundles in Downloads. From the checkout run `python research/v2/revision_cpu.py` with Docker Desktop running. Keep private data out of Git. Report the two summary lines, any quota interruptions and CPU output.
+
+[Draft protocol](protocol.md) remains open pending revision evidence, eligibility screening and free-capacity decisions.
