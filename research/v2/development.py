@@ -186,5 +186,6 @@ if __name__ == "__main__":
     parser.add_argument("private_root",type=Path)
     main(parser.parse_args().private_root)
     if __import__('os').environ.get('GITHUB_ACTIONS')=='true':
+        # All planned repositories, reference targets only. No model generations.
         subprocess.run([__import__('sys').executable, str(Path(__file__).with_name('scope_check.py'))],check=True)
         subprocess.run([__import__('sys').executable, str(Path(__file__).with_name('test_batch23.py'))],check=True)
