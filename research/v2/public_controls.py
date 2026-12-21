@@ -63,10 +63,9 @@ def probe(tree, task, relative, ids, label):
     name = run("docker", "create", "--network=none", "--read-only", "--cap-drop=ALL",
                "--security-opt=no-new-privileges", "--memory=768m", "--cpus=1",
                "--pids-limit=48", "--tmpfs=/tmp:rw,noexec,nosuid,size=64m",
-               "goldset-probe:local", module, relative, *ids,
+               "--mount", f"type=bind,src={tree},dst=/case,readonly", "goldset-probe:local", module, relative, *ids,
                stdout=subprocess.PIPE, text=True).stdout.strip()
     try:
-        run("docker", "cp", str(tree) + "/.", name + ":/case")
         result = run("docker", "start", "-a", name, capture_output=True, text=True)
         lines = [s[6:] for s in result.stdout.splitlines() if s.startswith("PROBE=")]
         if len(lines) != 1:
