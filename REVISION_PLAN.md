@@ -1,6 +1,6 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Phase 1 in progress · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 complete · Phase 2 next · Additional spending limit ₹0
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -16,17 +16,17 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 ## 1 · Repair the evaluator before using GPU time
 
 - [x] Create a v2 development branch. Record v1 code, data, package and model revisions. Locate the 56 archived candidates, reconcile by fingerprint and condition. Update README, PROJECT_STATUS and HANDOFF pointers without deleting historical results. V1 had two recorded passes per arm and one remaining after the paper's syntax audit. Neither rate is a verified v2 result.
-- [ ] Trace src/bugfix_agent/benchmark.py (run_goldset_record) through the installed Goldset replacement and pytest helpers. Add an instrumented verifier. Reproduce boolean.py and python-pathfinding first. Compare raw response, extracted replacement, actual on-disk file and imported source. Check function boundaries, indentation, code fences, package shadowing and cached imports. Do not assume a cause.
+- [x] Trace src/bugfix_agent/benchmark.py (run_goldset_record) through the installed Goldset replacement and pytest helpers. Add an instrumented verifier. Reproduce boolean.py and python-pathfinding first. Compare available response, extracted replacement, on-disk file and imported source. The raw pre-extraction text is unavailable for v1. Check function boundaries, indentation, code fences, package shadowing and cached imports. Do not assume a cause.
 - [x] In a disposable, isolated worker without secrets, credentials or mounted personal drives, use a clean buggy checkout for each candidate. Keep tests and reference fixes outside model context. Restrict network during testing, set resource/time limits and separate dependency setup. Do not run untrusted code in a credentialed notebook process.
 - [x] Preflight twice with identical test IDs. Require the intended assertion failure on buggy code and a real pass on the developer fix. Exclude flaky, missing, skipped or zero-test cases with reasons. Restore the buggy revision before generation. Save the actual interpreter and dependency versions.
-- [ ] Compile the entire modified module under the same interpreter used for testing (target Python 3.13.18 where available).
-- [ ] Require only the intended target changed, exact expected substitution, fresh test process, correct resolved module path and source digest at load, expected test IDs executed and no failures, errors or skips. Verify execution of the target with tracing where feasible. Repeat every apparent pass from a fresh checkout. An unverified import or contradictory repeat is unresolved, never a pass.
+- [x] Compile the entire modified module under the same interpreter used for testing (target Python 3.13.18 where available).
+- [x] Require only the intended target changed, exact expected substitution, fresh test process, correct resolved module path and source digest at load, expected test IDs executed and no failures, errors or skips. Verify execution of the target with tracing where feasible. Repeat every apparent pass from a fresh checkout. An unverified import or contradictory repeat is unresolved, never a pass.
 - [x] Unit tests must reject a stale installed copy, invalid syntax, no-op substitution, wrong target, empty collection and skipped tests. Include known-good function and file replacements.
-- [ ] Replay all recoverable v1 candidates without regenerating. Review all 15 non-running cases per arm individually. Preserve missing evidence as unknown.
+- [x] Replay all recoverable v1 candidates without regenerating. Review all 15 non-running cases per arm individually. Preserve missing evidence as unknown.
 - [x] Save research/v2/audit.md and replay.csv with original and new verdicts, cause and supporting logs.
-- [ ] Separate model syntax, malformed output, candidate-induced collection errors and assertion failures from harness, dependency and timeout issues. Retry infrastructure failures with the same saved candidate, never a free new model attempt. Resolve or report remaining missing pairs with sensitivity bounds.
+- [x] Separate model syntax, malformed output, candidate-induced collection errors and assertion failures from harness, dependency and timeout issues. Retry infrastructure failures with the same saved candidate, never a free new model attempt. Resolve or report remaining missing pairs with sensitivity bounds.
 
-**Exit check** All fixtures behave as intended, every accepted pass has execution evidence, and v1 discrepancies are explained or explicitly unresolved with safeguards demonstrated on new runs.
+**Exit check met under the explicit unresolved-evidence rule.** All fixtures behave as intended, every accepted pass has execution evidence, and v1 discrepancies are explained or explicitly unresolved with safeguards demonstrated on new runs.
 
 ## 2 · Implement the experiment
 
@@ -87,3 +87,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | Installed Docker Desktop 4.103.0 per user. The Linux/WSL engine reported ready. Verified the private archive checksum. Added Windows checkout support at 28f9267 and [local launcher](Run-Private-Replay.cmd) at 1a97b3e. | Engine readiness observed. Three unit tests passed. | The managed shell cannot access the Docker pipe or GitHub DNS. Start the launcher in the normal desktop session, then review the private log before scoring. |
 | 2026-12-21 | Private Windows Docker replay started with launcher 1a97b3e. Both boolean.py candidates failed compilation on line 1 in Python 3.13.18. | Private worker reports keyed by fingerprint 327ccfcf29deb3e4 | Finish both arms, verify all control and candidate digests and publish sanitized outcomes. |
 | 2026-12-21 | Verified archive and AST boundaries. All first 103 private reports checked against available public controls without discrepancies. Six verifier tests passed. | [Validation](research/v2/verify_private.py) c4e090f and [paired summary](research/v2/replay_summary.py) 288c373 | Validate complete run and inspect all non-running outcomes. |
+| 2026-12-21 | Phase 1 closed under the unresolved-evidence rule. 162 private worker reports, 56/56 records reconciled, all 116 overlapping control and diagnostic reports matched. Six tests passed. | [Evidence](research/v2/private_evidence.csv) 5f8e4e7, [ledger](research/v2/replay.csv) 3cce851, [audit](research/v2/audit.md) fe26cf8 | 19 eligible pairs, zero verified passes in either arm, one eligible target-only result unknown. Original boolean.py acceptance cause remains unknown. Start Phase 2 model integration. |
