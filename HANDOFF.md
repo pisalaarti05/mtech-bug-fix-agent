@@ -1,4 +1,4 @@
-> **21 December 2026 | Phase 1** Follow the [v2 revision plan](REVISION_PLAN.md). The results below are historical v1 records. Both arms recorded 2/28 passes, with 1/28 remaining after syntax screening. All v2 verdicts await isolated verification.
+> **21 December 2026 | Phase 1 complete.** The [private replay audit](research/v2/audit.md) found no verified passes for either arm among 19 eligible historical pairs. One target-only outcome remains unresolved. The earlier v1 figures below are retained for provenance. Follow the [revision plan](REVISION_PLAN.md) for Phase 2.
 
 # ChatGPT account handoff
 
