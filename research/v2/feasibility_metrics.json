@@ -1,0 +1,143 @@
+{
+  "gpu": {
+    "qwen": {
+      "input_tokens": 6144,
+      "elapsed": 265.2311402,
+      "gpu": "Tesla T4",
+      "output_tokens": 17,
+      "stop_reason": "eos",
+      "generation_seconds": 12.820625065000058,
+      "peak_bytes": 6799713280,
+      "load_seconds": 218.956414414
+    },
+    "deepseek": {
+      "input_tokens": 6144,
+      "elapsed": 256.66042595700003,
+      "gpu": "Tesla T4",
+      "output_tokens": 85,
+      "stop_reason": "eos",
+      "generation_seconds": 18.756533714,
+      "peak_bytes": 7726215168,
+      "load_seconds": 159.63888871199998
+    }
+  },
+  "diagnostic_only": [
+    {
+      "id": "qwen/A/first",
+      "verdict": "collection",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "qwen/A/feedback",
+      "verdict": "collection",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "qwen/A/neutral",
+      "verdict": "collection",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "qwen/B/first",
+      "verdict": "collection",
+      "calls": [
+        1
+      ]
+    },
+    {
+      "id": "qwen/B/feedback",
+      "verdict": "collection",
+      "calls": [
+        1
+      ]
+    },
+    {
+      "id": "qwen/B/neutral",
+      "verdict": "collection",
+      "calls": [
+        1
+      ]
+    },
+    {
+      "id": "qwen/C/first",
+      "verdict": "pass",
+      "calls": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "qwen/C/feedback",
+      "verdict": "pass",
+      "calls": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "qwen/C/neutral",
+      "verdict": "pass",
+      "calls": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "deepseek/A/first",
+      "verdict": "extraction",
+      "calls": []
+    },
+    {
+      "id": "deepseek/A/feedback",
+      "verdict": "extraction",
+      "calls": []
+    },
+    {
+      "id": "deepseek/A/neutral",
+      "verdict": "extraction",
+      "calls": []
+    },
+    {
+      "id": "deepseek/B/first",
+      "verdict": "syntax",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "deepseek/B/feedback",
+      "verdict": "syntax",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "deepseek/B/neutral",
+      "verdict": "syntax",
+      "calls": [
+        0
+      ]
+    },
+    {
+      "id": "deepseek/C/first",
+      "verdict": "extraction",
+      "calls": []
+    },
+    {
+      "id": "deepseek/C/feedback",
+      "verdict": "extraction",
+      "calls": []
+    },
+    {
+      "id": "deepseek/C/neutral",
+      "verdict": "extraction",
+      "calls": []
+    }
+  ]
+}
