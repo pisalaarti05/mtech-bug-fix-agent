@@ -1,11 +1,12 @@
 # RepoWise AI
 
-**Planning branch · 21 December 2026**  
+**Phase 0 pilot · 21 December 2026**
+
 A proposed local-first Python bug-fix assistant with selectable models, evidence, repair previews and controlled validation. No RepoWise release yet.
 
 [Implementation plan](docs/repowise/IMPLEMENTATION_PLAN.md) · [Feasibility assessment](docs/repowise/FEASIBILITY.md) · [Progress](REVISION_PLAN.md)
 
-Next milestone is the offline pilot. The instructions and results below describe the previous study only.
+[Phase 0 results and replay](docs/repowise/PHASE_0.md) · Local CPU inference tested. Generated edits remain read-only. The instructions and results below describe the previous study only.
 
 ---
 

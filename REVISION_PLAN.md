@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 21 Dec 2026 | Phase 0 local pilot, conditional GO for read-only scanner only. | [3280422](https://github.com/pisalaarti05/mtech-bug-fix-agent/commit/32804225b9e60b2a6ff9167e8f6bbba71d7e221e) · [Measurements and replay](docs/repowise/PHASE_0.md). All controls and reference rollback passed. Ruff 3/5. Qwen final 7/8 structured, 4.958 s median, one matching preview. | Confirm disconnected operation and restricted execution. No AI-generated code run, no scored study, no paid API or Colab. |
 | 21 Dec 2026 | Design and desktop preflight complete. No implementation, live API calls, model runs or guide approval. | Plan 2dd3a13 and assessment cdf1795. Local model server unavailable during preflight. | Phase 0 only when requested. Validate offline inference, fixture controls, resource use and rollback. Student runs Colab. No paid calls authorized. |
 
 ## Previous study retained for traceability
