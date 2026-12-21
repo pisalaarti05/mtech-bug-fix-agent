@@ -1,4 +1,5 @@
-> **Option A approved.** [23 fresh repositories](research/v2/feasibility23.json) selected for an exploratory feasibility study. [GPU and parser checks](research/v2/protocol.md) remain before final scoring.
+> **Phase 3 complete · 21 December 2026.** [Frozen feasibility protocol](research/v2/protocol.md) for 23 fresh repositories. [Pilot evidence](research/v2/phase3.md) is excluded from scoring. Phase 4 is next. No final generations yet.
+
 
 
 
