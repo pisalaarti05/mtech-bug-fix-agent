@@ -14,16 +14,51 @@ PILOT = ("4e210790188a0356", "cbafae4011f8117b", "1f881a956841fe4f",
          "d2509b7ca26e23a0", "ce753d7eea707e6a")
 
 
-def records():
+def candidate_screen(records, toks):
+    """Upper bound only. No candidate code runs or enters the model."""
+    import csv
+    from hashlib import sha256
+    from bugfix_agent.v2 import prompt, output_budget
+    from bugfix_agent.model import chat_ids
+    def rank(value):
+        return sha256(('mtech-goldset-eval-v1:'+value).encode()).digest()
+    pilots = {r['repo'] for r in records if r['fingerprint'] in PILOT}
+    chosen = {}
+    for r in sorted(records, key=lambda x:rank(x['fingerprint'])):
+        if r['fingerprint'] not in PILOT and str(r['committed_at'])[:10] > '2024-09-19':
+            chosen.setdefault(r['repo'],r)
+    ordered = sorted(chosen,key=rank)
+    with (cpu.ROOT/'research/protocol/goldset-evaluation-sample.csv').open(encoding='utf-8-sig') as f:
+        prior = [r['fingerprint'] for r in csv.DictReader(f)]
+    if [chosen[k]['fingerprint'] for k in ordered[:30]] != prior:
+        raise ValueError('v1 order mismatch')
+    for repo in ordered[30:]+ordered[:30]:
+        r = chosen[repo]
+        reason = 'pilot' if repo in pilots else 'pending'
+        if reason=='pending':
+            try:
+                cpu.validate(dict(r,goldset_revision=cpu.CONFIG['goldset']))
+                for tok in toks.values():
+                    cap=output_budget(len(tok.encode(r['source_before'],add_special_tokens=False)),cpu.CONFIG['output_cap'])
+                    if len(chat_ids(tok,prompt(r,[],'','')))+cap+cpu.CONFIG['feedback_limit']+16>cpu.CONFIG['input_limit']:
+                        reason='budget'
+            except ValueError:
+                reason='validation'
+        print('POOL',r['fingerprint'],repo,r['granularity'],reason,'prior' if r['fingerprint'] in prior else 'fresh',flush=True)
+
+
+def records(toks=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "goldset"
         cpu.worker.checkout({"repo":"andysalvo/goldset"}, cpu.CONFIG["goldset"], folder)
         with (folder / "oracles.jsonl").open(encoding="utf8") as f:
             cases = {}
+            pool = []
             for line in f:
                 if not line.strip():
                     continue
                 record = json.loads(line)
+                pool.append(record)
                 fp = record["fingerprint"]
                 if fp in PILOT:
                     if fp in cases:
@@ -32,14 +67,16 @@ def records():
                     cases[fp] = record
         if set(cases) != set(PILOT):
             raise ValueError("missing pinned development tasks")
+        if toks:
+            candidate_screen(pool,toks)
         return cases
 
 
 def main(root):
-    cases = records()
     toks = {k:pinned_tokenizer(v) for k,v in cpu.CONFIG["models"].items()}
     with tempfile.TemporaryDirectory() as tmp:
         cpu.worker.build(Path(tmp))
+    cases = records(toks)
     summary = {}
     for i, fp in enumerate(PILOT):
         started = time.perf_counter()
