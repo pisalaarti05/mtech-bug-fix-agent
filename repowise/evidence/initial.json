@@ -1,0 +1,171 @@
+{
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "version": "version: 1.2.0-dev (build 13565, commit 223a76a1f)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "options": [
+    "--offline",
+    "-t",
+    "4",
+    "-ngl",
+    "0",
+    "-c",
+    "2048",
+    "-n",
+    "256",
+    "--temp",
+    "0",
+    "-s",
+    "42",
+    "--no-warmup",
+    "-no-cnv",
+    "--no-display-prompt",
+    "--perf"
+  ],
+  "rows": {
+    "a": {
+      "input_sha256": "3316b80b304fac27db2cbc109299bb7b48fc3cb33e52919e792c5b016be7acbc",
+      "seconds": 6.027,
+      "peak_mib": 1703.93,
+      "exit": 0,
+      "prompt_tokens": 108.0,
+      "decode_runs": 56.0,
+      "load_ms": 1530.81,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function name is incorrect. It should be 'double' instead of 'number'.",
+        "replacement": "def double(n):\n    return n * 2"
+      },
+      "status": "invalid"
+    },
+    "b": {
+      "input_sha256": "2e993cd5a7ca28b8e4e6fe8dda7ec3ecfb5f2e03d7daa1496f0e95468d0d59fb",
+      "seconds": 4.111,
+      "peak_mib": 1705.59,
+      "exit": 0,
+      "prompt_tokens": 122.0,
+      "decode_runs": 26.0,
+      "load_ms": 1108.8,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "",
+        "replacement": ""
+      },
+      "status": "invalid"
+    },
+    "c": {
+      "input_sha256": "0d3f1fca796a9da135675591940b6810d0d9c0bcebfde9b8a0f5b13e1f51b02e",
+      "seconds": 4.188,
+      "peak_mib": 1705.27,
+      "exit": 0,
+      "prompt_tokens": 119.0,
+      "decode_runs": 40.0,
+      "load_ms": 1074.74,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function does not contain any issues.",
+        "replacement": "The function is already correct."
+      },
+      "status": "invalid"
+    },
+    "d": {
+      "input_sha256": "1759ef934e42212647e80b527e5195b58fafcdf0e6f63f9ba9097e8ab86ccd99",
+      "seconds": 4.114,
+      "peak_mib": 1703.2,
+      "exit": 0,
+      "prompt_tokens": 103.0,
+      "decode_runs": 41.0,
+      "load_ms": 934.99,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function is already correctly implemented to accept ages 18 and above.",
+        "replacement": ""
+      },
+      "status": "abstain"
+    },
+    "e": {
+      "input_sha256": "aaad56c7395341663195795a00b753621b1080558d9b2daab4255ab172eee6f5",
+      "seconds": 5.865,
+      "peak_mib": 1704.36,
+      "exit": 0,
+      "prompt_tokens": 105.0,
+      "decode_runs": 94.0,
+      "load_ms": 953.91,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function `total` does not correctly calculate the sum of all numeric charges, including credits. It simply returns the maximum value of the charges, which is not the desired behavior.",
+        "replacement": "To correctly calculate the sum of all numeric charges, including credits, you should use the `sum` function instead of `max`. Here's the corrected function:"
+      },
+      "status": "invalid"
+    },
+    "f": {
+      "input_sha256": "678784304290d0c3fd0f9f76395dd0341c66047b2d0e5f46ef9903c9d1d73164",
+      "seconds": 4.028,
+      "peak_mib": 1704.05,
+      "exit": 0,
+      "prompt_tokens": 103.0,
+      "decode_runs": 41.0,
+      "load_ms": 971.66,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function already meets the requirement of accepting scores strictly above 50.",
+        "replacement": ""
+      },
+      "status": "abstain"
+    },
+    "g": {
+      "input_sha256": "63f1809513a05fa69f2d2124a656d5d94aaeaacae4616f97edea8e1a69979443",
+      "seconds": 4.254,
+      "peak_mib": 1704.18,
+      "exit": 0,
+      "prompt_tokens": 104.0,
+      "decode_runs": 51.0,
+      "load_ms": 942.25,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function `peak` is already defined to return the maximum value in a list of numbers. No need to redefine it.",
+        "replacement": ""
+      },
+      "status": "abstain"
+    },
+    "h": {
+      "input_sha256": "9dc655740ffbc82e5ce3930c260ee821b46621d345aee271e18b60f3941d75d8",
+      "seconds": 4.887,
+      "peak_mib": 1703.73,
+      "exit": 0,
+      "prompt_tokens": 99.0,
+      "decode_runs": 58.0,
+      "load_ms": 1064.14,
+      "context_cut": false,
+      "stop": "eos",
+      "answer": {
+        "issue": "none",
+        "line": 0,
+        "reason": "The function `wrap` returns a fresh list containing `x` without any modifications.",
+        "replacement": "The function `wrap` is already correct and does not need any changes."
+      },
+      "status": "invalid"
+    }
+  },
+  "median_s": 4.221,
+  "usable": 3
+}

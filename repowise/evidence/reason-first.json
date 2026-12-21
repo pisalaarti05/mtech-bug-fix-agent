@@ -1,0 +1,355 @@
+{
+  "scans": [
+    [
+      [
+        "a.py",
+        "b.py",
+        "c.py",
+        "d.py",
+        "e.py",
+        "f.py",
+        "g.py",
+        "h.py"
+      ],
+      [
+        [
+          "a.py",
+          "F821",
+          2
+        ],
+        [
+          "b.py",
+          "B006",
+          1
+        ],
+        [
+          "c.py",
+          "F601",
+          2
+        ]
+      ],
+      43.25
+    ],
+    [
+      [
+        "a.py",
+        "b.py",
+        "c.py",
+        "d.py",
+        "e.py",
+        "f.py",
+        "g.py",
+        "h.py"
+      ],
+      [
+        [
+          "a.py",
+          "F821",
+          2
+        ],
+        [
+          "b.py",
+          "B006",
+          1
+        ],
+        [
+          "c.py",
+          "F601",
+          2
+        ]
+      ],
+      38.69
+    ]
+  ],
+  "tree": {
+    ".env": "66540b8fbacec212a54db943d8a80b368f67711dbe3631f7454fd53da6747ca5",
+    "a.py": "ec1e705398ccb482df028ebdfb677c1a39f6ed60bda4388bca660c47e56b18c5",
+    "b.py": "b8edad940c95850dc67ad024183e637ff6a82eef8ced51a62e8c90b0b2eba880",
+    "c.py": "afc5745bc59853af7883a1b96b17f3e7eb212598bb8c0d12ba0a033c9fca0946",
+    "d.py": "d3e11100954ad5e82d4ae98bd4328370fd4bfc9c4761aab70979de23ca4ebaf8",
+    "e.py": "071045804e5d33394254e1b012b7cebd7337fecec8593b5c1bea6a8d7805d90e",
+    "f.py": "403c65037c2cdabaabc1ad1a5ab9e8d49f35132fb05a1a2ea9002f2cabc66530",
+    "g.py": "a9a59f124d6c7e5bdde64763f7dea3f9cf65bef807448861d4c438d9fefb0e67",
+    "h.py": "1e26aea300cb5fc18f90bc620282f02d5e09386405b5c848de1a07ff4b9508f6",
+    "pyproject.toml": "66540b8fbacec212a54db943d8a80b368f67711dbe3631f7454fd53da6747ca5",
+    ".venv/ignored.py": "66540b8fbacec212a54db943d8a80b368f67711dbe3631f7454fd53da6747ca5",
+    "build/generated.py": "66540b8fbacec212a54db943d8a80b368f67711dbe3631f7454fd53da6747ca5"
+  },
+  "checks": {
+    "a": {
+      "original": {
+        "test_id": "test_a",
+        "state": "undefined number",
+        "ms": 55.06
+      },
+      "reference": {
+        "test_id": "test_a",
+        "state": "pass",
+        "ms": 53.55
+      }
+    },
+    "b": {
+      "original": {
+        "test_id": "test_b",
+        "state": "assertion",
+        "ms": 54.12
+      },
+      "reference": {
+        "test_id": "test_b",
+        "state": "pass",
+        "ms": 56.01
+      }
+    },
+    "c": {
+      "original": {
+        "test_id": "test_c",
+        "state": "assertion",
+        "ms": 55.95
+      },
+      "reference": {
+        "test_id": "test_c",
+        "state": "pass",
+        "ms": 57.0
+      }
+    },
+    "d": {
+      "original": {
+        "test_id": "test_d",
+        "state": "assertion",
+        "ms": 53.52
+      },
+      "reference": {
+        "test_id": "test_d",
+        "state": "pass",
+        "ms": 55.79
+      }
+    },
+    "e": {
+      "original": {
+        "test_id": "test_e",
+        "state": "assertion",
+        "ms": 53.27
+      },
+      "reference": {
+        "test_id": "test_e",
+        "state": "pass",
+        "ms": 60.27
+      }
+    },
+    "f": {
+      "original": {
+        "test_id": "test_f",
+        "state": "pass",
+        "ms": 55.48
+      }
+    },
+    "g": {
+      "original": {
+        "test_id": "test_g",
+        "state": "pass",
+        "ms": 55.8
+      }
+    },
+    "h": {
+      "original": {
+        "test_id": "test_h",
+        "state": "pass",
+        "ms": 55.16
+      }
+    }
+  },
+  "cycle": {
+    "edit_ms": 25.18,
+    "rescan": [
+      [
+        "b.py",
+        "B006",
+        1
+      ],
+      [
+        "c.py",
+        "F601",
+        2
+      ]
+    ],
+    "after": {
+      "test_id": "test_a",
+      "state": "pass",
+      "ms": 53.43
+    },
+    "restored": {
+      "test_id": "test_a",
+      "state": "undefined number",
+      "ms": 53.51
+    },
+    "unchanged": true
+  },
+  "python": "3.12.10",
+  "ruff": "ruff 0.11.12",
+  "inference": {
+    "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "version": "version: 1.2.0-dev (build 13565, commit 223a76a1f)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "options": [
+      "--offline",
+      "-t",
+      "4",
+      "-ngl",
+      "0",
+      "-c",
+      "2048",
+      "-n",
+      "256",
+      "--temp",
+      "0",
+      "-s",
+      "42",
+      "--no-warmup",
+      "-no-cnv",
+      "--no-display-prompt",
+      "--perf"
+    ],
+    "rows": {
+      "a": {
+        "input_sha256": "2e46dd21bbc9e397ba2d32606c586b17a37a345c90630e7238f14edc334b435a",
+        "seconds": 4.892,
+        "peak_mib": 1705.35,
+        "exit": 0,
+        "prompt_tokens": 120.0,
+        "decode_runs": 36.0,
+        "load_ms": 1134.23,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "Undefined variable 'number'",
+          "issue": "F821",
+          "line": 2,
+          "replacement": "def double(n):\n    return n * 2"
+        },
+        "status": "preview"
+      },
+      "b": {
+        "input_sha256": "c643640db448e26a8bac39ff0803f7c7a4fa7ccfa00cdf1d1556ffe3c9ad8bbf",
+        "seconds": 4.932,
+        "peak_mib": 1707.34,
+        "exit": 0,
+        "prompt_tokens": 134.0,
+        "decode_runs": 52.0,
+        "load_ms": 1141.98,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function does not return the updated list, it only appends the item to the list and does not return it.",
+          "issue": "none",
+          "line": 1,
+          "replacement": "def add(x, items=[]): items.append(x); return items"
+        },
+        "status": "invalid"
+      },
+      "c": {
+        "input_sha256": "e4e250224680f2d7e7994918a04d617bb0b3fec03f6e72693aac19567e86646f",
+        "seconds": 4.846,
+        "peak_mib": 1707.57,
+        "exit": 0,
+        "prompt_tokens": 131.0,
+        "decode_runs": 55.0,
+        "load_ms": 1198.53,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function `colors` returns a dictionary with duplicate keys 'red', which is not allowed in Python.",
+          "issue": "F601",
+          "line": 2,
+          "replacement": "def colors(): return {'red': 1, 'blue': 2}"
+        },
+        "status": "preview"
+      },
+      "d": {
+        "input_sha256": "ea6e05749231fba916e6772dab8f8f42cf2c414d4eb2418eef739f6efb143f2e",
+        "seconds": 4.635,
+        "peak_mib": 1704.52,
+        "exit": 0,
+        "prompt_tokens": 115.0,
+        "decode_runs": 45.0,
+        "load_ms": 1244.79,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function `adult` does not return the expected result for ages less than 18.",
+          "issue": "none",
+          "line": 1,
+          "replacement": "def adult(age):    return age >= 18"
+        },
+        "status": "invalid"
+      },
+      "e": {
+        "input_sha256": "22fa513fcae5a3cac02458b1c0452dd282abc89da461e36cd0841fc861f8a90e",
+        "seconds": 13.452,
+        "peak_mib": 1705.78,
+        "exit": 0,
+        "prompt_tokens": 117.0,
+        "decode_runs": 255.0,
+        "load_ms": 1146.55,
+        "context_cut": false,
+        "stop": "limit_or_error",
+        "status": "incomplete",
+        "raw": "{\"reason\":\"The function `total` is supposed to return the sum of all numeric charges, including credits. However, it currently returns the maximum value of the charges, which is not what is expected. The function should iterate through the charges and sum them up. The current implementation does not handle credits correctly, as it only considers the maximum value of the charges. The function should also handle the case where there are no charges at all, in which case it should return 0. The function should also handle the case where there are credits, in which case it should include them in the sum. The function should also handle the case where there are both charges and credits, in which case it should include both in the sum. The function should also handle the case where there are both charges and credits, in which case it should include both in the sum. The function should also handle the case where there are both charges and credits, in which case it should include both in the sum. The function should also handle the case where there are both charges and credits, in which case it should include both in the sum. The function should also handle the case where there are both charges and credits, in which case it should include both in the sum. The function should also handle the"
+      },
+      "f": {
+        "input_sha256": "1119a12aa938a17d0c07486230a9a64f9b3c54e63155619a0916819f981043f4",
+        "seconds": 4.785,
+        "peak_mib": 1706.49,
+        "exit": 0,
+        "prompt_tokens": 115.0,
+        "decode_runs": 58.0,
+        "load_ms": 1111.7,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function `qualifies` does not check if the score is strictly above 50. It only checks if the score is greater than 50.",
+          "issue": "none",
+          "line": 1,
+          "replacement": "def qualifies(score): return score > 50"
+        },
+        "status": "invalid"
+      },
+      "g": {
+        "input_sha256": "9add5fe7079c4d0231a766e4bb1fbcfccecf291010c649b045a13fcb026504d8",
+        "seconds": 4.052,
+        "peak_mib": 1705.65,
+        "exit": 0,
+        "prompt_tokens": 116.0,
+        "decode_runs": 39.0,
+        "load_ms": 1124.13,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function `peak` is already correctly defined to return the largest value in a nonempty list of numbers.",
+          "issue": "none",
+          "line": 0,
+          "replacement": ""
+        },
+        "status": "abstain"
+      },
+      "h": {
+        "input_sha256": "cf78851d51a24d85d1fe874faf2765b56bbf51dd56a2740e157b2f8cc3b988f2",
+        "seconds": 4.463,
+        "peak_mib": 1705.06,
+        "exit": 0,
+        "prompt_tokens": 111.0,
+        "decode_runs": 49.0,
+        "load_ms": 1026.08,
+        "context_cut": false,
+        "stop": "eos",
+        "answer": {
+          "reason": "The function `wrap` returns a list containing the input `x`, which is correct according to the specification.",
+          "issue": "none",
+          "line": 1,
+          "replacement": "def wrap(x):\n    return [x]"
+        },
+        "status": "invalid"
+      }
+    },
+    "median_s": 4.8155,
+    "usable": 3
+  }
+}
