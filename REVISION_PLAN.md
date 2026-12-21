@@ -1,6 +1,6 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 next · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 underway · Additional spending limit ₹0
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -56,6 +56,8 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 
 ## 4 · Run and verify
 
+- [x] Prepare [batch runner and instructions](research/v2/phase4.md). Verify the first five plan identities and both tokenizer paths using synthetic attempts.
+- [ ] Owner runs Batch 1 first wave for both models. Verify 30 private first attempts and Docker controls before revision.
 - [ ] Warm up outside timing. Rotate all six A/B/C permutations evenly across tasks. Alternate model order across batches to avoid constant reloads. Keep paired conditions on the same GPU type and runtime when possible. Log hardware and session changes. Separate synchronized generation time, retrieval, tests, end-to-end latency and setup. Avoid pooled speed claims across unlike hardware.
 - [ ] Save one atomic record per protocol/task/model/arm/attempt/branch with prompt evidence, revision parent, token usage, raw and applied code digests, test logs, verdict, timings and environment. Persist outside ephemeral runtime after each task. Keep raw evidence private and separate from untrusted workers. Commit only permitted, sanitised research records and manifests to the repository. Verify checkpoint integrity before resuming.
 - [ ] For every batch check six first-attempt cells per task, valid branch counts, no duplicate IDs, correct input retention, no reference leakage, and verified pass evidence. Pause for systematic errors. Finish incomplete pairs before analysis. Audit all passes and report how many have independent extra tests where available.
@@ -108,3 +110,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | 6,144-token CPU screen completed at 2b7040e. Of 142 ranked repositories, 30 qualified (23 fresh), one was unresolved. Both screens fall below 60. | [Screening decision and power](research/v2/protocol.md) and [run](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50752202293) | Recommend feasibility scope. Await owner decision before revised parser pilot, GPU validation, live recovery, capacity cutoff and manifest freeze. |
 | 2026-12-21 | Option A approved. Cohort pinned at 34a950d with 23 fresh repositories, 24 test IDs and no v1 overlap. | [Protocol and operator checks](research/v2/protocol.md) | Validate T4 input length, checkpoint handoff and parser. Record free capacity and cutoff before final scoring. |
 | 2026-12-21 | Phase 3 closed. Both T4 checks at 6,144 tokens and downloaded checkpoint recovery verified. Diagnostic replay confirmed one etils test passing twice for each Qwen C candidate. No revision recovery claim. | [Evidence](research/v2/phase3.md) and [frozen protocol](research/v2/protocol.md) at 5299401. Study code 38e4c2b. | Phase 4 starts with batch preparation. No scored attempts yet. Free compute only through 20 January 2027 IST. Log checkout separately. Full-length decoding and abrupt interruption remain untested. |
+| 2026-12-21 | Phase 4 orchestration pinned before scoring. GPU source 0decad9, notebook 31c441e, CPU runner 94f47ce with Linux-compatible path ordering on Windows. No scored generations. | [CPU simulation](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50762385679) matched five plan identities. Both synthetic model paths resumed after three tasks and skipped successful parents. | Run [Batch 1](research/v2/phase4.md) first wave. Keep private downloads and report elapsed times and Docker verdicts. |
