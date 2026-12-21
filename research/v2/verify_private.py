@@ -71,6 +71,8 @@ def decide(row, runs, unchanged, eligible):
     if verdict == "collection":
         return "unresolved", "Collection or selection error without conclusive attribution"
     if verdict == "unverified_import":
+        if e.get("attribute") == ["module", "Socket"] and e["loads"] and not e["calls"]:
+            return "unresolved", "Socket missing at test call; loaded source matched but zero module calls"
         return "unresolved", "Missing module or execution proof"
     if e.get("exception"):
         return "unresolved", "Test raised " + e["exception"][0]
@@ -109,7 +111,8 @@ def verify(path):
         if verdict in ("assertion", "pass"):
             require(len(ids) == len(set(ids)) and ids and e["loads"][0][2] == e["disk"], key)
         evidence.append(dict(fingerprint=fp, run=label, verdict=verdict, disk=e["disk"],
-                             loads=len(e["loads"]), digest_match=bool(e["loads"]) and
+                             loads=len(e["loads"]), origin_match=e.get("origin") == "/case/" + paths[fp],
+                             digest_match=bool(e["loads"]) and
                              all(item[2] == e["disk"] for item in e["loads"]),
                              module_calls=e["calls"], exact_ids=sorted(e["collected"]) == sorted(ids),
                              phases=len(e["reports"]), errors=e["errors"], exit=e.get("exit", ""),
