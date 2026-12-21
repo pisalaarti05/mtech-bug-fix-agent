@@ -1,4 +1,5 @@
-> **Phase 4 ready for operator-run Batch 1.** Use [Study 1.1](research/v2/phase4.md) and the [pre-execution review](research/v2/guide_review.md). All five batches passed CPU simulation for both models. No scored results yet.
+> **Batch 1 verified.** Five of 23 repositories completed. No verified pass in the first five. [Batch 1 audit and Batch 2 instructions](research/v2/phase4.md). Next run Batch 2 first wave, DeepSeek then Qwen.
+
 
 
 
