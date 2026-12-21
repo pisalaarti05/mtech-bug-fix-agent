@@ -1,4 +1,8 @@
-# Phase 4 | Private execution
+# Phase 4 | Study 1.1 private execution
+
+Use the [pre-execution amendment](guide_review.md). Reopen the notebook from GitHub. Confirm STUDY 1.1 and revision 0ce1a026 after cell 1. Do not use an already-open older copy. [CPU integration](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50763245162) verified all 23 plan identities and ten model/batch simulations with synthetic outputs. The largest observed token-length deviation was 4.982%. No complete target string or matching whole snippet across arms B and C was found after whitespace normalization. Partial overlap and specification leakage remain possible.
+
+Check that no previous batch download shares the required filename. Preserve any older copy separately. On each run record the final SESSION SECONDS line, interruptions and download names. Check every cap hit before starting a revision wave. Keep terminal summaries separate from private code and logs.
 
 Use [the notebook](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase4.ipynb) on a fresh free T4 per model and wave. Only the owner operates Colab. Keep all downloads private. The CPU script reads the default Windows Downloads directory. Each batch number is one-based. Run batch 1 first.
 
