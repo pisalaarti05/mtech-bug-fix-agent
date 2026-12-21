@@ -1,0 +1,31 @@
+# Pre-execution review | Amendment 1.1 | 21 December 2026
+
+This internal review supplements [the frozen design](protocol.md) before the first scored generation. It does not represent guide approval. Retain the 23 repositories, ranks, test IDs, model snapshots, order, budgets, extraction rules, stop date and spending limit. No reserve, prompt tuning, model selection, fine-tuning or pilot pooling. Preserve the original plan and pilot evidence. Report deviations separately.
+
+## What the study can establish
+
+Use the working title **Feasibility of repository context and diagnostic retries for known-location Python repair**. The location, task specification and buggy target are supplied. There is no localization experiment. The contribution is a controlled comparison and an auditable account of where attempted repairs fail. General bug resolution, semantic correctness, production readiness and guaranteed improvement are outside scope.
+
+- The unit is a repository. Report 23 tasks, 24 designated test IDs, 138 first attempts and at most 276 revisions. Repeated verification is one outcome. Function tracing counts calls inside the module. It cannot establish line coverage of the changed code.
+- Make the full denominator visible. Report both verified passes over 23 and paired results on resolved common tasks. Show attempted, verified, unresolved and missing counts for each arm. Display the complete 142-repository flow, prior exposure and both token screens. Commit dates alone cannot exclude contamination. The five development records and seven previously evaluated eligible repositories never enter scoring.
+- Target-only versus BM25 changes both content and length. BM25 versus the seeded control tests one length-matched draw. Files differ but snippets may overlap semantically, duplicate text or contain relevant helpers. No claim that C is irrelevant. Explicitly disclose specification provenance and whether it reveals the repair. Flag exact target duplication and suspicious test or reference context before scoring. Never remove cases for being easy or difficult.
+- Count failures before pytest separately from behavioral failures. Report the fraction reaching tests. If no candidates reach tests, report the pipeline failure and leave conditional behavioral success undefined. A passing designated regression does not prove a general fix. Inspect every pass for test circumvention, hard-coded outputs and collateral edits, keeping the mechanical verdict separate. Report zero independent tests if none were performed.
+- The feedback prompt adds a bounded category and sometimes a syntax line. Do not describe it as giving full tracebacks. Compare only retries of the same verified failed parent. Report the number of eligible parents, paired revisions, identical outputs and missing branches. A first pass has no retry. The pilot diagnostic passes are not recoveries.
+
+## Pre-outcome amendment
+
+The original evaluator could leave a candidate-only runtime error or a mixed pass/assertion outcome unresolved, blocking later tasks. Study 1.1 recognises a failed test call only with the exact expected module, source hash, test IDs, complete setup/call/teardown records, successful setup and teardown, traced calls, exception evidence and pytest exit 1. Assertion-only failures retain the assertion diagnostic. Other supported failures receive the generic runtime message in [the runner](batch23.py). No exception text or test content enters the prompt. This applies to candidates only. Eligibility controls and pass criteria are unchanged. The pilot remains historical. No scored observations existed when this was adopted.
+
+Keep genuine ambiguity unresolved. For an infrastructure interruption retry verification on the same saved candidate. If still unresolved, preserve the evidence, stop the affected batch and record the deviation before any resumption. Never substitute a favorable generation. A lost unsaved attempt requires a logged interruption and deterministic replay. Record cap hits separately and review completeness without granting manual passes.
+
+## Analysis decisions before seeing results
+
+1. Report per-model B minus A and B minus C as percentage-point differences with all four paired cells. Use a 95% paired Wilson score difference interval with observed binary correlation (use zero covariance when a margin is constant) and exact two-sided conditional binomial McNemar tests. Holm-adjust the four contrasts together. Empty comparisons are undefined and retain their family slot conservatively at p=1 for adjustment. With zero discordance use the frozen exact bound and no directional claim. Treat all inference as exploratory.
+2. For missing cells, give bounds by assigning unknown outcomes in the two opposing directions per contrast, keeping known values fixed. Never silently drop an entire task. Report cumulative pass by two attempts separately for neutral and feedback. With no eligible parents, recovery is undefined. Never pool models or arms as independent observations.
+3. Report per-task and median with interquartile range for input, output, synchronized generation time and separate setup, retrieval and CPU costs. Separate successful, failed and capped generations. No speed claims from unpaired session times. Report manual waiting as such. The 6,144-token test used short outputs and does not guarantee peak decoding capacity.
+4. Select illustrative cases before prose drafting. For each model and contrast select the earliest manifest row in each nonempty group of wins, losses and both-fail. For retry differences use the earliest eligible discordant parent in manifest then A/B/C order. Label secondary examples and disclose absent groups.
+5. Before writing, reconcile task rows, denominators and all headline numbers against saved evidence. Map each actual guide comment to the revision, evidence and manuscript location. Check citations against primary papers and confirm guide approval separately.
+
+## Execution boundary
+
+Use runner revision 0ce1a026f78eda409e9f9fb37e85359e8924044d and the Study 1.1 notebook. Keep historical feasibility23-v1 plan hashes intact. The revision and session metadata identify the amendment. Preserve private checkpoints. Do not append new outcomes to earlier versions. No GPU time has been spent on scored tasks in this review.
