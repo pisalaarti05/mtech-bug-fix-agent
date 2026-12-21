@@ -5,7 +5,7 @@
     "qwen": {"id": "Qwen/Qwen2.5-Coder-7B-Instruct", "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242", "eot": "<|im_end|>", "license": "Apache-2.0"},
     "deepseek": {"id": "deepseek-ai/deepseek-coder-6.7b-instruct", "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807", "eot": "<|EOT|>", "license": "DeepSeek model license"}
   },
-  "packages": {"transformers": "5.27.1", "accelerate": "1.16.0", "bitsandbytes": "0.51.0", "huggingface_hub": "2.7.0", "torch": "2.14.1+cu130"},
+  "packages": {"jinja2": "3.1.6", "transformers": "5.27.1", "accelerate": "1.16.0", "bitsandbytes": "0.51.0", "huggingface_hub": "2.7.0", "torch": "2.14.1+cu130"},
   "seed": 20261221,
   "input_limit": 4096,
   "context_window": 16384,
