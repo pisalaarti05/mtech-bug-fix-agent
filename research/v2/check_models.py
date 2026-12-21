@@ -6,6 +6,7 @@ from transformers import AutoConfig
 from bugfix_agent.model import pinned_tokenizer, chat_ids
 
 cfg = json.loads(Path("configs/v2.yaml").read_text())
+print("Validating both native templates")
 for key, spec in cfg["models"].items():
     tok = pinned_tokenizer(spec)
     model = AutoConfig.from_pretrained(spec["id"], revision=spec["revision"], trust_remote_code=False)
