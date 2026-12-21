@@ -14,6 +14,51 @@ PILOT = ("4e210790188a0356", "cbafae4011f8117b", "1f881a956841fe4f",
          "d2509b7ca26e23a0", "ce753d7eea707e6a")
 
 
+def strict_pool(pool,toks):
+    """Screen public sources only. Export identities and statuses, never code or logs."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Lock
+    lock=Lock()
+    def screen(pair):
+        i,r=pair
+        rec=dict(r,goldset_revision=cpu.CONFIG['goldset'])
+        status='unresolved'
+        identity='-'
+        try:
+            cpu.validate(rec)
+            with tempfile.TemporaryDirectory() as tmp:
+                base=Path(tmp)
+                before=base/'buggy'
+                cpu.worker.checkout(rec,rec['parent'],before)
+                rel=rec['module'].replace('.','/')+'.py'
+                if not (before/rel).is_file():
+                    rel='src/'+rel
+                task={k:rec[k] for k in ('fingerprint','spec','source_before','granularity')}
+                task['chunks']=[cpu.asdict(c) for c in cpu.eligible_chunks(before,rel,rec['test_file'])]
+                with lock:
+                    plan=prepare(task,toks,cpu.CONFIG,i)
+            with lock, tempfile.TemporaryDirectory() as tmp:
+                job=Path(tmp)/'job'
+                cpu.evaluate(rec,job,Path(tmp),[],'prepare')
+                if digest(load(job/'task.json'))!=plan['inputs']:
+                    raise ValueError('input drift')
+                identity=digest([plan,rec['parent'],rec['commit'],rec['fail_to_pass']])
+                status='ready'
+        except ValueError as exc:
+            msg=str(exc)
+            if msg=='strict preflight failed':
+                status='control'
+            elif any(x in msg for x in ('matching','joint length','BM25','independent context','mandatory target')):
+                status='context'
+            elif msg in ('partial file','ambiguous target','incomplete target boundary'):
+                status='boundary'
+        except (OSError,subprocess.SubprocessError,SyntaxError,KeyError):
+            pass
+        with lock: print('SCREEN',rec['fingerprint'],status,identity,flush=True)
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        list(workers.map(screen,enumerate(pool)))
+
+
 def candidate_screen(records, toks):
     """Upper bound only. No candidate code runs or enters the model."""
     import csv
@@ -32,6 +77,7 @@ def candidate_screen(records, toks):
         prior = [r['fingerprint'] for r in csv.DictReader(f)]
     if [chosen[k]['fingerprint'] for k in ordered[:30]] != prior:
         raise ValueError('v1 order mismatch')
+    pending=[]
     for repo in ordered[30:]+ordered[:30]:
         r = chosen[repo]
         reason = 'pilot' if repo in pilots else 'pending'
@@ -44,10 +90,15 @@ def candidate_screen(records, toks):
                         reason='budget'
             except ValueError:
                 reason='validation'
+        if reason=='pending':
+            pending.append(r)
         print('POOL',r['fingerprint'],repo,r['granularity'],reason,'prior' if r['fingerprint'] in prior else 'fresh',flush=True)
 
 
-def records(toks=None):
+    return pending
+
+
+def records(toks=None, pending=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "goldset"
         cpu.worker.checkout({"repo":"andysalvo/goldset"}, cpu.CONFIG["goldset"], folder)
@@ -68,7 +119,7 @@ def records(toks=None):
         if set(cases) != set(PILOT):
             raise ValueError("missing pinned development tasks")
         if toks:
-            candidate_screen(pool,toks)
+            pending.extend(candidate_screen(pool,toks))
         return cases
 
 
@@ -76,7 +127,8 @@ def main(root):
     toks = {k:pinned_tokenizer(v) for k,v in cpu.CONFIG["models"].items()}
     with tempfile.TemporaryDirectory() as tmp:
         cpu.worker.build(Path(tmp))
-    cases = records(toks)
+    pending=[]
+    cases = records(toks,pending)
     summary = {}
     for i, fp in enumerate(PILOT):
         started = time.perf_counter()
@@ -106,6 +158,8 @@ def main(root):
         summary[fp]["seconds"] = round(time.perf_counter()-started,3)
         print("DEVELOPMENT", fp, json.dumps(summary[fp]), flush=True)
         save(root/"eligibility.json", summary)
+    if __import__('os').environ.get('GITHUB_ACTIONS')=='true':
+        strict_pool(pending,toks)
     if not any(r["status"]=="ready" for r in summary.values()):
         raise SystemExit("No eligible development tasks")
 
