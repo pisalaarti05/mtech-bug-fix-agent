@@ -1,0 +1,329 @@
+{
+ "goldset": "fe4f9bfbcb46637481242af2315c6b59951710b4",
+ "input_limit": 6144,
+ "tasks": [
+  {
+   "fingerprint": "dc83b6c74d2079a5",
+   "repo": "andialbrecht/sqlparse",
+   "granularity": "function",
+   "committed_at": "2025-11-29",
+   "parent": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+   "commit": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+   "test_file": "tests/test_split.py",
+   "fail_to_pass": [
+    "tests/test_split.py::test_split_begin_transaction"
+   ],
+   "screen_index": 8,
+   "screen_identity": "723b92de43c859a22cd052d84181cbbd669f252878c3f211787dd6afb7ffe735"
+  },
+  {
+   "fingerprint": "1eb6deb0dc8ab694",
+   "repo": "alvarofpp/validate-docbr",
+   "granularity": "function",
+   "committed_at": "2026-04-04",
+   "parent": "c3789082c017c5c27cb4303ea65c3fa93b0e4905",
+   "commit": "205c4aaf51c643df12a0a9895d492c4d14e4b988",
+   "test_file": "tests/test_CNPJ.py",
+   "fail_to_pass": [
+    "tests/test_CNPJ.py::TestCnpj::test_special_case"
+   ],
+   "screen_index": 10,
+   "screen_identity": "0b56c8c1ff1db77f51cf43f0a6fd8fb9385f681730280a109b1690aed368b176"
+  },
+  {
+   "fingerprint": "dee728eb7540c326",
+   "repo": "joeynyc/hermes-hud",
+   "granularity": "file",
+   "committed_at": "2026-05-08",
+   "parent": "541bfe7cb7dcbe1a355eaeafd136ad35d27e0f1d",
+   "commit": "9352d04cc79fbad229ef52600450fe0cb2a308f6",
+   "test_file": "tests/test_collectors.py",
+   "fail_to_pass": [
+    "tests/test_collectors.py::TestSessionsCollector::test_session_model_uses_schema_column"
+   ],
+   "screen_index": 14,
+   "screen_identity": "171e272797b06a23be8a7ff7a318565d934d28f78a9d3f1b7312066efb8c23c4"
+  },
+  {
+   "fingerprint": "e084c39afce496d5",
+   "repo": "SilentFleetKK/ai-market-pulse",
+   "granularity": "file",
+   "committed_at": "2026-07-09",
+   "parent": "9add4d681dc794dbafb57ecc4a3148e1d3cb0ef2",
+   "commit": "d725ba504f35fc09b835875f5794cd9c47c3c127",
+   "test_file": "tests/test_portfolio.py",
+   "fail_to_pass": [
+    "tests/test_portfolio.py::test_enrich_portfolio_offsetting_positions_get_gross_exposure_allocation"
+   ],
+   "screen_index": 16,
+   "screen_identity": "c32c3ece5496d2588801854b7a364a51f823eb406ad6e305efd1314b23a72f21"
+  },
+  {
+   "fingerprint": "3c6ac80dd630cd20",
+   "repo": "mahmoud/boltons",
+   "granularity": "function",
+   "committed_at": "2026-07-17",
+   "parent": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+   "commit": "1e61524a798ea73632029a013a7686036d5c126f",
+   "test_file": "tests/test_strutils.py",
+   "fail_to_pass": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "screen_index": 18,
+   "screen_identity": "81d3228d655049dfa13d36da8ae6876b55cfa4715af540fa1cc5acb2cc7f54f0"
+  },
+  {
+   "fingerprint": "baec56fe355bfaea",
+   "repo": "colcon/colcon-core",
+   "granularity": "file",
+   "committed_at": "2025-07-25",
+   "parent": "250164b8e3a88497deb68d5168a11c5e7707a04f",
+   "commit": "afd1de18abe0300af1063941fc4b33543e8f909f",
+   "test_file": "test/test_package_descriptor.py",
+   "fail_to_pass": [
+    "test/test_package_descriptor.py::test_get_recursive_dependencies",
+    "test/test_package_descriptor.py::test_get_recursive_dependencies_map"
+   ],
+   "screen_index": 24,
+   "screen_identity": "b43f908aea3a9d546ff8851c71c1f81864143a62d600dc915184e34decaf793a"
+  },
+  {
+   "fingerprint": "2153253a372f5a83",
+   "repo": "authlib/joserfc",
+   "granularity": "file",
+   "committed_at": "2024-12-03",
+   "parent": "6329b74edb21c0eac9b707bc07d990515ca98ab1",
+   "commit": "2b95926d21bfedb89b7775f9d973fcf98d9121d6",
+   "test_file": "tests/test_util.py",
+   "fail_to_pass": [
+    "tests/test_util.py::TestUtil::test_urlsafe_b64decode"
+   ],
+   "screen_index": 26,
+   "screen_identity": "2badf9573df48debc02c8a0f8b93441a4beadaaf208b579716af8da6c98d42d1"
+  },
+  {
+   "fingerprint": "c0e4cbcd39c64f0e",
+   "repo": "nossa-y/activity-frames",
+   "granularity": "function",
+   "committed_at": "2026-08-01",
+   "parent": "f8ef36c9c2f387a9b7bed1cb1b95b55cc773473f",
+   "commit": "465d8d9b01ac2664a544cef3fa64717d57582653",
+   "test_file": "tests/test_frames_emit.py",
+   "fail_to_pass": [
+    "tests/test_frames_emit.py::test_pages_for_segment_revisit_then_dwell"
+   ],
+   "screen_index": 27,
+   "screen_identity": "ad6a3236c31c461df7128f79c02664bd9c9ca1cb7a1f4f5e93e32b5c629fffa9"
+  },
+  {
+   "fingerprint": "32fa6fd87854de6c",
+   "repo": "joke2k/faker",
+   "granularity": "file",
+   "committed_at": "2026-03-12",
+   "parent": "36bff22c37b943e6c523407fec4dccc2242b36e2",
+   "commit": "a801a34f548861b68fd97b893bd58225a676381a",
+   "test_file": "tests/test_factory.py",
+   "fail_to_pass": [
+    "tests/test_factory.py::FactoryTestCase::test_includes_does_not_mutate_default_providers"
+   ],
+   "screen_index": 28,
+   "screen_identity": "e162afe568287389d06dff20577ea51a833f39e9538e05d8e7bedd91eb4ab2ee"
+  },
+  {
+   "fingerprint": "c85a1196cfc9b535",
+   "repo": "zhayujie/CowAgent",
+   "granularity": "function",
+   "committed_at": "2026-07-07",
+   "parent": "a94f4e3c186fd94081c7a9432fe787db767d4568",
+   "commit": "93162d2f1076df3c0d7d5a5d7f13d7780e89222c",
+   "test_file": "tests/test_edit_tool.py",
+   "fail_to_pass": [
+    "tests/test_edit_tool.py::TestEditFuzzyPreservesWhitespace::test_fuzzy_match_with_unindented_oldtext_preserves_file_indent"
+   ],
+   "screen_index": 31,
+   "screen_identity": "7b8bcc796a4419c5122ada0106ea7c1551fb924d661434e4acd1942d862e51b6"
+  },
+  {
+   "fingerprint": "b89c87c58d4c3584",
+   "repo": "agentevals-dev/agentevals",
+   "granularity": "function",
+   "committed_at": "2026-07-11",
+   "parent": "221febbe05927923242a5edc12e68a2b70fd5ae9",
+   "commit": "363b28b280b8b66595f8a1003e7d43c44f0ccde1",
+   "test_file": "tests/test_incremental_processor.py",
+   "fail_to_pass": [
+    "tests/test_incremental_processor.py::test_normalizes_timestamp_units[1770000000000-1770000000.0]"
+   ],
+   "screen_index": 33,
+   "screen_identity": "47ff845f33fd2ed10ed299c500ad20710d4cdcd66afa5fe4f96f479d1b57c0c9"
+  },
+  {
+   "fingerprint": "033320a7212b6c36",
+   "repo": "ernestofgonzalez/epub-utils",
+   "granularity": "function",
+   "committed_at": "2025-05-11",
+   "parent": "99bbacf036c7ea0c266d86aa252542a1d5fd8a81",
+   "commit": "f276869ee6ff410b423b38ab4105b79994c206a0",
+   "test_file": "tests/test_doc.py",
+   "fail_to_pass": [
+    "tests/test_doc.py::test_document_package"
+   ],
+   "screen_index": 34,
+   "screen_identity": "995319a4846d3fea41fe6110e6d4feff91c9ebc32eefb1d3bbbc5b23742fe887"
+  },
+  {
+   "fingerprint": "97099d96993bd0a3",
+   "repo": "AgentBudget/agentbudget",
+   "granularity": "function",
+   "committed_at": "2026-03-25",
+   "parent": "6c29cd9495ea354cf29dc0332aad3dd94ec98370",
+   "commit": "144a2b83ed3182339bc460a81aa29764e0fcfaef",
+   "test_file": "tests/test_circuit_breaker.py",
+   "fail_to_pass": [
+    "tests/test_circuit_breaker.py::test_loop_detector_detects_loop"
+   ],
+   "screen_index": 37,
+   "screen_identity": "6f93bb0bdd5f075e955c373ca3ed335e7d6abb21d5b9d0360e8d0a7d09add1d6"
+  },
+  {
+   "fingerprint": "4e2b2287ef293401",
+   "repo": "toon-format/toon-python",
+   "granularity": "function",
+   "committed_at": "2026-03-17",
+   "parent": "6b26984a01279defdcf40ab9d09bc418fe8133ac",
+   "commit": "728120d9bb03f5d12ec808848c9243859b492ec8",
+   "test_file": "tests/test_numeric_detection.py",
+   "fail_to_pass": [
+    "tests/test_numeric_detection.py::TestNumericLiteral::test_leading_zeros_rejected"
+   ],
+   "screen_index": 43,
+   "screen_identity": "445df4e127400817575dec8a4bbb13bc9e91276ef07ce28abdbfc43f77962358"
+  },
+  {
+   "fingerprint": "7914be910b658b49",
+   "repo": "androsovm/clorch",
+   "granularity": "function",
+   "committed_at": "2026-03-29",
+   "parent": "256791a434528c16337cf0b564978b66955ecb27",
+   "commit": "db9af33f3759ad0655dc959462925aaf5f03436e",
+   "test_file": "tests/test_jump_to_tmux_tab.py",
+   "fail_to_pass": [
+    "tests/test_jump_to_tmux_tab.py::TestStrategy3ClientSessionName::test_full_session_name_matches"
+   ],
+   "screen_index": 47,
+   "screen_identity": "b0c022b27075dc76c22a64351623c4ec966bf263ac55455b024513f72960f0ab"
+  },
+  {
+   "fingerprint": "9a89e0d023ac73af",
+   "repo": "he-yufeng/FindJobs-Agent",
+   "granularity": "function",
+   "committed_at": "2026-06-23",
+   "parent": "cbd76673e05ceeb8ee7429315cadcb0dcfc9d7b8",
+   "commit": "e419f7761573cc4d7a2978e6b12591f77c86c671",
+   "test_file": "tests/test_llm_utils.py",
+   "fail_to_pass": [
+    "tests/test_llm_utils.py::test_reasoning_models_do_not_support_temperature"
+   ],
+   "screen_index": 48,
+   "screen_identity": "aab1250f201c7a1ea2a43687294e6b2b7de7588da63a97a60672dceb60a847bf"
+  },
+  {
+   "fingerprint": "70b25c1df04dce39",
+   "repo": "SeraphimSerapis/tool-eval-bench",
+   "granularity": "function",
+   "committed_at": "2026-07-26",
+   "parent": "17cb0b9183623440dd47b6c0ec5be51b5c32bee6",
+   "commit": "dcc191b379844d943f3f0217ac9c48b9c15e6d7d",
+   "test_file": "tests/test_evaluators_extended.py",
+   "fail_to_pass": [
+    "tests/test_evaluators_extended.py::TestTC33::test_pass_direct_access_limitation_variants"
+   ],
+   "screen_index": 49,
+   "screen_identity": "3b1892ed1d6f4e5a2e6b92b50644dd6369081ebd195e631c903a455772856528"
+  },
+  {
+   "fingerprint": "f21b3c5335a39981",
+   "repo": "verygoodplugins/automem",
+   "granularity": "function",
+   "committed_at": "2026-03-25",
+   "parent": "9ac2fb29ea081c617b748c0cf0d733627770b689",
+   "commit": "95a58c99d1cb53e14fbf086ba65b66d67ad1ffbe",
+   "test_file": "tests/test_service_runtime.py",
+   "fail_to_pass": [
+    "tests/test_service_runtime.py::test_init_openai_passes_base_url_when_configured"
+   ],
+   "screen_index": 55,
+   "screen_identity": "56c5418ca41cae728dded2b32525eb300496d18ca8450b2dd78c535ea40a2f1e"
+  },
+  {
+   "fingerprint": "00ca10bbf964cfff",
+   "repo": "dynaconf/dynaconf",
+   "granularity": "function",
+   "committed_at": "2026-07-29",
+   "parent": "ec3bc0940369d1f2281633940fcb86facf057382",
+   "commit": "be353f7399899d4c224fcf3b9959b6470ed02ca8",
+   "test_file": "tests/test_utils.py",
+   "fail_to_pass": [
+    "tests/test_utils.py::test_nested_merge_token_is_cleaned_up_when_key_absent_in_old"
+   ],
+   "screen_index": 56,
+   "screen_identity": "6020cb0373e302e13574f833ca794418afbae99ca68c6bf0ccf36490036c9a66"
+  },
+  {
+   "fingerprint": "6d39f8f7c9796a12",
+   "repo": "Sendspin/sendspin-cli",
+   "granularity": "function",
+   "committed_at": "2026-03-10",
+   "parent": "48f954fb9fb016805963a1ac872ebc3040dbf7a3",
+   "commit": "2ced2c3ccf5ba232fb8a31b765fc050d1793e75d",
+   "test_file": "tests/test_hardware_volume.py",
+   "fail_to_pass": [
+    "tests/test_hardware_volume.py::test_get_sink_uses_default_sink_for_pipewire_backend_device"
+   ],
+   "screen_index": 59,
+   "screen_identity": "3f9001ad5eaf25f849c68949226323cce44b84c162f31fdbe67cdb06f6a46a97"
+  },
+  {
+   "fingerprint": "88042024eadfa374",
+   "repo": "jd/tenacity",
+   "granularity": "file",
+   "committed_at": "2026-02-17",
+   "parent": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+   "commit": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+   "test_file": "tests/test_utils.py",
+   "fail_to_pass": [
+    "tests/test_utils.py::test_find_ordinal"
+   ],
+   "screen_index": 61,
+   "screen_identity": "d05800c95c45a5d66f77528903c2dc21d7bf9ac2dd8a1c19ef947723eef2a9fd"
+  },
+  {
+   "fingerprint": "1834518a4636a3c9",
+   "repo": "fasouto/termaid",
+   "granularity": "function",
+   "committed_at": "2026-06-11",
+   "parent": "189ed5fb75ed217679032993eb2237bcd99216ed",
+   "commit": "053aa19dfb540a74cf88b9557dd982ea753bcda9",
+   "test_file": "tests/test_blockdiagram.py",
+   "fail_to_pass": [
+    "tests/test_blockdiagram.py::TestNestedGroups::test_doubly_nested_blocks_are_rendered"
+   ],
+   "screen_index": 62,
+   "screen_identity": "328c8a7b5d99350693eeef6a8b0a6a20689c4909c6c0555b6ebe5a11fb03abc3"
+  },
+  {
+   "fingerprint": "2c3a11bb03bbc34f",
+   "repo": "54yyyu/zotero-mcp",
+   "granularity": "function",
+   "committed_at": "2026-04-21",
+   "parent": "cf3d23fdde56bc2ae375123bcd15eb269690cc09",
+   "commit": "17c7f6c1947bc6d07cf835a870dc745775f51dfc",
+   "test_file": "tests/test_identifier_fields_markdown.py",
+   "fail_to_pass": [
+    "tests/test_identifier_fields_markdown.py::TestIsbnInMarkdown::test_isbn_rendered"
+   ],
+   "screen_index": 63,
+   "screen_identity": "5b2383748d9bbbaf6313742b26fa406f100afd2666c1a8c897ef883b82b2157b"
+  }
+ ]
+}
