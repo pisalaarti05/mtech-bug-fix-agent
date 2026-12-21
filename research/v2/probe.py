@@ -50,6 +50,12 @@ class Capture:
         evidence["reports"].append([result.nodeid, result.when, result.outcome])
         if hasattr(result, "wasxfail"):
             evidence["errors"] += 1
+        if call.when == "call" and call.excinfo:
+            exc = call.excinfo
+            evidence["exception"] = [exc.type.__name__, exc.traceback[-1].name,
+                                     exc.traceback[-1].lineno + 1]
+            if exc.type is AttributeError:
+                evidence["attribute"] = [type(exc.value.obj).__name__, exc.value.name]
         if call.when == "call" and call.excinfo and call.excinfo.type is AssertionError:
             evidence["assertion"].append(item.nodeid)
 
