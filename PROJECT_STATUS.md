@@ -1,3 +1,5 @@
+> **21 December 2026 | Phase 1** Follow the [v2 revision plan](REVISION_PLAN.md). The results below are historical v1 records. Both arms recorded 2/28 passes, with 1/28 remaining after syntax screening. All v2 verdicts await isolated verification.
+
 # Project Status
 
 **Status checked:** 2026-12-12  
