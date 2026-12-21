@@ -1,3 +1,5 @@
+> **21 December 2026 | Phase 1** Follow the [v2 revision plan](REVISION_PLAN.md). The results below are historical v1 records. Both arms recorded 2/28 passes, with 1/28 remaining after syntax screening. All v2 verdicts await isolated verification.
+
 # Repository-Aware Bug-Fix Agent
 
 An MTech research prototype that compares bug-fix suggestions from one language model with and without automatically retrieved Python code. It works on a disposable clone, records the exact commit, validates the suggested patch, and can run a test command before saving a local JSON record.
