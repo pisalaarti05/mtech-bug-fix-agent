@@ -60,6 +60,12 @@ def main(root):
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             summary[fp] = dict(status="excluded", reason=str(exc) if type(exc) is ValueError
                                else type(exc).__name__)
+        preflight = root / "jobs" / "cpu-evidence" / fp / "preflight.json"
+        if preflight.exists() and load(preflight)["record"] == digest(record):
+            summary[fp]["controls"] = [
+                [r["verdict"], r["evidence"].get("exception", [None])[0],
+                 len(r["evidence"]["collected"]), r["evidence"]["calls"]]
+                for r in load(preflight)["reports"]]
         summary[fp]["seconds"] = round(time.perf_counter()-started,3)
         print("DEVELOPMENT", fp, json.dumps(summary[fp]), flush=True)
         save(root/"eligibility.json", summary)
