@@ -1,4 +1,5 @@
-> **Phase 3 pilot and screening complete. Scope decision pending.** [Pilot evidence](research/v2/phase3.md) and [two eligibility screens](research/v2/protocol.md) support a feasibility study. At 6,144 tokens 23 fresh and 7 prior repositories qualify. Final scoring remains on hold.
+> **Option A approved.** [23 fresh repositories](research/v2/feasibility23.json) selected for an exploratory feasibility study. [GPU and parser checks](research/v2/protocol.md) remain before final scoring.
+
 
 
 > **21 December 2026 | Phase 1 complete.** The [private replay audit](research/v2/audit.md) found no verified passes for either arm among 19 eligible historical pairs. One target-only outcome remains unresolved. The earlier v1 figures below are retained for provenance. Follow the [revision plan](REVISION_PLAN.md) for Phase 2.
