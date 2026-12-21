@@ -123,6 +123,21 @@ def records(toks=None, pending=None, config=None):
         return cases
 
 
+def manifest_inputs(pending):
+    """Join the public screening ledger to pinned test IDs without loading model weights."""
+    import csv
+    with (Path(__file__).parent/'eligibility_6144.csv').open(encoding='utf-8-sig') as f:
+        ledger=list(csv.DictReader(f))
+    selected=[row for row in ledger if row['history']=='fresh' and row['status']=='ready']
+    if len(ledger)!=142 or len(selected)!=23 or len({r['repo'].lower() for r in selected})!=23:
+        raise ValueError('unexpected selection')
+    for row in selected:
+        rec=pending[int(row['screen_order'])-1]
+        if (rec['fingerprint'],rec['repo'],rec['granularity'])!=(row['fingerprint'],row['repo'],row['target']):
+            raise ValueError('screen order drift')
+        print('STUDY23',json.dumps({k:rec[k] for k in ('fingerprint','repo','granularity','committed_at','parent','commit','test_file','fail_to_pass')}),flush=True)
+
+
 def main(root):
     toks = {k:pinned_tokenizer(v) for k,v in cpu.CONFIG["models"].items()}
     with tempfile.TemporaryDirectory() as tmp:
@@ -161,7 +176,7 @@ def main(root):
         print("DEVELOPMENT", fp, json.dumps(summary[fp]), flush=True)
         save(root/"eligibility.json", summary)
     if __import__('os').environ.get('GITHUB_ACTIONS')=='true':
-        strict_pool(pending,toks,screen_config)
+        manifest_inputs(pending)
     if not any(r["status"]=="ready" for r in summary.values()):
         raise SystemExit("No eligible development tasks")
 
