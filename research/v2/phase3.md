@@ -1,4 +1,4 @@
-# Phase 3 pilot | Awaiting operator runs
+# Phase 3 pilot | First wave audited
 
 Only the project owner runs Colab. [Open the pilot](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase3.ipynb). Code is pinned to 993afc8 and the etils plan must match the Phase 2 digest before model loading. The other four cases remain excluded. No development or synthetic task enters final scoring.
 
@@ -24,3 +24,20 @@ Real first attempts need isolated CPU verification before either revision branch
 | 100 | unattainable | 14.85 | 18.43 | 21.29 |
 
 At 10% discordance even all disagreements favoring one arm cannot deliver 80% power here. Small gains may go undetected. Report paired uncertainty and avoid interpreting a nonsignificant comparison as equivalence.
+
+## 21 December 2026 | First wave verified offline
+
+Both T4 sessions produced three etils attempts, three file attempts and two forced revisions each. All 16 envelopes matched their checksums, prompt reconstruction, attempt identities and stop metadata. The six real attempts matched across first and complete downloads. All stopped at EOS. This checks internal consistency without independently decoding token IDs. See [measurements](pilot_metrics.json).
+
+| Model | Load seconds | etils A/B/C seconds | Peak allocated bytes across pilot | Synthetic first attempts matching expected AST |
+|---|---:|---|---:|---:|
+| Qwen | 184.97 | 35.83 / 32.82 / 25.06 | 6055346176 | 3/3 |
+| DeepSeek | 168.22 | 19.11 / 6.12 / 14.96 | 5647731712 | 1/3 |
+
+Both Qwen forced revisions matched the expected syntax tree. DeepSeek's neutral revision dropped helpers and its feedback output included prose. These are fixture observations only. Six real generations took 133.90 seconds combined. Repeating that single case 100 times implies 3.72 GPU hours for first generation alone, excluding setup, reload, idle and revisions. This is a scenario only. One repository cannot support a capacity decision.
+
+The original rule rejected all three Qwen replacements because of embedded fences. All three parse after outer fence removal. DeepSeek returned prose in all three. Keep original scoring separate from the diagnostic parser. No regression pass rate is established.
+
+Run `python research/v2/pilot_cpu.py` from the Windows checkout with Docker Desktop running and the original Downloads files in place. The script repeats the controls and records both scoring paths outside Git. Use only original review bundles for corresponding revisions. Inspect unresolved results before proceeding. The project owner runs Colab.
+
+Still open are isolated verdicts, actual failure revisions, hard-disconnect recovery, CPU and free GPU capacity estimates, sample screening, cutoff and protocol freeze. Do not start final scoring.
