@@ -1,6 +1,6 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 pilot verified · Scope review in progress · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 pilot and screening complete · Scope decision pending · Additional spending limit ₹0
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -44,6 +44,9 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 
 - [x] Audit both user-run revision bundles, all ten intermediate downloads and private CPU evidence. See [pilot findings](research/v2/phase3.md).
 - [x] Screen the pinned pool in v1 order at 4,096 tokens. Preserve [all 142 decisions](research/v2/eligibility.csv). No final generation.
+- [x] Screen the 6,144-token alternative. See [eligibility](research/v2/eligibility_6144.csv). Below 60, pause before protocol freeze.
+- [x] Calculate paired sensitivity and report pilot generation, reload and CPU scenarios in [the pilot report](research/v2/phase3.md).
+- [ ] Decide between a feasibility study on 23 fresh repositories and a preregistered expansion of the dataset. No final scoring until the decision and freeze.
 - [ ] Use the five existing development records for the pilot, never final scoring. Include both target types and synthetic long-input fixtures if necessary. Test both models and all arms, force feedback paths in fixtures. Measure peak VRAM, setup time, generation, checkout, testing, storage, failure frequency and interrupted-session recovery. No performance-based model selection.
 - [x] Start with free Google Colab. Check Lightning AI Studio free credits as a fallback only if available with no payment or overage. Use CPU for audit, selection and reports. No paid GPU, API billing, auto-recharge or quota workarounds. ChatGPT subscription can support code review and writing. Do not use manual chats as benchmark runs. If free access expires, checkpoint and resume later.
 - [ ] Estimate GPU-hours from pilot timings per model and arm including revisions, warm-up, reload and idle time. Estimate CPU hours separately. At N tasks, 6N first generations, at most 12N with feedback, 18N with both revision branches. At N=100 these are 600, 1,200 and 1,800 respectively. Record free capacity and a calendar cutoff before final execution. Never promise a fixed free quota.
@@ -101,3 +104,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | Six Qwen revision records validated offline. DeepSeek A echoed a BOS marker and stopped before generation. | Pilot amendment at revision prompt rendering only. Replace the literal marker with [literal BOS] equally for both branches, preserve the parent hash and retain the special-token guard. | Resume DeepSeek, then verify both models with revision_cpu.py. |
 | 2026-12-21 | All 12 original-rule revisions verified. Ten extraction failures and two syntax failures. Simulated recovery passed. Live interruption recovery unconfirmed. | [Pilot measurements](research/v2/revision_metrics.json) and [verification](research/v2/verify_revisions.py) | Do not attribute the observed failures to feedback quality. |
 | 2026-12-21 | 4,096-token screen yielded 23 eligible repositories including 18 fresh ones. Below 60 triggers feasibility review. | [Public CPU screening](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50751231777) | Evaluate 6,144 separately before scope decision. |
+| 2026-12-21 | 6,144-token CPU screen completed at 2b7040e. Of 142 ranked repositories, 30 qualified (23 fresh), one was unresolved. Both screens fall below 60. | [Screening decision and power](research/v2/protocol.md) and [run](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50752202293) | Recommend feasibility scope. Await owner decision before revised parser pilot, GPU validation, live recovery, capacity cutoff and manifest freeze. |
