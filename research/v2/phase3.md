@@ -1,4 +1,4 @@
-# Phase 3 pilot | First Docker replay verified
+# Phase 3 pilot | Revision pilot verified
 
 Only the project owner runs Colab. [Open the pilot](https://colab.research.google.com/github/pisalaarti05/mtech-bug-fix-agent/blob/v2-development/notebooks/phase3.ipynb). Code is pinned to 993afc8 and the etils plan must match the Phase 2 digest before model loading. The other four cases remain excluded. No development or synthetic task enters final scoring.
 
@@ -62,3 +62,30 @@ The diagnostic pass is excluded from the original score. These observations cove
 4. Keep both complete bundles in Downloads. From the checkout run `python research/v2/revision_cpu.py` with Docker Desktop running. Keep private data out of Git. Report the two summary lines, any quota interruptions and CPU output.
 
 [Draft protocol](protocol.md) remains open pending revision evidence, eligibility screening and free-capacity decisions.
+
+## 21 December 2026 | Revision pilot complete
+
+[Aggregate records](revision_metrics.json) were checked against private evidence using [the local verifier](verify_revisions.py). Both complete downloads and all ten intermediate downloads agreed with the stored attempts. The buggy and developer controls alternated assertion and pass twice. All 18 generations stopped at EOS. The two final revision bundles totalled 461,018 bytes. Peak allocated GPU memory across the 18 attempts was 6,143,326,208 bytes. Restart from checkpoint 3 was simulated, with no verified live disconnect test.
+
+| Original rule | Extraction failures | Syntax failures | Verified passes |
+|---|---:|---:|---:|
+| First attempt | 5 | 1 | 0 |
+| Feedback revision | 5 | 1 | 0 |
+| Neutral revision | 5 | 1 | 0 |
+
+DeepSeek B produced all three syntax failures. Extraction rejected every Qwen answer and the other DeepSeek answers before regression testing. The six failures in each revision condition are paired on the same six parents from **one** repository. No claim about the effectiveness of feedback, retrieval or model quality follows. Keep the diagnostic first-wave pass separate. In offline diagnostic parsing all six Qwen revisions retained the required definitions. Their functional correctness remains unknown. The special-token amendment applied to DeepSeek A in both branches.
+
+### Time and capacity
+
+| Model | First seconds | Feedback seconds | Neutral seconds |
+|---|---:|---:|---:|
+| Qwen | 93.71 | 95.63 | 88.19 |
+| DeepSeek | 40.19 | 48.97 | 40.92 |
+
+With all branches generated, the single case took 407.61 generation seconds. The four model loads added 1,033.86 seconds. At the observed speed, 60 similar cases would need 6.79 generation hours plus 0.29 hours per four-load cycle. A cycle per case would raise that to 24.02 hours before idle time. These scenarios exclude unrelated setup, warm-up and idle time that the exports do not measure separately. Free GPU availability remains unknown.
+
+Operator timings for original CPU replays were 13.33 and 14.30 seconds, plus 22.42 and 23.70 seconds of setup. At 60 cases this corresponds to 0.47 host hours with shared setup or 1.23 with setup repeated per case. Many outputs failed before tests, so these scenarios may substantially understate costs for executable outputs.
+
+### Decision
+
+Do not carry the original parser into a scored study. [Independent parser tests](test_parser.py) passed for embedded examples, malformed and multiple blocks, prose, missing definitions and incomplete syntax. The diagnostic parser is a candidate for a separately versioned pilot. Preserve the original records and never select a parser based on the outcome of an individual attempt.
