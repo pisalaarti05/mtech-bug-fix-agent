@@ -21,8 +21,10 @@ def checkout(task, revision, folder):
         "https://github.com/" + task["repo"] + ".git", revision)
     run("git", "-C", str(folder), "checkout", "-q", "--detach", revision)
     shutil.rmtree(folder / ".git")
-    if any(p.is_symlink() or p.suffix == ".pyc" for p in folder.rglob("*")):
-        raise ValueError("unexpected link or bytecode")
+    # Remove links and cached bytecode from disposable trees before mounting.
+    for path in folder.rglob("*"):
+        if path.is_symlink() or (path.is_file() and path.suffix == ".pyc"):
+            path.unlink()
 
 
 def build(folder):
@@ -62,7 +64,7 @@ def classify(e, module, relative, ids, digest):
 
 
 def probe(tree, task, relative, ids, label):
-    module = task["module"]
+    module = task["module"].removesuffix(".__init__")
     digest = sha256((tree / relative).read_bytes()).hexdigest()
     name = run("docker", "create", "--network=none", "--read-only", "--cap-drop=ALL",
                "--security-opt=no-new-privileges", "--memory=768m", "--cpus=1",
