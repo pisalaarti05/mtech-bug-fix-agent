@@ -1,8 +1,19 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 underway · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 paused for review · Additional spending limit ₹0
 
-**Study 1.1 applies before any scoring.** Read [the guide-style review](research/v2/guide_review.md) alongside the original frozen protocol. Use the [updated notebook and runner](research/v2/phase4.md). No historical rescoring.
+**Current decision on 21 December 2026.** No Batch 2 or Study 1.2 execution. Read the [nine-point guide response](research/v2/study12_response.md) and [proposed Study 1.2](research/v2/study12_design.md). Earlier execution instructions below are historical until this review closes.
+
+## Study 1.2 design review
+
+- [x] Link M1–M5 and m1–m4 in the supplied order to actions, evidence, limitations, proposed changes and paper locations.
+- [x] Preserve Study 1.1 and document why a redesign is under consideration. Five observed repositories, 18 without scored generation, at most 17 meeting the target-only control before re-screening.
+- [ ] Record the guide's decision on feasibility versus expansion, the interrupted 1.1 protocol, failure observations and relevance control. The sample-size objection remains open.
+- [ ] Only after agreement, version the protocol separately. Develop on independent fixtures. Enforce exact target labels, safe observation rules, common Python 3.13.18 verification, parser tests, token retention and balanced controls. No success-based launch gate.
+- [ ] Record all exclusions, review leakage and relevance, freeze prompts, worker, sample, analysis, cutoff and recovery procedure before new inference. No merging study versions.
+- [ ] Reconcile the nine responses with actual evidence and manuscript pages after the approved work. Mark outstanding matters explicitly.
+
+**Study 1.1 historical instructions.** Read [the guide-style review](research/v2/guide_review.md) alongside the original frozen protocol. Use the [updated notebook and runner](research/v2/phase4.md). No historical rescoring.
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -119,3 +130,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | Batch 1 complete. Five repositories, no pass in 30 first attempts and no recoveries in either 30-retry branch. All 90 identities distinct. Six length stops reviewed, all in B. | [Batch 1 audit](research/v2/phase4.md) | Keep frozen settings. Monitor formatting, identical retries and cap hits in Batch 2. |
 | 2026-12-21 | Batch 2 paused. All five developer replacements passed twice on buggy trees. Only four distinct changed syntax trees reached verified behavioral failures. Of 18 untouched tasks, 12 duplicate the specification in the target. | [Audit](research/v2/batch1_root_cause.md) and [positive controls](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50800731330) | Keep original 1.1 scores. Complete private sensitivity replay separately. No redesign adopted yet. |
 | 2026-12-21 | Private replay verified 20 controls and three distinct assertion failures. Extended reference audit found one scope mismatch beyond Batch 1. No new model generations. | [Audit](research/v2/batch1_root_cause.md) and [reference run](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50805073296) | Review the protocol deviation with the guide before any redesign. |
+| 2026-12-21 | Proposed Study 1.2. Design d197af2 and response bcdc209 address the nine supplied comments. No implementation or approval. | [Guide response](research/v2/study12_response.md) | Resolve M1 and the protocol decision before launch. |
