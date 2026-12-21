@@ -198,6 +198,13 @@ def replay(batch,wave):
     require(docker('info','--format','{{.OSType}}')=='linux')
     with tempfile.TemporaryDirectory() as tmp:
         cpu.worker.build(Path(tmp))
+    # Match Linux's case-sensitive component ordering on Windows.
+    if os.name=='nt':
+        original=cpu.eligible_chunks
+        def linux_chunks(*args):
+            return sorted((c for c in original(*args) if c.path.endswith('.py')),
+                          key=lambda c:(tuple(c.path.split('/')),c.start_line))
+        cpu.eligible_chunks=linux_chunks
     review={n:{} for n in names}
     for i,r in records(batch).items():
         folder=root/r['fingerprint']
