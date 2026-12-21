@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "purpose": "Synthetic add function, compatibility only. Free Colab VM with Python restart between models.",
+  "config_sha256": "9466cb5b47fd8856c0a813444cdde6d499c39473947e7b18d150a6792defc584",
+  "packages": {
+    "jinja2": "3.1.6",
+    "transformers": "5.27.1",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "huggingface_hub": "2.7.0",
+    "torch": "2.14.1+cu130"
+  },
+  "cap": 128,
+  "runs": [
+    {
+      "report_sha256": "2c09d7e4fa0140d07d59460bd48bd96b06c2a6097c969691c0abc5d0452490b7",
+      "model": "qwen",
+      "revision": "caf7a0004c01b0cd640320b3f6e2cb8b53f33aba",
+      "input_tokens": 44,
+      "gpu": "Tesla T4",
+      "peak_bytes": 5575075840,
+      "generation_seconds": 6.476797168999951,
+      "load_seconds": 372.3122363819999,
+      "output_digest": "81b7c2531284827d089615084adfc95852b68f30b008cc16bf35c2bf8e189787",
+      "output_tokens": 24,
+      "stop_token": 151645,
+      "cap_hit": false,
+      "stop_reason": "eos"
+    },
+    {
+      "report_sha256": "3c3ed1945f4bcc02e209fa156f016b85a93506cc27c26aaf5d370ba02fa6261c",
+      "model": "deepseek",
+      "revision": "caf7a0004c01b0cd640320b3f6e2cb8b53f33aba",
+      "input_tokens": 83,
+      "gpu": "Tesla T4",
+      "peak_bytes": 4035004416,
+      "generation_seconds": 5.797955044999981,
+      "load_seconds": 221.56164220799997,
+      "output_digest": "8e53ccd9c57efc2fa7753016030ed74edb521b4bac397523df541dbd312b638c",
+      "output_tokens": 33,
+      "stop_token": 32021,
+      "cap_hit": false,
+      "stop_reason": "eos"
+    }
+  ]
+}
