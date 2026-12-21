@@ -45,3 +45,9 @@ The first-wave budget reserves the full generation allowance, 256 diagnostic tok
 | zobweyt/textcase | Exclude | No positive BM25 context fit the reserve |
 
 For etils the matched random context used 1,515 tokens versus 1,536 BM25 tokens on Qwen and 1,989 versus 1,954 on DeepSeek. Both deviations were under 2%. Each arm reserved 1,024 output tokens. The one eligible task cannot establish feasibility across target types. Use synthetic long-file fixtures in the pilot. Do not silently relax preflight or move development tasks into final scoring.
+
+## Free Colab GPU checks, 21 December 2026
+
+Both pinned models generated nonempty output for the same synthetic Python addition prompt at caf7a00. Qwen emitted 24 tokens and DeepSeek emitted 33. Both stopped at their configured EOS before the 128-token limit. We restarted Python between models on the same Tesla T4 VM, so the disk cache was shared. Load times include downloads. These single runs establish compatibility only. They cannot establish relative speed or repair accuracy.
+
+We reconstructed private reports from Colab output, matched both original checksums and ran check_smoke.py. The [aggregate measurements](gpu_smoke.json) exclude raw token sequences. Before benchmark runs, test recovery after VM loss using an externally saved checkpoint.
