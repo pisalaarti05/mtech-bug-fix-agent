@@ -1,4 +1,5 @@
-> **Batch 1 verified.** Five of 23 repositories completed. No verified pass in the first five. [Batch 1 audit and Batch 2 instructions](research/v2/phase4.md). Next run Batch 2 first wave, DeepSeek then Qwen.
+> **Batch 2 on hold.** [Root-cause review](research/v2/batch1_root_cause.md) supersedes the earlier recommendation to proceed. Study 1.1 records remain unchanged. Private parser sensitivity replay and scope decision pending.
+
 
 
 
