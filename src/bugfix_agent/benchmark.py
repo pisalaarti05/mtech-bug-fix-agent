@@ -215,3 +215,31 @@ def run_goldset_record(
     output_path = output_dir / filename
     output_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return output_path
+
+
+def run_v2_wave(folder, model, name, config, wave):
+    """GPU side of a private task directory. Tests only run on the CPU worker."""
+    from .v2 import branches, digest, generate, load, save
+    if wave not in ("first", "revision"):
+        raise ValueError("unknown generation wave")
+    folder = Path(folder)
+    plan = load(folder / "plan.json")
+    emitted = []
+    for arm in plan["order"]:
+        cell = folder / name / arm
+        if wave == "first":
+            emitted.append(generate(plan, model, name, arm, config, cell))
+            continue
+        parent = load(cell / "first.json")
+        result = load(cell / "first.result.json")
+        if result["attempt"] != digest(parent):
+            raise ValueError("wrong parent verdict")
+        if result["verdict"] == "unresolved":
+            raise ValueError("resolve infrastructure or evidence failure before revision")
+        selected = branches(result, config, parent["key"])
+        if not selected and result["verdict"] != "pass":
+            raise ValueError("unknown verdict")
+        for branch in selected:
+            emitted.append(generate(plan, model, name, arm, config, cell, branch, parent, result))
+        save(cell / "schedule.json", {"parent": digest(parent), "order": selected})
+    return emitted
