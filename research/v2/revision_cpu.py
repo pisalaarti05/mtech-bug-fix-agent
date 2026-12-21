@@ -28,7 +28,7 @@ def validate(folder,name,path):
                 msg+=f" Module line {result['line']}."
             check(a['feedback']==msg and a['parent']==digest(parent) and a['plan']==digest(plan))
             check((a['model'],a['branch'],a['arm'])==(name,b,arm))
-            check(a['prompt']==prompt(plan['task'],plan['contexts'][arm],parent['code'],msg))
+            check(a['prompt']==prompt(plan['task'],plan['contexts'][arm],parent['code'].replace('<\uff5cbegin\u2581of\u2581sentence\uff5c>', '[literal BOS]'),msg))
             check(a['key']==digest([plan,name,arm,b,digest(parent),msg,a['input_ids']]))
             check(a['cap']==plan['budgets'][name] and len(a['input_ids'])==a['input_tokens']<=plan['limits'][name])
             check(extract(a['raw'],plan['task']['source_before'])==(a['code'],a['extraction'],a['completeness']))
