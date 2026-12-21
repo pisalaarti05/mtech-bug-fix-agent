@@ -1,3 +1,14 @@
+# RepoWise AI
+
+**Planning branch · 21 December 2026**  
+A proposed local-first Python bug-fix assistant with selectable models, evidence, repair previews and controlled validation. No RepoWise release yet.
+
+[Implementation plan](docs/repowise/IMPLEMENTATION_PLAN.md) · [Feasibility assessment](docs/repowise/FEASIBILITY.md) · [Progress](REVISION_PLAN.md)
+
+Next milestone is the offline pilot. The instructions and results below describe the previous study only.
+
+---
+
 > **21 December 2026 | Phase 1 complete.** The [private replay audit](research/v2/audit.md) found no verified passes for either arm among 19 eligible historical pairs. One target-only outcome remains unresolved. The earlier v1 figures below are retained for provenance. Follow the [revision plan](REVISION_PLAN.md) for Phase 2.
 
 # Repository-Aware Bug-Fix Agent
