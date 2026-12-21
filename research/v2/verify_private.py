@@ -4,6 +4,8 @@ import csv
 import json
 from pathlib import Path
 import sys
+import zipfile
+from hashlib import sha256
 
 from public_controls import classify
 
@@ -122,8 +124,26 @@ def verify(path):
     return rows, evidence
 
 
-def main(path):
+def archive_checks(rows, archive):
+    require(sha256(archive.read_bytes()).hexdigest() ==
+            "311c794483f466a5558b1fc736a05dbf480143e2f20a0b8fcb5c62e9079e3cf7", "wrong archive")
+    with zipfile.ZipFile(archive) as z:
+        for row in rows:
+            fp, arm = row["fingerprint"], row["arm"]
+            name, = [n for n in z.namelist() if n.endswith(f"_{fp}_{arm}.json")]
+            d = json.loads(z.read(name))
+            target = d["prompt"].split("\nBUGGY CODE TO REPLACE:\n", 1)[1].split(
+                "\n\nReturn only the complete corrected replacement", 1)[0]
+            code = d["model_response"]
+            require(sha256(code.encode()).hexdigest() == row["extracted_sha256"], name)
+            require((target == code) == (row["v2_status"] == "no_op"), name)
+            row.update(fence_markers=code.count(chr(96) * 3),
+                       target_chars=len(target), replacement_chars=len(code))
+
+
+def main(path, archive):
     rows, evidence = verify(path)
+    archive_checks(rows, archive)
     for name, data in [("private_evidence.csv", evidence), ("replay.csv", rows)]:
         with (HERE / name).open("w", encoding="utf8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=data[0], lineterminator="\n")
@@ -134,4 +154,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]))
