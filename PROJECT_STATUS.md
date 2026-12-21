@@ -1,4 +1,5 @@
-> **Phase 2 complete.** [CPU and tokenizer checks](research/v2/phase2.md) passed. One of five development cases met both control and context rules. Both [GPU smoke tests](research/v2/gpu_smoke.json) passed. [Phase 3](research/v2/phase3.md) is underway. [Both GPU runs were audited](research/v2/phase3.md). First Docker replay verified. Original-rule revisions and the protocol freeze remain open.
+> **Phase 3 pilot and screening complete. Scope decision pending.** [Pilot evidence](research/v2/phase3.md) and [two eligibility screens](research/v2/protocol.md) support a feasibility study. At 6,144 tokens 23 fresh and 7 prior repositories qualify. Final scoring remains on hold.
+
 
 > **21 December 2026 | Phase 1 complete.** The [private replay audit](research/v2/audit.md) found no verified passes for either arm among 19 eligible historical pairs. One target-only outcome remains unresolved. The earlier v1 figures below are retained for provenance. Follow the [revision plan](REVISION_PLAN.md) for Phase 2.
 
