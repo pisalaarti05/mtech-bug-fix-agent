@@ -1,6 +1,6 @@
 # M.Tech bug-fix agent | Revision plan v2
 
-21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 next · Additional spending limit ₹0
+21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 in progress · Additional spending limit ₹0
 
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
@@ -93,3 +93,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | Added exact-ID generation, common token-matched arms, neutral and feedback revisions, CPU replay and restart checks. Real tokenizer and Docker integration passed with synthetic outputs. Twelve local tests passed. | [CI](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50737001487), [Colab notebook](notebooks/colab_v2.ipynb) bb6a08d | Both GPU smoke runs are outstanding. The five development cases are excluded from final scoring. |
 | 2026-12-21 | Preflight at caf7a00 checked five development tasks twice each. Only etils met all criteria. Three buggy baselines raised non-assertion exceptions and textcase had no fitting positive BM25 context. | [Runbook](research/v2/phase2.md) and [eligibility](research/v2/development_preflight.json) | Run each pinned model on a separate free GPU runtime. Preserve exclusions and supplement with long-file fixtures before pilot conclusions. |
 | 2026-12-21 | Phase 2 complete. Qwen and DeepSeek reached EOS after 24 and 33 tokens on a free T4 with a Python restart on the same VM. All 12 local tests passed. | [GPU compatibility checks](research/v2/gpu_smoke.json) at 74996c7. No repair accuracy measured. | Phase 3 will supplement the one eligible development case with long-file fixtures and test checkpoint recovery before freezing the pilot protocol. |
+| 2026-12-21 | Phase 3 started. Owner runs all Colab sessions. Simulated restore checks passed for both model slots. Paired sensitivity calculated for 60, 80 and 100 repositories. | [Pilot instructions and power table](research/v2/phase3.md) · [Notebook](notebooks/phase3.ipynb) | Collect first-wave and fixture measurements. Private CPU verification, actual revisions, recovery, selection and protocol freeze remain open. |
