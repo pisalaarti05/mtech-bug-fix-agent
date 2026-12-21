@@ -43,10 +43,28 @@ The AST comparison uses Python ast.dump without source locations. It ignores com
 
 After whitespace normalization the entire spec appeared verbatim inside the buggy source for 15/23 tasks, including 3/5 in Batch 1 and 12/18 remaining. This check measures redundancy, not whether a specification is logically sufficient. It is unrelated to the earlier check for duplicate retrieval snippets.
 
-## Recommended next decision
+## Earlier recommendation before private replay
 
 Hold Batch 2. First obtain the isolated block-only sensitivity results. Even if none pass, close 1.1 as an interrupted feasibility run if the objective is to investigate repair rather than strict output compliance. Report the original five tasks, the outcome-informed reason for stopping and all deviations. Do not claim the planned 23-task study was completed.
 
 For an independently versioned exploratory redesign, use only the original development set to test mechanics before reopening the 18 untouched tasks. Exclude Batch 1 from the new primary comparison. Retain the two models and A/B/C controls. Identify class, function or file correctly. Supply the same bounded baseline failure observation to all arms, excluding test code, solution text, paths and secrets. Check the complete model-visible input for actionable information and re-run budget matching. Never derive a new issue description from the developer patch. Require exactly one complete replacement. Predefine strict delivery and single-block recovery as separate outcomes. Log raw output compliance, no-op by syntax tree and successful application before test outcomes. Verify the reference replacement for every eligible task.
 
 Test identical controls, formatting edge cases and fail-closed evidence gates. Declare how tasks without a safe informative observation will be reported before generation. Re-freeze sample, parser, budgets, retry policy and stopping rule. Do not tune on the remaining tasks or use a minimum observed success rate as a launch gate. If comparability under the original strict instructions is the main objective instead, complete 1.1 unchanged after diagnostics and report the output-format limitation. Never merge protocol versions.
+
+## Completed private replay | 21 December 2026
+
+[Verification code](verify_b1_diagnostic.py) checked the five private report checksums, the mapping from source attempts to each deduplicated candidate, candidate hashes and the stored test evidence. All 20 baseline controls reproduced the required outcomes. The three distinct recovered replacements each reached the designated test and failed an assertion.
+
+| Repository | Original DeepSeek output | Distinct blocks | Result |
+|---|---|---:|---|
+| validate-docbr | Random context, feedback | 1 | Assertion failed |
+| ai-market-pulse | Target only, first and both retries | 1 | Assertion failed |
+| boltons | Random context, feedback | 1 | Assertion failed |
+
+This rule recovered no additional pass among the five affected outputs. It cannot rule out every possible parser issue. It does not test what models would have generated if their feedback had changed. These are post-hoc checks on the same responses. The denominator remains five repositories, 30 first attempts and 60 dependent revisions. Do not add the three checks to the attempt count.
+
+### Decision after replay
+
+Keep Batch 2 paused for a protocol review. An observed zero is not a reason to drop tasks or change prompts. The substantive concerns are target labels that can misdescribe classes, ambiguous task inputs and a response contract that confounds delivery with repair. The present data cannot isolate the causal contribution of any one of these issues.
+
+The original stopping rule forbids outcome-driven termination. Completing Study 1.1 unchanged is the way to retain the original 23-task design. If the research question requires a different task definition, report the interruption as a protocol deviation informed by Batch 1. Preserve all results. Obtain agreement on the revised question and freeze a separately labelled exploratory study before any new model execution. Never present the remaining 18 as the completed 23-task design. No redesign has been adopted.
