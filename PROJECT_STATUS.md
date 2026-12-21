@@ -1,4 +1,5 @@
-> **Phase 4 underway.** [Batch 1 instructions](research/v2/phase4.md). All five plans matched the [frozen protocol](research/v2/protocol.md) in CPU simulation. Awaiting owner-run first attempts. No scored generations recorded.
+> **Phase 4 ready for operator-run Batch 1.** Use [Study 1.1](research/v2/phase4.md) and the [pre-execution review](research/v2/guide_review.md). All five batches passed CPU simulation for both models. No scored results yet.
+
 
 
 
