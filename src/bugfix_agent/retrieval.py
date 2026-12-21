@@ -33,6 +33,8 @@ def collect_chunks(root: Path, chunk_lines: int = 80, overlap: int = 12) -> list
         raise ValueError("Require chunk_lines > overlap >= 0.")
     chunks: list[CodeChunk] = []
     for path in sorted(root.rglob("*.py")):
+        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+            continue
         relative = path.relative_to(root)
         if any(part.lower() in SKIP_DIRS for part in relative.parts):
             continue
@@ -82,3 +84,61 @@ def retrieve(query: str, chunks: list[CodeChunk], limit: int = 6) -> list[tuple[
             ranked.append((chunk, score, index))
     ranked.sort(key=lambda item: (-item[1], item[0].path, item[0].start_line, item[2]))
     return [(chunk, score) for chunk, score, _ in ranked[:limit]]
+
+
+def eligible_chunks(root, target, test_file):
+    """Use only ordinary buggy source, never links, fixtures or held-out files."""
+    blocked = {"test", "tests", "testing", "fixtures", "docs", "doc", "examples",
+               "reference", "references", "patches", "solutions", "goldset", "benchmarks"}
+    paths = {Path(target).as_posix().lower(), Path(test_file).as_posix().lower()}
+    def allowed(chunk):
+        p = Path(chunk.path.lower())
+        return (p.as_posix() not in paths and not blocked.intersection(p.parts)
+                and not p.stem.startswith(("test", "conftest", "reference", "solution"))
+                and not p.stem.endswith(("_test", "_tests", "_fixture", "_fixed", "_reference"))
+                and not any(part.startswith(".") for part in p.parts))
+    return [c for c in collect_chunks(root) if allowed(c)]
+
+
+def match_contexts(task, tokenizers, config, measure):
+    """Choose the same B/C snippets across models. Measure complete chat deltas."""
+    import random
+    chunks = [CodeChunk(**item) for item in task["chunks"]]
+    query = task["spec"] + "\n" + task["source_before"]
+    ranked = retrieve(query, chunks, limit=max(1, len(chunks)))
+    models = sorted(tokenizers)
+    base = {m: measure(m, []) for m in models}
+    if min(base.values()) < 0:
+        raise ValueError("mandatory target or revision reserve exceeds budget")
+    chosen, scores = [], []
+    for c, score in ranked:
+        if any(x.path == c.path for x in chosen):
+            continue
+        if all(measure(m, chosen+[c]) >= 0 for m in models):
+            chosen.append(c)
+            scores.append(score)
+        if len(chosen) == 3:
+            break
+    if not chosen:
+        raise ValueError("no fitting positive BM25 context")
+    pool = [c for c in chunks if all(c.path != b.path for b in chosen)]
+    if len({c.path for c in pool}) < len(chosen):
+        raise ValueError("too few independent context files")
+    goal = {m: measure(m, chosen)-base[m] for m in models}
+    if min(goal.values()) <= 0:
+        raise ValueError("invalid formatted token delta")
+    rng = random.Random(f"{config['seed']}:{task['fingerprint']}")
+    best = None
+    for trial in range(1, config["random_trials"]+1):
+        sample = rng.sample(pool, len(chosen))
+        if len({x.path for x in sample}) != len(chosen):
+            continue
+        delta = {m: measure(m, sample)-base[m] for m in models}
+        deviation = {m: (delta[m]-goal[m])/goal[m] for m in models}
+        error = max(map(abs, deviation.values()))
+        best = error if best is None else min(error, best)
+        if error <= config["tolerance"]:
+            return {"A": [], "B": chosen, "C": sample}, dict(
+                baseline=base, bm25=goal, random=delta, deviation=deviation, trial=trial, scores=scores)
+    raise ValueError(f"no joint length match after {config['random_trials']} trials; best={best}")
+
