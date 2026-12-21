@@ -2,6 +2,8 @@
 
 21 December 2026 · Planning complete · Phase 1 complete · Phase 2 complete · Phase 3 complete · Phase 4 underway · Additional spending limit ₹0
 
+**Study 1.1 applies before any scoring.** Read [the guide-style review](research/v2/guide_review.md) alongside the original frozen protocol. Use the [updated notebook and runner](research/v2/phase4.md). No historical rescoring.
+
 **Start every session here.** Read this file and PROJECT_STATUS.md. Follow the first unchecked step below. Record the date, commit, evidence path, counts, blocker and next step in the log after each milestone. This file governs v2 where older plans conflict. Preserve all v1 records and reports. Never overwrite a frozen protocol or silently combine versions.
 
 ## Research questions and decisions
@@ -57,6 +59,7 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 ## 4 · Run and verify
 
 - [x] Prepare [batch runner and instructions](research/v2/phase4.md). Verify the first five plan identities and both tokenizer paths using synthetic attempts.
+- [x] Verify all 23 locked plans and five batches for both tokenizers. Distinguish verified candidate runtime failures from unresolved evidence. Predefine missingness, case selection and reporting.
 - [ ] Owner runs Batch 1 first wave for both models. Verify 30 private first attempts and Docker controls before revision.
 - [ ] Warm up outside timing. Rotate all six A/B/C permutations evenly across tasks. Alternate model order across batches to avoid constant reloads. Keep paired conditions on the same GPU type and runtime when possible. Log hardware and session changes. Separate synchronized generation time, retrieval, tests, end-to-end latency and setup. Avoid pooled speed claims across unlike hardware.
 - [ ] Save one atomic record per protocol/task/model/arm/attempt/branch with prompt evidence, revision parent, token usage, raw and applied code digests, test logs, verdict, timings and environment. Persist outside ephemeral runtime after each task. Keep raw evidence private and separate from untrusted workers. Commit only permitted, sanitised research records and manifests to the repository. Verify checkpoint integrity before resuming.
@@ -71,7 +74,7 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 
 ## 6 · Paper and guide review
 
-- [ ] Working title — An Exploratory Evaluation of Repository Context and Test-Guided Python Repair with Two Open-Weight Language Models.
+- [ ] Working title — Feasibility of Repository Context and Diagnostic Retries for Known-Location Python Repair.
 - [ ] Expand related work with ChatRepair, RepairAgent, SWE-agent, Agentless, RAP-Gen, RepoCoder and recent verified papers at submission. Compare localization, context source, feedback, models and evaluation. Verify references against original publications.
 - [ ] Rewrite methods from the frozen protocol. Show selection flow, paired design, controls, attempt tree, actual budgets, runtime, version alignment and verification criteria. Explain how v1 exposed an evaluation issue and why v2 replaces its scores.
 - [ ] Figure 1 shows the real verification and feedback workflow. Figure 2 shows failure categories by arm only if informative. Table 1 gives sample flow. Table 2 gives paired outcomes with task-level rows or a linked full supplement. Add recovery, cost and timing tables as space permits.
@@ -111,3 +114,4 @@ Keep the known-location Python task, Goldset snapshot fe4f9bfbcb46 (resolve full
 | 2026-12-21 | Option A approved. Cohort pinned at 34a950d with 23 fresh repositories, 24 test IDs and no v1 overlap. | [Protocol and operator checks](research/v2/protocol.md) | Validate T4 input length, checkpoint handoff and parser. Record free capacity and cutoff before final scoring. |
 | 2026-12-21 | Phase 3 closed. Both T4 checks at 6,144 tokens and downloaded checkpoint recovery verified. Diagnostic replay confirmed one etils test passing twice for each Qwen C candidate. No revision recovery claim. | [Evidence](research/v2/phase3.md) and [frozen protocol](research/v2/protocol.md) at 5299401. Study code 38e4c2b. | Phase 4 starts with batch preparation. No scored attempts yet. Free compute only through 20 January 2027 IST. Log checkout separately. Full-length decoding and abrupt interruption remain untested. |
 | 2026-12-21 | Phase 4 orchestration pinned before scoring. GPU source 0decad9, notebook 31c441e, CPU runner 94f47ce with Linux-compatible path ordering on Windows. No scored generations. | [CPU simulation](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50762385679) matched five plan identities. Both synthetic model paths resumed after three tasks and skipped successful parents. | Run [Batch 1](research/v2/phase4.md) first wave. Keep private downloads and report elapsed times and Docker verdicts. |
+| 2026-12-21 | Pre-score amendment 1.1 supersedes the previous runner. Code 0ce1a026, notebook eae797b5. No scored jobs. All 13 unit tests and 10 synthetic paths passed. Largest B/C length deviation under 5%. | [Full simulation](https://github.com/pisalaarti05/mtech-bug-fix-agent/actions/runs/50763245162) and [review](research/v2/guide_review.md) | Reopen Study 1.1. Audit Batch 1 before revision. Preserve the sample and fixed cutoff. |
