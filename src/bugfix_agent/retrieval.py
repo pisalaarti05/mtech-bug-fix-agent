@@ -141,4 +141,3 @@ def match_contexts(task, tokenizers, config, measure):
             return {"A": [], "B": chosen, "C": sample}, dict(
                 baseline=base, bm25=goal, random=delta, deviation=deviation, trial=trial, scores=scores)
     raise ValueError(f"no joint length match after {config['random_trials']} trials; best={best}")
-
