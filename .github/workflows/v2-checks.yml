@@ -2,7 +2,7 @@ name: V2 CPU checks
 on:
   push:
     branches: [v2-development]
-    paths: ['research/v2/check_models.py', 'tests/test_v2.py']
+    paths: ['research/v2/check_models.py', 'tests/test_v2.py', 'research/v2/development.py']
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,4 @@ jobs:
       - run: python -m pip install --quiet jinja2==3.1.6 transformers==5.27.1 huggingface_hub==2.7.0
       - run: python research/v2/check_models.py
       - run: python research/v2/smoke_v2.py
+      - run: python research/v2/development.py "$RUNNER_TEMP/phase2-dev"
