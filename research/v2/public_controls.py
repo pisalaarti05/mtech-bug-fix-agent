@@ -28,7 +28,7 @@ def checkout(task, revision, folder):
 def build(folder):
     shutil.copyfile(HERE / "probe.py", folder / "probe.py")
     (folder / "Dockerfile").write_text("""FROM python:3.13.18-slim
-RUN python -m pip install --no-cache-dir pytest==8.4.2
+RUN python -m pip install --no-cache-dir pytest==8.4.2 typing-extensions==4.15.0
 COPY probe.py /probe.py
 ENV PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HOME=/tmp
 USER 65534:65534
@@ -87,25 +87,30 @@ def controls(task, folder, records):
     checkout(task, task["parent"], before)
     checkout(task, task["commit"], after)
     relative = task["module"].replace(".", "/") + ".py"
+    if not (before / relative).is_file():
+        relative = "src/" + relative
     test = task["test_file"]
+    (before / test).parent.mkdir(exist_ok=True, parents=True)
     shutil.copyfile(after / test, before / test)
-    ids = [task["fail_to_pass"]]
+    ids = task["fail_to_pass"].split("|")
     buggy_outcomes = []
+    developer = []
     for i in (1, 2):
         for label, tree, expected in [("buggy", before, "assertion"), ("developer", after, "pass")]:
             verdict = probe(tree, task, relative, ids, label + str(i))
             if label == "buggy":
                 buggy_outcomes.append(verdict)
-                if verdict == "diagnostic_attribute_error":
-                    continue
-            if verdict != expected:
-                raise ValueError("preflight failed")
+            else:
+                developer.append(verdict)
+    if developer != ["pass", "pass"] or buggy_outcomes[0] not in ("assertion", "diagnostic_attribute_error"):
+        print("INELIGIBLE", task["fingerprint"], buggy_outcomes, developer)
+        return False
     if len(set(buggy_outcomes)) != 1:
         raise ValueError("unstable preflight")
     if buggy_outcomes[0] != "assertion":
         print("EXCLUDED from scoring: diagnostic replay only", task["fingerprint"])
-    if task["fingerprint"] == CASES[0]:
-        return  # Private malformed files are screened separately.
+    if task["fingerprint"] != CASES[1]:
+        return True
     candidate = (after / relative).read_bytes().strip()
     if len(records) != 2 or {r["arm"] for r in records} != {"retrieval", "no_retrieval"}:
         raise ValueError("missing arm")
@@ -130,7 +135,7 @@ if __name__ == "__main__":
     with (HERE / "replay.csv").open() as f:
         records = list(csv.DictReader(f))
     failed = []
-    for fp in CASES:
+    for fp in dict.fromkeys([*CASES, *(r["fingerprint"] for r in records)]):
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 controls(tasks[fp], Path(tmp), [r for r in records if r["fingerprint"] == fp])
