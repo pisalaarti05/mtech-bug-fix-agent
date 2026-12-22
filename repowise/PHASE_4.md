@@ -16,6 +16,8 @@ These are five inputs to one synthetic function. They do not measure five indepe
 
 ## Reproduce
 
+On the pilot laptop, start Docker Desktop in Linux mode and double-click Verify-Shop.cmd from this folder as the normal desktop user. If the image is absent, the launcher offers a one-time download. The runner itself never pulls. Each completed attempt creates a timestamped shop-controls JSON file in private-phase4 beside the checkout. Only the final PASS message counts. The deliberately incorrect multiplication must show failed. Both trials must use the same image and match the exact baseline, candidate outputs and restoration records. This check covers only the shop example.
+
 Follow the [desktop walkthrough](README.md). The AI review panel shows the outcome and Evidence contains the original and candidate digests, rule lists, per-input outputs, rollback result and separate Python status. A fresh run with the same operator hint produced the addition preview in 7.117 seconds. The PDF reported one copy check and zero isolated suites passed.
 
 To replay both controls without reloading Qwen, use the checkout root in PowerShell. Use the existing sibling environment on the pilot laptop or .venv on a fresh installation.

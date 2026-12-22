@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 6 isolation retry on hold. Both Docker pipes denied access. | [Shop verification launcher](repowise/PHASE_4.md) saves each attempt. Unavailable run rejected. Simulated evidence tests cover wrong outputs, status, image identity and restoration. | Run Verify-Shop.cmd in the laptop user's session. A shop pass alone does not validate the 70-case runner. |
 | 22 Dec 2026 | Phase 6 real Colab import passed. Docker access denied on both pipes. | [7B pilot review](repowise/PHASE_5.md) and paired raw files. 27 tests and lint passed. | Verify isolation before scoring. |
 | 22 Dec 2026 | Phase 6 preflight. Desktop import now checks the paired manifest. | Simulated three-row import and eight manifest mismatch checks. Both Docker endpoints unavailable. No GPU files found locally. | Confirm the real pair and isolated controls before scoring. |
 | 22 Dec 2026 | Phase 6 controlled cases prepared. GO for fixture readiness only. | [537a2bd checks, guide and student review](repowise/study/README.md). 50 defects reproduced, 153 reference checks and 61 clean checks passed. No model scores. | Validate isolation and real Colab import before freezing and scoring. |

@@ -9,8 +9,34 @@ from src.repowise.validation import trial, prepare, digest, canonical
 from src.repowise.scan import scan
 from src.repowise.reports import summary
 from pilot import snapshot
+from verify_shop import accepted
 
 BASE = Path(__file__).parent
+
+
+class ControlEvidence(unittest.TestCase):
+    def test_pair(self):
+        rows = json.loads((BASE / "evidence/phase4.json").read_text())
+        self.assertFalse(accepted(rows))
+        for name, row in rows.items():
+            row["python_tests"] = dict(
+                status="passed" if name == "recorded_hinted_preview" else "failed",
+                image="sha256:" + "1" * 64,
+                before=row["baseline"]["values"].copy(),
+                after=row["candidate_checks"]["values"].copy(),
+            )
+        self.assertTrue(accepted(rows))
+        for key, value in [
+            ("image", "sha256:" + "2" * 64),
+            ("after", [0] * 5),
+            ("status", "passed"),
+            ("before", []),
+        ]:
+            bad = copy.deepcopy(rows)
+            bad["authored_negative_control"]["python_tests"][key] = value
+            self.assertFalse(accepted(bad))
+        rows["recorded_hinted_preview"]["rollback"] = "failed"
+        self.assertFalse(accepted(rows))
 
 
 class Validation(unittest.TestCase):
