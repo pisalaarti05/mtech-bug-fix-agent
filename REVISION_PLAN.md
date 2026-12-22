@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Five pinned repository scans validated. | [Evidence](repowise/study/PAPER_REVIEW.md#full-repository-scans). 281 files, 3,178 functions, 39 warnings and zero scan errors. | Keep public scans separate from controlled repairs in the paper. |
 | 22 Dec 2026 | Phase 6 paper evidence review and targeted public pilot. | [Guide mapping](repowise/study/PAPER_REVIEW.md). Five affected modules, 67 functions and two unrelated warnings. | Full archive scans pending. |
 | 22 Dec 2026 | Phase 6 primary generation complete. Single-agent paper scope retained. | [DeepSeek GPU review](repowise/study/DEEPSEEK.md#primary-67b-results). All 70 records verified. No eligible patches. | Report the four configurations separately. Keep schema runs exploratory. |
 | 22 Dec 2026 | Phase 6 secondary Docker verification complete. | [Verified results](repowise/study/DEEPSEEK.md#secondary-docker-results). DeepSeek repaired 9/50 defects and Qwen repaired 0/50 under schema constraints. | Paused before Phase 7. Primary DeepSeek 6.7B results remain pending. |

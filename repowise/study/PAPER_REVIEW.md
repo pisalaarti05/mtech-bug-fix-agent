@@ -32,6 +32,19 @@ Manual inspection of boltons confirmed an unused builtins import at line 38 and 
 
 Using current issue titles for retrospective navigation, [sqlparse #826](https://github.com/andialbrecht/sqlparse/issues/826) ranked the changed method first of four. [validate-docbr #76](https://github.com/alvarofpp/validate-docbr/issues/76) ranked validate second of six, after generate. These rankings are within known files only. Issue edits are possible. Exclude both from prospective scoring without verified pre-fix text.
 
-## Outstanding full scans
+## Full repository scans
 
-Run Scan-Public.cmd from repowise. It downloads pinned GitHub archives, checks the license and affected file hashes and scans eligible Python files locally. No model or API key is needed. Inspect exclusions and errors in the five JSON reports under phase6-review before reporting coverage. Local archive simulations passed for the five individual modules with placeholder license fixtures. Live downloads remain pending.
+All five pinned archives completed. The [scan ledger](public-scans.json) records report hashes, files, warnings, timings and exclusions. We recomputed the totals and checked the five pilot files against the full scans. Each reproduced its original findings. The pilot is a subset of these data.
+
+| Project | Python files | Functions | Maintenance | Potential bugs | Scan seconds |
+|---|---:|---:|---:|---:|---:|
+| [andialbrecht/sqlparse](https://github.com/andialbrecht/sqlparse/tree/acd8e5817b5be5f9b9a7b159c1bacc45179f4e44) | 36 | 524 | 2 | 1 | 1.2753 |
+| [alvarofpp/validate-docbr](https://github.com/alvarofpp/validate-docbr/tree/c3789082c017c5c27cb4303ea65c3fa93b0e4905) | 24 | 121 | 0 | 0 | 0.7752 |
+| [mahmoud/boltons](https://github.com/mahmoud/boltons/tree/55dfe5077bcb5fa76611b5f2a557ea6c442ad87c) | 64 | 1392 | 26 | 5 | 2.6228 |
+| [colcon/colcon-core](https://github.com/colcon/colcon-core/tree/250164b8e3a88497deb68d5168a11c5e7707a04f) | 136 | 695 | 5 | 0 | 4.4173 |
+| [jd/tenacity](https://github.com/jd/tenacity/tree/d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3) | 21 | 446 | 0 | 0 | 0.7159 |
+| Total | 281 | 3,178 | 33 | 6 | 9.8065 |
+
+Run Scan-Public.cmd from repowise to reproduce the scans. The runner checks the license and affected source blob against [the pins](public-sample.json). Timings exclude archive download and extraction. Ruff 0.11.12 used 11 rules with inline suppressions ignored. All five reports recorded zero skipped paths, archive exclusions and scan errors. Tests are included. The 39 warnings are locations for review. Multiple warnings can share a line.
+
+[Manuscript draft](RESULTS_DRAFT.md)
