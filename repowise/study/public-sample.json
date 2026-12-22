@@ -1,0 +1,133 @@
+[
+  {
+    "repo": "andialbrecht/sqlparse",
+    "parent": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+    "commit": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+    "path": "sqlparse/engine/statement_splitter.py",
+    "blob": "3e028f83cb3a1b3da87f8dee41880052558ab58a",
+    "license": "BSD-3-Clause",
+    "license_blob": "de414c55796725b86b89c2a5d1aa34e72ff4b258",
+    "seconds": 0.5485,
+    "summary": {
+      "scanned": 1,
+      "functions": 4,
+      "findings": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "findings": [],
+    "query": "[BUG] - `sqlparse.split()` fails to split statements in v0.5.4 (regression from v0.5.3)",
+    "ranking": [
+      "StatementSplitter._change_splitlevel",
+      "StatementSplitter._reset",
+      "StatementSplitter.process",
+      "StatementSplitter.__init__"
+    ]
+  },
+  {
+    "repo": "alvarofpp/validate-docbr",
+    "parent": "c3789082c017c5c27cb4303ea65c3fa93b0e4905",
+    "commit": "205c4aaf51c643df12a0a9895d492c4d14e4b988",
+    "path": "validate_docbr/CNPJ.py",
+    "blob": "b4777d8c2614b65decd35fb009b5d9e16f075294",
+    "license": "MIT",
+    "license_blob": "40bbeaea606dc6075c018649a9b03d2b013b6a3c",
+    "seconds": 0.0605,
+    "summary": {
+      "scanned": 1,
+      "functions": 6,
+      "findings": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "findings": [],
+    "query": "Valor \"00000000000000\" considerado válido",
+    "ranking": [
+      "CNPJ.generate",
+      "CNPJ.validate",
+      "CNPJ._generate_second_digit",
+      "CNPJ._generate_first_digit",
+      "CNPJ.__init__",
+      "CNPJ.mask"
+    ]
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "parent": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+    "commit": "1e61524a798ea73632029a013a7686036d5c126f",
+    "path": "boltons/strutils.py",
+    "blob": "37c45691c6bbd44f3f81ad9d8f10e1460147278b",
+    "license": "BSD-3-Clause",
+    "license_blob": "6a4c9d2496f53c61c99ae7c113e6ed94b15b038c",
+    "seconds": 0.0817,
+    "summary": {
+      "scanned": 1,
+      "functions": 42,
+      "findings": 2,
+      "skipped": 0,
+      "errors": 0
+    },
+    "findings": [
+      {
+        "id": "4a31d7088433ae202739",
+        "rule": "F401",
+        "line": 38,
+        "column": 8,
+        "function": null,
+        "category": "maintenance",
+        "message": "`builtins` imported but unused"
+      },
+      {
+        "id": "44c4dde685d903e6701d",
+        "rule": "F601",
+        "line": 286,
+        "column": 52,
+        "function": null,
+        "category": "potential_bug",
+        "message": "Dictionary key literal `'formula'` repeated"
+      }
+    ],
+    "query": "",
+    "ranking": []
+  },
+  {
+    "repo": "colcon/colcon-core",
+    "parent": "250164b8e3a88497deb68d5168a11c5e7707a04f",
+    "commit": "afd1de18abe0300af1063941fc4b33543e8f909f",
+    "path": "colcon_core/package_descriptor.py",
+    "blob": "bffdf9e5f42feb77b8f4e5770e5eed41c73b1713",
+    "license": "Apache-2.0",
+    "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "seconds": 0.0616,
+    "summary": {
+      "scanned": 1,
+      "functions": 7,
+      "findings": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "findings": [],
+    "query": "",
+    "ranking": []
+  },
+  {
+    "repo": "jd/tenacity",
+    "parent": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+    "commit": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+    "path": "tenacity/_utils.py",
+    "blob": "be148719b59a38b1ddc253f34709a49418dda60b",
+    "license": "Apache-2.0",
+    "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+    "seconds": 0.0582,
+    "summary": {
+      "scanned": 1,
+      "functions": 8,
+      "findings": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "findings": [],
+    "query": "",
+    "ranking": []
+  }
+]
