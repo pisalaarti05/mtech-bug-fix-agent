@@ -36,3 +36,25 @@ class Repairs(unittest.TestCase):
         proc.return_value.stdout = b'"P"'
         with self.assertRaises(ValueError):
             run("docker", job, "image")
+
+    def test_saved_outcomes(self):
+        from study.repairs import verify_records
+
+        jobs = collect()[1]
+        rows = [
+            json.loads(x) for x in (ROOT / "repairs.jsonl").read_text().splitlines()
+        ]
+        image = json.loads((ROOT / "isolated.json").read_text())["image"]
+        verify_records(rows, jobs, image)
+        verify_records(rows[:3], jobs, image, partial=True)
+        for invalid in (rows[:-1], rows[::-1], rows + [rows[0]]):
+            with self.assertRaises(ValueError):
+                verify_records(invalid, jobs, image)
+        for key, value in [
+            ("outcome", "P"),
+            ("outcome", "XXP"),
+            ("sha256", "changed"),
+            ("image", "other"),
+        ]:
+            with self.assertRaises(ValueError):
+                verify_records([rows[0] | {key: value}, *rows[1:]], jobs, image)

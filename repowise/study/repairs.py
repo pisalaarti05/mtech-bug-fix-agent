@@ -165,6 +165,61 @@ def run(docker, job, image):
     return result
 
 
+def metadata(job, image):
+    return dict(
+        model=job[0],
+        case_id=job[1],
+        image=image,
+        sha256=hashlib.sha256(payload(job)).hexdigest(),
+    )
+
+
+def verify_records(rows, jobs, image, *, partial=False):
+    check(
+        len(rows) <= len(jobs) and (partial or len(rows) == len(jobs)), "record count"
+    )
+    for row, job in zip(rows, jobs):
+        outcome = row.get("outcome")
+        check(row == dict(metadata(job, image), outcome=outcome), "checkpoint mismatch")
+        check(
+            isinstance(outcome, str)
+            and len(outcome) == len(job[3])
+            and re.fullmatch("[PFE]+", outcome),
+            "invalid outcome",
+        )
+
+
+def report():
+    records, jobs = collect()
+    shop = json.loads((ROOT.parent / "evidence/shop-isolated.json").read_text())
+    check(accepted(shop), "shop controls")
+    image = shop["recorded_hinted_preview"]["python_tests"]["image"]
+    check(
+        image == json.loads((ROOT / "isolated.json").read_text())["image"],
+        "image mismatch",
+    )
+    rows = [
+        json.loads(line) for line in (ROOT / "repairs.jsonl").read_text().splitlines()
+    ]
+    verify_records(rows, jobs, image)
+    for tag in PINS:
+        faults = [r for r in records if r["model"] == tag and r["faulty"]]
+        results = {r["case_id"]: r["outcome"] for r in rows if r["model"] == tag}
+        passed = [r for r in faults if set(results.get(r["case_id"], "")) == {"P"}]
+        print(
+            tag,
+            len(passed),
+            "of",
+            len(faults),
+            "tested",
+            len(results),
+            Counter("".join(results.values())),
+            Counter(r["family"] for r in passed),
+            "also diagnosed",
+            sum(r["verdict"] == "detected" for r in passed),
+        )
+
+
 def main(docker):
     shop = json.loads((ROOT.parent / "evidence/shop-isolated.json").read_text())
     check(accepted(shop), "shop controls")
@@ -183,19 +238,11 @@ def main(docker):
         if path.exists()
         else []
     )
-    check(len(previous) <= len(jobs), "extra records")
+    verify_records(previous, jobs, image, partial=True)
     for n, job in enumerate(jobs):
         tag, key = job[:2]
-        meta = dict(
-            model=tag,
-            case_id=key,
-            image=image,
-            sha256=hashlib.sha256(payload(job)).hexdigest(),
-        )
+        meta = metadata(job, image)
         if n < len(previous):
-            check(
-                all(previous[n][k] == v for k, v in meta.items()), "checkpoint mismatch"
-            )
             continue
         outcome = run(docker, job, image)
         with path.open("a", encoding="ascii") as f:
@@ -205,4 +252,7 @@ def main(docker):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1:] == ["--report"]:
+        report()
+    else:
+        main(sys.argv[1])
