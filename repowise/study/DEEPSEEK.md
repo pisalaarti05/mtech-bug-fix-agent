@@ -65,4 +65,22 @@ On 22 December 2026 we checked all ten [Docker records](schema-repairs.jsonl) ag
 
 The 20 clean controls are excluded from the repair denominator. DeepSeek passed 29 individual checks (P). All three checks for RW055 raised exceptions (E). Its replacement removed the seen parameter while still using it. Qwen produced parseable JSON for every case but no eligible patch.
 
-These exploratory results cover synthetic functions only. They measure behavior on the supplied checks. Keep them separate from the primary runs and from performance on public repositories. The primary DeepSeek 6.7B batch remains pending.
+These exploratory results cover synthetic functions only. They measure behavior on the supplied checks. Keep them separate from the primary runs and from performance on public repositories.
+
+## Primary 6.7B results
+
+The [70 responses](deep-gpu/deepseek70-results.jsonl) matched the [manifest](deep-gpu/deepseek70-manifest.json), final checkpoint and frozen inputs. The Tesla T4 run used NF4 and greedy decoding. Setup took 321.18 seconds and median generation took 13.61 seconds per case.
+
+Of 70 responses, 34 reached the 256-token limit and 36 ended with invalid JSON under the fixed parser. All 50 faults lacked a usable decision and all 20 clean decisions were unusable. No patch qualified for Docker. This gives 0/50 verified repairs and 0/50 credited diagnoses. Zero accepted alarms cannot establish specificity. The first response described a repeated dictionary key in prose, illustrating why these scores measure the complete workflow. We did not extract embedded snippets or retry cases.
+
+### Primary comparison on the same 70 synthetic functions
+
+| Configuration | Credited diagnoses / 50 | Unusable clean decisions / 20 | Verified repairs / 50 |
+|---|---:|---:|---:|
+| Ruff | 30 | 0 | 0 |
+| Qwen 1.5B CPU | 0 | 18 | 1 |
+| Qwen 7B GPU | 45 | 0 | 46 |
+| DeepSeek 1.3B CPU | 0 | 20 | 0 |
+| DeepSeek 6.7B GPU | 0 | 20 | 0 |
+
+[Qwen and Ruff evidence](PAIRED.md). Qwen 7B raised alarms on 8 of 20 clean functions. Diagnosis and repair were scored independently. The 280 primary responses represent repeated evaluation on 70 cases. Differences reflect the full configurations, including model wrappers and quantization. The study does not establish performance on real repositories.

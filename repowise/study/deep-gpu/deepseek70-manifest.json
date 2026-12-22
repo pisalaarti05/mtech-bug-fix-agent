@@ -1,0 +1,22 @@
+{
+  "batch": "f19a3f0487aba000e947677ce7f8e3ef0c821176bce67815125435488cb98d13",
+  "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+  "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+  "gpu": "Tesla T4",
+  "free_bytes": 15527116800,
+  "total_bytes": 15637086208,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0"
+  },
+  "quantization": "NF4",
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "format": "unconstrained",
+  "setup_seconds": 321.18378334499994,
+  "resumed_rows": 0,
+  "results_sha256": "90360940b0f91c76023cdc9c948113911331d0e8936577843297dbcd67d1d0ef"
+}
