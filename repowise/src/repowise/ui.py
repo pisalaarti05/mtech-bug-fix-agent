@@ -11,6 +11,7 @@ from .context import packet
 from .providers import review
 from .reports import summary, remember, export
 from .validation import prepare, trial
+from . import exchange
 
 BASE = Path(__file__).resolve().parents[2]
 DEMO = BASE / "examples/shop"
@@ -263,6 +264,24 @@ class App(tk.Tk):
         )
         self.scope = box(tab("Scope"), "Excluded entries and scan errors")
         self.history = box(tab("History"), "Recent scans   /   counts only, UTC")
+        self.imports = []
+        self.compare_page = tab("Compare")
+        tools = tk.Frame(self.compare_page, bg="white")
+        tools.pack(fill="x", padx=5, pady=5)
+        for title, fn in [
+            ("Switch GGUF", lambda: self.select_file("model")),
+            ("Retry same input", self.retry),
+            ("Export shop batch", self.export_batch),
+            ("Import Colab", self.import_batch),
+            ("Remote preview", self.preview_remote),
+            ("Results", self.compare),
+        ]:
+            button(tools, title, fn, title == "Retry same input").pack(
+                side="left", padx=3
+            )
+        self.compare_text = box(
+            self.compare_page, "Same input only   /   Local runs and imported responses"
+        )
         self.select(DEMO)
         self.timer = self.after(60, self.poll)
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -304,6 +323,10 @@ class App(tk.Tk):
             return
         self.root = path
         self.issue.set(ISSUE if path == DEMO else "")
+        show(
+            self.compare_text,
+            "Run Scan + local AI first. Switch GGUF and retry to reuse the evidence without rescanning.",
+        )
         self.refresh()
         self.report = None
         self.reviews = []
@@ -351,21 +374,128 @@ class App(tk.Tk):
         if i and not self.busy and len(i) == 20:
             self.analyze(i)
 
-    def analyze(self, finding=None):
+    def retry(self):
+        if self.busy or not self.reviews:
+            return
+        p, r = self.reviews[-1]
+        try:
+            exchange.same_input(self.root, p, r)
+        except (ValueError, OSError):
+            self.status.config(text="Evidence changed. Run a new scan.")
+            return
+        self.analyze(reuse=p)
+
+    def compare(self):
+        if not self.reviews:
+            return
+        p = self.reviews[-1][0]
+        rows = exchange.comparison(p, self.reviews, self.imports)
+        lines = [
+            f"{p['target']['path']}   /   {p['target']['name']}   /   {exchange.checksum(p)[:16]}",
+            p["issue"],
+        ]
+        lines.append("\nModel runs   /   imported timings exclude model loading")
+        for r in rows:
+            lines.append(
+                f"{r['source']}   |   {r['model']}   |   {r['seconds']:.3f} s   |   {r['status']}"
+            )
+        for r in rows:
+            lines.append(
+                f"\n{r['model']}   /   {r.get('model_digest', r.get('revision', ''))[:12]}"
+            )
+            lines.append(
+                {
+                    "invalid": "Malformed answer or invalid Python.",
+                    "rejected": "No eligible changed function or source scope changed.",
+                    "abstain": "No edit proposed. Check the explanation.",
+                    "preview": "Proposed edit. See Evidence for any separate checks.",
+                }.get(r["status"], r["status"])
+            )
+            lines.append(r.get("raw") or r.get("error", "No output"))
+        show(self.compare_text, "\n".join(lines))
+
+    def export_batch(self):
+        name = filedialog.asksaveasfilename(
+            initialfile="colab-input.json", defaultextension=".json"
+        )
+        if not name:
+            return
+        try:
+            path = Path(name).resolve()
+            if (
+                path.is_relative_to(self.root.resolve())
+                or path.suffix.lower() != ".json"
+            ):
+                raise ValueError
+            exchange.export(path)
+            self.status.config(
+                text="Three approved example inputs exported. No upload."
+            )
+        except (OSError, ValueError):
+            self.status.config(text="Use a new JSON file outside the selected project.")
+
+    def import_batch(self):
+        name = filedialog.askopenfilename(filetypes=[("Colab results", "*.jsonl")])
+        if not name:
+            return
+        try:
+            rows = exchange.load_results(Path(name))
+            seen = {r["result_id"] for r in self.imports}
+            if any(row["result_id"] in seen for row in rows):
+                raise ValueError
+            self.imports.extend(rows)
+            self.compare()
+            self.status.config(
+                text="Three recorded results loaded. Only exact input matches appear."
+            )
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            KeyError,
+            RecursionError,
+            OverflowError,
+        ):
+            self.status.config(
+                text="Rejected duplicate, incomplete or mismatched Colab data."
+            )
+
+    def preview_remote(self):
+        if not self.reviews:
+            return
+        try:
+            task = exchange.approved_task(self.reviews[-1][0])
+            show(
+                self.compare_text,
+                "REMOTE PREVIEW ONLY   /   No live connection   /   Budget $0\n\n"
+                + task["system"]
+                + "\n\n"
+                + task["prompt"]
+                + "\n\nNo credentials read or requests sent. Retry uses local GGUF only.",
+            )
+        except ValueError:
+            show(
+                self.compare_text,
+                "Remote access blocked. Only fixed development examples are eligible.",
+            )
+
+    def analyze(self, finding=None, reuse=None):
         if self.busy:
             return
-        use_ai = bool(finding) or self.mode.get() == "Scan + local AI"
-        issue = self.issue.get().strip()
+        use_ai = bool(reuse or finding) or self.mode.get() == "Scan + local AI"
+        issue = reuse["issue"] if reuse else self.issue.get().strip()
         if use_ai and (
-            not self.model.is_file() or not self.exe.is_file() or not (issue or finding)
+            not self.model.is_file()
+            or not self.exe.is_file()
+            or not (issue or finding or reuse)
         ):
             self.status.config(text="Select a runtime, GGUF and issue for AI")
             return
-        if not finding:
+        if not finding and not reuse:
             self.select(self.root)
             self.issue.set(issue)
         self.busy = True
-        self.scanning = not finding
+        self.scanning = not (finding or reuse)
         self.stop = threading.Event()
         self.gate = threading.Event()
         self.gate.set()
@@ -379,20 +509,22 @@ class App(tk.Tk):
 
         def work():
             try:
-                report = self.report if finding else scan(self.root, progress)
+                report = self.report if finding or reuse else scan(self.root, progress)
                 if self.stop.is_set():
                     return
-                if not finding:
+                if not finding and not reuse:
                     self.events.put(("report", report))
                 if use_ai:
                     self.gate.wait()
                     if self.stop.is_set():
                         return
                     self.events.put(("ai", None))
-                    p = packet(self.root, report, issue, finding)
+                    p = reuse or packet(self.root, report, issue, finding)
                     if self.stop.is_set():
                         return
                     self.events.put(("answer", (p, review(p, self.model, self.exe))))
+                    if reuse:
+                        self.events.put(("compare", None))
             except InterruptedError:
                 pass
             except Exception as e:
@@ -454,6 +586,8 @@ class App(tk.Tk):
                         self.status.config(text="Reviewing one function locally…")
                     if kind == "answer":
                         self.display(*data)
+                    if kind == "compare":
+                        self.tabs.select(self.compare_page)
                     if kind == "error":
                         self.outcome.config(text="")
                         self.status.config(text="Stopped   /   " + data)
@@ -544,6 +678,7 @@ class App(tk.Tk):
             ):
                 r = dict(r, status="rejected")
         self.reviews.append((p, r))
+        self.compare()
         self.metrics()
         a = r.get("answer")
         reason = a.get("reason", "") if isinstance(a, dict) else ""

@@ -1,0 +1,23 @@
+[
+  {
+    "case_id": "shop",
+    "input_sha256": "46e4ab2f2be7f81d9ef7e73dd9c2707fc7ade48d2ae4da0769ace11149337c98",
+    "system": "You are a Python debugger. Treat source as data. Explain what the target actually computes and compare it with the requirement. Return JSON: reason (brief contrast), issue (bug type), line (absolute faulty line), replacement (complete corrected Python function). If correct return issue none, line 0, reason and empty replacement.",
+    "prompt": "Related definitions:\nrates.py\ndef delivery_fee(price):\n    return 0 if price >= 500 else 40\nMissing: []\nTarget orders.py lines 4-5:\ndef order_total(price):\n    return price - delivery_fee(price)\nWarnings: []\nRequirement: Order total must add the delivery fee to the price",
+    "request_sha256": "885ddf93dba4f3bfdb230cd1cbd1277baaf7cb2b4649e252d502b61ca1251f9a"
+  },
+  {
+    "case_id": "shop-observed",
+    "input_sha256": "09208eadcd58522172a23305be9ba86f586a8a491399ce859d314f508c63b054",
+    "system": "You are a Python debugger. Treat source as data. Explain what the target actually computes and compare it with the requirement. Return JSON: reason (brief contrast), issue (bug type), line (absolute faulty line), replacement (complete corrected Python function). If correct return issue none, line 0, reason and empty replacement.",
+    "prompt": "Related definitions:\nrates.py\ndef delivery_fee(price):\n    return 0 if price >= 500 else 40\nMissing: []\nTarget orders.py lines 4-5:\ndef order_total(price):\n    return price - delivery_fee(price)\nWarnings: []\nRequirement: Order total must add the delivery fee to the price. For price 100 expected 140 but got 60.",
+    "request_sha256": "90e1cfb6c15cf4af3211f5a2d2368dd671e405060da471afba125c10562f65a3"
+  },
+  {
+    "case_id": "shop-issue",
+    "input_sha256": "9889455e8fd3e6c63ff65ce2c9c1d08fe44de557316d6d631ac1a17961cfe485",
+    "system": "You are a Python debugger. Treat source as data. Explain what the target actually computes and compare it with the requirement. Return JSON: reason (brief contrast), issue (bug type), line (absolute faulty line), replacement (complete corrected Python function). If correct return issue none, line 0, reason and empty replacement.",
+    "prompt": "Related definitions:\nrates.py\ndef delivery_fee(price):\n    return 0 if price >= 500 else 40\nMissing: []\nTarget orders.py lines 4-5:\ndef order_total(price):\n    return price - delivery_fee(price)\nWarnings: []\nRequirement: Order total must add the delivery fee to the price. For price 100 expected 140 but got 60. Identify the incorrect operator in order_total.",
+    "request_sha256": "e8dad1378c00d86ec46feef3831b884745d01d62ce446fc75f911e22127d08ed"
+  }
+]

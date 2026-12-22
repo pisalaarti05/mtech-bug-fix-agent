@@ -115,7 +115,7 @@ def validate(a, t):
     return "preview"
 
 
-def review(packet, model, exe=None):
+def render(packet):
     t = packet["target"]
     helpers = "\n".join(d["path"] + "\n" + d["source"] for d in packet["definitions"])
     payload = (
@@ -123,6 +123,11 @@ def review(packet, model, exe=None):
         f"Target {t['path']} lines {t['start']}-{t['end']}:\n{t['source']}\n"
         f"Warnings: {t['warnings']}\nRequirement: {packet['issue']}"
     )
+    return payload
+
+
+def review(packet, model, exe=None):
+    payload = render(packet)
     start = time.perf_counter()
     row = dict(
         input_sha256=digest(canonical(packet).encode()),
