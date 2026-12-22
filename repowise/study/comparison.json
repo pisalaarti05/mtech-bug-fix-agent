@@ -1,0 +1,1402 @@
+[
+  {
+    "model": "gpu",
+    "case_id": "RW001",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW002",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW003",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 0,
+    "expected": 2,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW004",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW005",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "invalid"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW006",
+    "family": "boundary",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "invalid"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW007",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW008",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": 3,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW009",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW010",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 0,
+    "expected": 3,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW011",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "wrong_reason",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW012",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW013",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW014",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW015",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW016",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW017",
+    "family": "boundary",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW018",
+    "family": "boundary",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW019",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW020",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW021",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW022",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW023",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW024",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 3,
+    "expected": 2,
+    "verdict": "wrong_line",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW025",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW026",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW027",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW028",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW029",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW030",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW031",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW032",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW033",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW034",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW035",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW036",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW037",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW038",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW039",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW040",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW041",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW042",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW043",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW044",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "invalid"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW045",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW046",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW047",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW048",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW049",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW050",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 4,
+    "expected": 4,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW051",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW052",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW053",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 0,
+    "expected": 2,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW054",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW055",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW056",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW057",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW058",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 4,
+    "expected": 4,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW059",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 4,
+    "expected": 4,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW060",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW061",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW062",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW063",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW064",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW065",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW066",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW067",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 2,
+    "expected": 2,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW068",
+    "family": "boundary",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "abstain",
+    "status": "abstain"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW069",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": 3,
+    "expected": 3,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "gpu",
+    "case_id": "RW070",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 1,
+    "expected": 1,
+    "verdict": "detected",
+    "status": "preview"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW001",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW002",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW003",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW004",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW005",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW006",
+    "family": "boundary",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW007",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW008",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW009",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW010",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW011",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW012",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW013",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW014",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW015",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW016",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW017",
+    "family": "boundary",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW018",
+    "family": "boundary",
+    "faulty": false,
+    "reported": 2,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW019",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW020",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW021",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW022",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": 1,
+    "expected": 2,
+    "verdict": "wrong_line",
+    "status": "preview"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW023",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW024",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW025",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW026",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW027",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW028",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW029",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW030",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW031",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": 3,
+    "expected": 1,
+    "verdict": "wrong_line",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW032",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW033",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": 0,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW034",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW035",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW036",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW037",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW038",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW039",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW040",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW041",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW042",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW043",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW044",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW045",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW046",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW047",
+    "family": "boundary",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW048",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW049",
+    "family": "undefined_name",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW050",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 4,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW051",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW052",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW053",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 1,
+    "expected": 2,
+    "verdict": "wrong_line",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW054",
+    "family": "duplicate_key",
+    "faulty": false,
+    "reported": 3,
+    "expected": null,
+    "verdict": "false_alarm",
+    "status": "invalid_location"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW055",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW056",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW057",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW058",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 4,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW059",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 4,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW060",
+    "family": "duplicate_key",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW061",
+    "family": "boundary",
+    "faulty": true,
+    "reported": 1,
+    "expected": 2,
+    "verdict": "wrong_line",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW062",
+    "family": "mutable_default",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW063",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW064",
+    "family": "aggregation",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW065",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW066",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW067",
+    "family": "aggregation",
+    "faulty": true,
+    "reported": null,
+    "expected": 2,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW068",
+    "family": "boundary",
+    "faulty": false,
+    "reported": null,
+    "expected": null,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW069",
+    "family": "undefined_name",
+    "faulty": true,
+    "reported": null,
+    "expected": 3,
+    "verdict": "unusable",
+    "status": "invalid"
+  },
+  {
+    "model": "cpu",
+    "case_id": "RW070",
+    "family": "mutable_default",
+    "faulty": true,
+    "reported": null,
+    "expected": 1,
+    "verdict": "unusable",
+    "status": "invalid"
+  }
+]

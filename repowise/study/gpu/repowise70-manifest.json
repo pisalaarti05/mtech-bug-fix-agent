@@ -1,0 +1,22 @@
+{
+  "batch": "f19a3f0487aba000e947677ce7f8e3ef0c821176bce67815125435488cb98d13",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "gpu": "Tesla T4",
+  "free_bytes": 15527116800,
+  "total_bytes": 15637086208,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0"
+  },
+  "quantization": "NF4",
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "format": "unconstrained",
+  "setup_seconds": 248.56157279800004,
+  "resumed_rows": 0,
+  "results_sha256": "642e9a26761b743d769726587cfb225c97a827c403d182ee772b1076f58a0925"
+}

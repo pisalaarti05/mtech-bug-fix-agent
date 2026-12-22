@@ -2,3 +2,4 @@ examples/shop/*.py text eol=lf
 evidence/colab/*.jsonl -text
 evidence/colab/*.json -text
 study/cpu/*.jsonl -text
+study/gpu/*.jsonl -text
