@@ -1,0 +1,560 @@
+import difflib
+import json
+import os
+import queue
+import threading
+import tkinter as tk
+from pathlib import Path
+from tkinter import ttk, filedialog
+from .scan import scan
+from .context import packet
+from .providers import review
+from .reports import summary, remember, export
+
+BASE = Path(__file__).resolve().parents[2]
+DEMO = BASE / "examples/shop"
+ISSUE = "Order total must add the delivery fee to the price. For price 100 expected 140 but got 60. Identify the incorrect operator in order_total."
+NAVY = "#10283f"
+TEAL = "#007763"
+BG = "#edf2f6"
+GRAY = "#526678"
+
+
+def label(parent, text, size=10, fg=NAVY, bold=False):
+    return tk.Label(
+        parent,
+        text=text,
+        font=("Segoe UI", size, "bold" if bold else "normal"),
+        bg=parent["bg"],
+        fg=fg,
+        anchor="w",
+    )
+
+
+def button(parent, text, command, primary=False):
+    return tk.Button(
+        parent,
+        text=text,
+        command=command,
+        font=("Segoe UI", 10, "bold"),
+        padx=12,
+        pady=6,
+        bd=0,
+        cursor="hand2",
+        bg=TEAL if primary else "#e0eaf0",
+        fg="white" if primary else NAVY,
+    )
+
+
+def box(parent, title):
+    panel = tk.Frame(parent, bg="white", padx=12, pady=8)
+    panel.pack(side="left", fill="both", expand=True, padx=3)
+    label(panel, title, 10, TEAL, True).pack(fill="x")
+    t = tk.Text(
+        panel,
+        width=1,
+        height=2,
+        wrap="word",
+        bg="#f5f8fa",
+        fg=NAVY,
+        relief="flat",
+        padx=10,
+        pady=8,
+        font=("Consolas", 10),
+        state="disabled",
+    )
+    t.pack(fill="both", expand=True, pady=5)
+    return t
+
+
+def show(t, value):
+    t.config(state="normal")
+    t.delete("1.0", "end")
+    t.insert("end", value)
+    t.config(state="disabled")
+
+
+class App(tk.Tk):
+    def __init__(self, db=None):
+        super().__init__()
+        self.title("RepoWise AI   |   Repository review")
+        self.geometry("1120x710")
+        self.minsize(900, 600)
+        self.configure(bg=BG)
+        self.db = (
+            db
+            or Path(os.environ.get("LOCALAPPDATA", Path.home()))
+            / "RepoWise"
+            / "counts.sqlite"
+        )
+        self.events = queue.Queue()
+        self.busy = False
+        self.report = None
+        self.reviews = []
+        self.root = DEMO
+        self.exe = BASE.parent.parent / "pilot-runtime/llama-completion.exe"
+        self.model = Path.home() / "Downloads/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        self.issue = tk.StringVar(value=ISSUE)
+        self.mode = tk.StringVar(value="Quick scan")
+        style = ttk.Style(self)
+        style.theme_use("clam")
+        style.configure(
+            "Treeview",
+            rowheight=30,
+            font=("Segoe UI", 10),
+            background="white",
+            foreground=NAVY,
+            borderwidth=0,
+        )
+        style.configure(
+            "Treeview.Heading",
+            font=("Segoe UI", 9, "bold"),
+            background="#e5edf3",
+            foreground=NAVY,
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", TEAL)],
+            foreground=[("selected", "white")],
+        )
+        style.configure("TNotebook.Tab", padding=(12, 7), font=("Segoe UI", 10, "bold"))
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", "white")],
+            foreground=[("selected", TEAL)],
+        )
+
+        def row(bg=BG):
+            f = tk.Frame(self, bg=bg, padx=18, pady=5)
+            f.pack(fill="x")
+            return f
+
+        head = row(NAVY)
+        label(head, "RepoWise AI", 18, "white", True).pack(side="left", pady=6)
+        label(
+            head, "   /   Your Repository. Your Model. Your Control.", 10, "#afc6d8"
+        ).pack(side="left")
+        label(head, "●   LOCAL    /    READ ONLY", 9, "#67e5cb", True).pack(
+            side="right"
+        )
+        bar = row("white")
+        button(bar, "Choose folder", self.choose).pack(side="left")
+        self.location = label(bar, "", 10)
+        self.location.pack(side="left", fill="x", expand=True, padx=8)
+        button(bar, "Analyze repository", self.analyze, True).pack(side="right")
+        ttk.Combobox(
+            bar,
+            textvariable=self.mode,
+            state="readonly",
+            width=16,
+            values=["Quick scan", "Scan + local AI"],
+        ).pack(side="right", padx=8)
+        bar = row("white")
+        label(bar, "Issue", 10, GRAY, True).pack(side="left", padx=6)
+        tk.Entry(
+            bar, textvariable=self.issue, bg=BG, relief="flat", font=("Segoe UI", 10)
+        ).pack(side="left", fill="x", expand=True, ipady=6, padx=6)
+        button(bar, "Load example", lambda: self.select(DEMO)).pack(side="right")
+        button(bar, "Runtime", lambda: self.select_file("exe")).pack(
+            side="right", padx=4
+        )
+        button(bar, "GGUF model", lambda: self.select_file("model")).pack(side="right")
+        self.model_info = label(row(), "", 9, GRAY)
+        self.model_info.pack(fill="x")
+        metrics = row()
+        self.cards = []
+        for i, title in enumerate(
+            [
+                "Files scanned",
+                "Functions",
+                "Ruff findings",
+                "Scan errors",
+                "No AI response¹",
+            ]
+        ):
+            metrics.columnconfigure(i, weight=1, uniform="card")
+            card = tk.Frame(metrics, bg="white", padx=12, pady=5)
+            card.grid(row=0, column=i, sticky="ew", padx=3)
+            label(card, title, 9, GRAY, True).pack(fill="x")
+            val = label(card, "—", 18, TEAL, True)
+            val.pack(fill="x")
+            self.cards.append(val)
+        bar = row()
+        self.status = label(bar, "Ready", 10, GRAY)
+        self.status.pack(side="left", fill="x", expand=True)
+        for title, fn in [
+            ("Export PDF", self.save),
+            ("Cancel", self.cancel),
+            ("Pause", self.pause),
+        ]:
+            b = button(bar, title, fn)
+            b.pack(side="right", padx=3)
+            if title == "Pause":
+                self.pause_btn = b
+        label(
+            self,
+            "¹ Files without a usable AI response. AI reviews one function at a time. All previews are unverified.",
+            9,
+            GRAY,
+        ).pack(side="bottom", fill="x", padx=22, pady=5)
+        self.tabs = ttk.Notebook(self)
+        self.tabs.pack(fill="both", expand=True, padx=20)
+
+        def tab(title):
+            p = tk.Frame(self.tabs, bg="white")
+            self.tabs.add(p, text=title)
+            return p
+
+        self.tables = []
+        for title, cols in [
+            ("Findings", ["Type", "Rule", "Location", "Message"]),
+            ("File heatmap", ["Count", "Intensity", "Functions", "File"]),
+        ]:
+            page = tab(title)
+            note = (
+                "Double-click a function warning to review with local AI."
+                if not self.tables
+                else "Darker rows have more warnings. Double-click a file to filter findings."
+            )
+            label(page, note, 10, GRAY).pack(anchor="w", padx=10, pady=6)
+            if not self.tables:
+                button(page, "Clear file filter", lambda: self.populate()).pack(
+                    side="bottom", anchor="e"
+                )
+            tree = ttk.Treeview(
+                page, columns=cols, show="headings", selectmode="browse"
+            )
+            for col, width in zip(cols, [115, 115, 210, 425]):
+                tree.heading(col, text=col)
+                tree.column(col, width=width)
+            scroll = ttk.Scrollbar(page, command=tree.yview)
+            scroll.pack(side="right", fill="y")
+            tree.config(yscrollcommand=scroll.set)
+            tree.pack(fill="both", expand=True)
+            self.tables.append(tree)
+        self.tables[0].bind("<Double-1>", self.inspect)
+        self.tables[1].bind("<Double-1>", self.filter)
+        page = tab("AI review")
+        self.explain = label(
+            page, "Choose Scan + local AI to review an issue.", 10, NAVY, True
+        )
+        self.explain.config(wraplength=840, justify="left")
+        self.explain.pack(fill="x", padx=14, pady=6)
+        self.left = box(page, "Original")
+        self.right = box(page, "Suggested   /   not applied")
+        self.detail = box(
+            tab("Evidence"), "Latest request and response   /   local only"
+        )
+        self.scope = box(tab("Scope"), "Excluded entries and scan errors")
+        self.history = box(tab("History"), "Recent scans   /   counts only, UTC")
+        self.select(DEMO)
+        self.timer = self.after(60, self.poll)
+        self.protocol("WM_DELETE_WINDOW", self.close)
+
+    def select_file(self, key):
+        if self.busy:
+            return
+        f = filedialog.askopenfilename(
+            title="Select trusted local file",
+            filetypes=[
+                ("Local file", "*.gguf" if key == "model" else "llama-completion.exe")
+            ],
+        )
+        if f:
+            setattr(self, key, Path(f))
+            self.refresh()
+
+    def refresh(self):
+        self.location.config(
+            text=("Example   /   " if self.root == DEMO else "") + str(self.root)[-52:]
+        )
+        self.model_info.config(
+            text=f"Model   {self.model.name}    •    Runtime   {self.exe.name}    •    "
+            + (
+                "Available"
+                if self.exe.is_file() and self.model.is_file()
+                else "Select local files for AI"
+            )
+        )
+
+    def choose(self):
+        if not self.busy:
+            f = filedialog.askdirectory(mustexist=True)
+            if f:
+                self.select(Path(f))
+
+    def select(self, path):
+        if self.busy:
+            return
+        self.root = path
+        self.issue.set(ISSUE if path == DEMO else "")
+        self.refresh()
+        self.report = None
+        self.reviews = []
+        for tree in self.tables:
+            tree.delete(*tree.get_children())
+        for card in self.cards:
+            card.config(text="—")
+        for t in [self.detail, self.left, self.right, self.scope]:
+            show(t, "")
+        self.explain.config(text="Choose Scan + local AI to review an issue.")
+        self.status.config(text="Ready   /   Choose a scan mode")
+        self.tabs.select(0)
+
+    def pause(self):
+        if self.busy and self.scanning:
+            if self.gate.is_set():
+                self.gate.clear()
+                self.pause_btn.config(text="Resume")
+                self.status.config(text="Pausing at the next entry")
+            else:
+                self.gate.set()
+                self.pause_btn.config(text="Pause")
+
+    def cancel(self):
+        if self.busy:
+            self.stop.set()
+            self.gate.set()
+            self.status.config(text="Cancelling after the current operation")
+
+    def close(self):
+        self.cancel()
+        self.after_cancel(self.timer)
+        self.destroy()
+
+    def filter(self, event):
+        i = self.tables[1].identify_row(event.y)
+        if i:
+            self.populate(self.paths[i])
+            self.tabs.select(0)
+
+    def inspect(self, event):
+        i = self.tables[0].identify_row(event.y)
+        if i and not self.busy and len(i) == 20:
+            self.analyze(i)
+
+    def analyze(self, finding=None):
+        if self.busy:
+            return
+        use_ai = bool(finding) or self.mode.get() == "Scan + local AI"
+        issue = self.issue.get().strip()
+        if use_ai and (
+            not self.model.is_file() or not self.exe.is_file() or not (issue or finding)
+        ):
+            self.status.config(text="Select a runtime, GGUF and issue for AI")
+            return
+        if not finding:
+            self.select(self.root)
+            self.issue.set(issue)
+        self.busy = True
+        self.scanning = not finding
+        self.stop = threading.Event()
+        self.gate = threading.Event()
+        self.gate.set()
+        self.status.config(text="Starting review…")
+
+        def progress(n, path):
+            self.gate.wait()
+            if self.stop.is_set():
+                raise InterruptedError
+            self.events.put(("progress", f"Scanned {n}   /   {path[-50:]}"))
+
+        def work():
+            try:
+                report = self.report if finding else scan(self.root, progress)
+                if self.stop.is_set():
+                    return
+                if not finding:
+                    self.events.put(("report", report))
+                if use_ai:
+                    self.gate.wait()
+                    if self.stop.is_set():
+                        return
+                    self.events.put(("ai", None))
+                    p = packet(self.root, report, issue, finding)
+                    if self.stop.is_set():
+                        return
+                    self.events.put(("answer", (p, review(p, self.model, self.exe))))
+            except InterruptedError:
+                pass
+            except Exception as e:
+                self.events.put(("error", str(e)[:90]))
+            finally:
+                self.events.put(("done", None))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def poll(self):
+        try:
+            for _ in range(250):
+                kind, data = self.events.get_nowait()
+                if kind == "done":
+                    self.busy = False
+                    self.pause_btn.config(text="Pause")
+                    if self.stop.is_set():
+                        self.status.config(
+                            text="Cancelled   /   completed scan retained if available"
+                        )
+                elif not self.stop.is_set():
+                    if kind == "progress" and self.gate.is_set():
+                        self.status.config(text=data)
+                    if kind == "report":
+                        self.report = data
+                        self.populate()
+                        self.metrics()
+                        show(
+                            self.scope,
+                            json.dumps(
+                                {k: data[k] for k in ("errors", "skipped")}, indent=2
+                            ),
+                        )
+                        self.status.config(
+                            text=f"Static scan complete   /   {data['summary']['skipped']} skipped"
+                        )
+                        if not data["summary"]["findings"]:
+                            self.tabs.select(1)
+                        try:
+                            if self.db.resolve().is_relative_to(self.root.resolve()):
+                                raise ValueError(
+                                    "Selected project contains history storage"
+                                )
+                            rows = remember(self.db, summary(data, []))
+                            show(
+                                self.history,
+                                "\n".join(
+                                    f"{stamp}   {json.loads(s)['scanned']} files   {json.loads(s)['findings']} warnings"
+                                    for stamp, s in rows
+                                ),
+                            )
+                        except Exception:
+                            show(self.history, "Local history unavailable")
+                    if kind == "ai":
+                        self.scanning = False
+                        self.status.config(text="Reviewing one function locally…")
+                    if kind == "answer":
+                        self.display(*data)
+                    if kind == "error":
+                        self.status.config(text="Stopped   /   " + data)
+        except queue.Empty:
+            pass
+        finally:
+            self.timer = self.after(60, self.poll)
+
+    def metrics(self):
+        s = summary(self.report, self.reviews)
+        for c, key in zip(
+            self.cards, ["scanned", "functions", "findings", "errors", "untouched"]
+        ):
+            c.config(text=str(s[key]))
+
+    def populate(self, path=None):
+        if not self.report:
+            return
+        hits, heat = self.tables
+        hits.delete(*hits.get_children())
+        files = sorted(self.report["files"], key=lambda f: -len(f["findings"]))
+        rows = [
+            (f["path"], h)
+            for f in files
+            if path in (None, f["path"])
+            for h in f["findings"]
+        ]
+        for name, h in sorted(
+            rows, key=lambda pair: pair[1]["category"] == "maintenance"
+        ):
+            hits.insert(
+                "",
+                "end",
+                iid=h["id"],
+                values=(
+                    h["category"].replace("_", " "),
+                    h["rule"],
+                    f"{name} • {h['line']}",
+                    h["message"],
+                ),
+            )
+        if not rows:
+            hits.insert(
+                "",
+                "end",
+                values=(
+                    "No findings",
+                    "",
+                    "",
+                    "Check scope for skipped files and errors.",
+                ),
+            )
+        if path:
+            return
+        heat.delete(*heat.get_children())
+        self.paths = {}
+        for f in files:
+            n = len(f["findings"])
+            level = min(4, n)
+            heat.tag_configure(
+                str(level),
+                background=["#eff9f6", "#fff2cc", "#ffdfa5", "#ffc18c", "#ffac89"][
+                    level
+                ],
+            )
+            i = heat.insert(
+                "",
+                "end",
+                values=(n, "▰" * level or "—", len(f["functions"]), f["path"]),
+                tags=(str(level),),
+            )
+            self.paths[i] = f["path"]
+
+    def display(self, p, r):
+        self.reviews.append((p, r))
+        self.metrics()
+        a = r.get("answer")
+        reason = a.get("reason", "") if isinstance(a, dict) else ""
+        self.explain.config(
+            text=f"{p['target']['path']}   /   {r['status']}   /   {r['seconds']} s\\n{str(reason)[:220]}"
+        )
+        old = p["target"]["source"]
+        new = a["replacement"] if r["status"] == "preview" else ""
+        show(self.left, old)
+        show(self.right, new or "No valid edit. Inspect Evidence for details.")
+        if new:
+            for tag, i, j, k, end in difflib.SequenceMatcher(
+                None, old.splitlines(), new.splitlines()
+            ).get_opcodes():
+                if tag != "equal":
+                    for t, x, y, color in [
+                        (self.left, i, j, "#ffdfdb"),
+                        (self.right, k, end, "#c8f4e3"),
+                    ]:
+                        t.tag_configure("change", background=color)
+                        t.tag_add("change", f"{x + 1}.0", f"{y + 1}.0")
+        show(
+            self.detail,
+            json.dumps(dict(evidence=p, response=r), indent=2, ensure_ascii=False),
+        )
+        self.tabs.select(2)
+        self.status.config(text="Review finished   /   static findings retained")
+
+    def save(self):
+        if not self.report or self.busy:
+            return
+        name = filedialog.asksaveasfilename(
+            defaultextension=".pdf",
+            filetypes=[("PDF", "*.pdf")],
+            initialfile="RepoWise-audit.pdf",
+        )
+        if not name:
+            return
+        try:
+            path = Path(name).resolve()
+            if (
+                path.is_relative_to(self.root.resolve())
+                or path.suffix.lower() != ".pdf"
+            ):
+                raise ValueError
+            export(path, summary(self.report, self.reviews))
+            self.status.config(text="Saved redacted PDF   /   " + path.name)
+        except Exception:
+            self.status.config(
+                text="Use a new PDF outside the project and check ReportLab."
+            )

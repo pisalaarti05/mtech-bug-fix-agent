@@ -133,7 +133,7 @@ def inspect_file(p, path, ruff, cwd):
     )
 
 
-def scan(root):
+def scan(root, progress=None):
     root = Path(root).absolute()
     if any(linked(p) for p in (root, *root.parents)) or not root.is_dir():
         raise ValueError("Select a local directory without links")
@@ -157,6 +157,8 @@ def scan(root):
                 continue
             for p in entries:
                 path = p.relative_to(root).as_posix()
+                if progress:
+                    progress(len(files), path)
                 try:
                     reason = excluded(p)
                     if reason:
