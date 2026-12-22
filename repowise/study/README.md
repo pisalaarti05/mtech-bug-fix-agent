@@ -1,0 +1,40 @@
+# Phase 6 controlled Python cases
+
+Prepared on 22 December 2026 at commit 537a2bd. GO for fixture preparation. Scoring remains on hold.
+
+Each family has 10 defective functions and four clean controls. The intended change in cases.py identifies the faulty region. Tests specify the required behaviour, allowing different correct implementations.
+
+| Family | What to inspect |
+| --- | --- |
+| Undefined name | The expression reading an unbound name and the exact missing identifier |
+| Mutable default | State leaking between calls, including a check with an explicit argument |
+| Duplicate key | A repeated dictionary key overwriting a required entry |
+| Boundary | Behaviour at a limit and on neighbouring inputs |
+| Aggregation | Which values contribute to a result and how they are combined |
+
+## Replay
+
+From repowise with the project environment active, use Python 3.12.10 and Ruff 0.11.12.
+
+```powershell
+python -B -m study.prepare
+```
+
+This executes only the trusted authored fixtures. Never substitute generated code here. The command rebuilds and compares the parsed records. Use --write only to deliberately create a new version before evaluation. Preserve the prior version and record any changes.
+
+- cases.py contains source, references and expected outputs. Keep it outside model context.
+- inputs.jsonl contains the shuffled requests. Pass only the system message and prompt for one case at a time. Preserve the ID and digest for matching. Do not give a model access to the study directory.
+- audit.jsonl records the family, location, hashes and ordered outcomes. P means pass, F means wrong result and N denotes the expected name error. A null reference identifies a clean control.
+- summary.json records the seed, versions, rules and batch digest.
+
+## Engineering and guide review
+
+All 50 defective originals failed at least one check each. The 50 authored repairs passed 153/153 checks. All 20 clean controls passed 61/61. Original replay covered 214 checks. The project suite passed 26 tests and Ruff lint passed. These are fixture checks only.
+
+A short function could be missed when its requirement used different wording. Every request now names its target. This measures targeted review with static hints. It cannot establish repository search accuracy or unaided model detection. Cases are synthetic and some share patterns, so report family breakdowns and avoid treating them as 70 independent repositories.
+
+Before scoring, verify isolation with the Phase 4 controls and validate the actual Phase 5 notebook import. The three shop examples are separate development inputs. Lock the batch digest and scoring criteria before model runs. Keep missing or invalid responses visible. Report detection and verified repairs against all 50 defects and false alarms against all 20 controls. Identify the intended fault for detection credit. Require passing all checks in isolation for behavioural repair credit. Report infrastructure failures separately.
+
+## Student review
+
+Why include clean code? A tool that flags everything would find every planted defect but raise 20 false alarms. Why repeat calls? A shared default can work once and retain data on the next call. Why keep the reference separate? It verifies that the task is solvable without showing the model the answer.
