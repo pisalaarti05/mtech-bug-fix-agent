@@ -1,5 +1,7 @@
 # RepoWise AI | Desktop audit
 
+Open **Compare** after a local review to switch models and retry on the same input. See [paired results and Colab instructions](PHASE_5.md).
+
 On this laptop open **Start-RepoWise.cmd** in the repowise folder. For a new Windows checkout, run these commands from the repository root with 64-bit Python 3.12.10 including Tk.
 
 ```powershell
