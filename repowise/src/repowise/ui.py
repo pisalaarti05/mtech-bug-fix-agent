@@ -439,7 +439,14 @@ class App(tk.Tk):
         if not name:
             return
         try:
-            rows = exchange.load_results(Path(name))
+            manifest = filedialog.askopenfilename(
+                title="Select the matching repowise-manifest.json",
+                initialdir=str(Path(name).parent),
+                filetypes=[("Colab manifest", "*.json")],
+            )
+            if not manifest:
+                return
+            rows = exchange.load_results(Path(name), Path(manifest))
             seen = {r["result_id"] for r in self.imports}
             if any(row["result_id"] in seen for row in rows):
                 raise ValueError

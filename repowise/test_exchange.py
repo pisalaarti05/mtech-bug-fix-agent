@@ -1,4 +1,5 @@
 import ast
+import hashlib
 import json
 import tempfile
 import unittest
@@ -57,6 +58,23 @@ class Exchange(unittest.TestCase):
                 return ex.load_results(f)
 
             self.assertEqual([r["status"] for r in load(rows)], ["invalid"] * 3)
+            manifest = f.with_suffix(".json")
+            meta = dict(
+                results_sha256=hashlib.sha256(f.read_bytes()).hexdigest(),
+                batch=ex.BATCH,
+                model=ex.MODEL,
+                revision=rows[0]["revision"],
+                quantization="NF4",
+                max_new_tokens=256,
+                do_sample=False,
+                format="unconstrained",
+            )
+            manifest.write_text(json.dumps(meta))
+            self.assertEqual(len(ex.load_results(f, manifest)), 3)
+            for key in meta:
+                manifest.write_text(json.dumps(meta | {key: None}))
+                with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+                    ex.load_results(f, manifest)
             f.write_text(f.read_text().replace("{}", "changed"))
             with self.assertRaises(ValueError):
                 ex.load_results(f)

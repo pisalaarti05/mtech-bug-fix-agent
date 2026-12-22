@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 6 preflight. Desktop import now checks the paired manifest. | Simulated three-row import and eight manifest mismatch checks. Both Docker endpoints unavailable. No GPU files found locally. | Confirm the real pair and isolated controls before scoring. |
 | 22 Dec 2026 | Phase 6 controlled cases prepared. GO for fixture readiness only. | [537a2bd checks, guide and student review](repowise/study/README.md). 50 defects reproduced, 153 reference checks and 61 clean checks passed. No model scores. | Validate isolation and real Colab import before freezing and scoring. |
 | 22 Dec 2026 | Phase 5 local comparison passed. Conditional GO for Phase 6 fixture preparation only. | [7f30a03 review and student run sheet](repowise/PHASE_5.md). Two GGUF models, six recorded requests, 26 tests and lint passed. No live cloud calls. | Student runs 7B notebook. Verify real import and Docker controls before scoring. Keep remote spending disabled. |
 | 22 Dec 2026 | Phase 4 partial. Copy checks passed. HOLD on execution-based repair claims. | [50cc3a9 review and replay](repowise/PHASE_4.md). 21 tests and lint passed. Arithmetic checks 2/5 original, 5/5 hinted preview and 0/5 negative control. Both restored. | Run the two isolated shop trials when Docker is accessible. Independent Phase 5 model selection may proceed. No scoring until isolation is verified. |

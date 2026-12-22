@@ -1,5 +1,6 @@
 """Bounded, data-only imports. No HTTP client or credential access."""
 
+import hashlib
 import json
 import math
 import re
@@ -88,7 +89,7 @@ def mock_remote(
     )
 
 
-def load_results(path):
+def load_results(path, manifest=None):
     with path.open("rb") as f:
         data = f.read(128001)
     if len(data) > 128000:
@@ -162,6 +163,27 @@ def load_results(path):
         seen.add(k)
     if seen != set(tasks):
         raise ValueError("incomplete batch")
+    if manifest is not None:
+        with manifest.open("rb") as stream:
+            payload = stream.read(16385)
+        if len(payload) > 16384:
+            raise ValueError("manifest too large")
+        meta = json.loads(payload)
+        expected = dict(
+            results_sha256=hashlib.sha256(data).hexdigest(),
+            batch=BATCH,
+            model=MODEL,
+            revision=config,
+            quantization="NF4",
+            max_new_tokens=256,
+            do_sample=False,
+            format="unconstrained",
+        )
+        if not isinstance(meta, dict) or any(
+            type(meta.get(k)) is not type(v) or meta[k] != v
+            for k, v in expected.items()
+        ):
+            raise ValueError("manifest mismatch")
     return result
 
 
