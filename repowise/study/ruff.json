@@ -1,0 +1,712 @@
+[
+  {
+    "case_id": "RW001",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW002",
+    "family": "undefined_name",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW003",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW004",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW005",
+    "family": "mutable_default",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW006",
+    "family": "boundary",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW007",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW008",
+    "family": "mutable_default",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW009",
+    "family": "aggregation",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW010",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW011",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW012",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW013",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW014",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW015",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW016",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW017",
+    "family": "boundary",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW018",
+    "family": "boundary",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW019",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW020",
+    "family": "duplicate_key",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW021",
+    "family": "undefined_name",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW022",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW023",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW024",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW025",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW026",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW027",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW028",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW029",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW030",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW031",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW032",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW033",
+    "family": "aggregation",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW034",
+    "family": "undefined_name",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW035",
+    "family": "aggregation",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW036",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW037",
+    "family": "duplicate_key",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW038",
+    "family": "duplicate_key",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW039",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW040",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW041",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW042",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW043",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW044",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW045",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW046",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW047",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW048",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW049",
+    "family": "undefined_name",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW050",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        4
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW051",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW052",
+    "family": "mutable_default",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW053",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW054",
+    "family": "duplicate_key",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW055",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW056",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW057",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        2
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW058",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        4
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW059",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        4
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW060",
+    "family": "duplicate_key",
+    "clean": false,
+    "warnings": [
+      [
+        "F601",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW061",
+    "family": "boundary",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW062",
+    "family": "mutable_default",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW063",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW064",
+    "family": "aggregation",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW065",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW066",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW067",
+    "family": "aggregation",
+    "clean": false,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW068",
+    "family": "boundary",
+    "clean": true,
+    "warnings": [],
+    "matched": false,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW069",
+    "family": "undefined_name",
+    "clean": false,
+    "warnings": [
+      [
+        "F821",
+        3
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  },
+  {
+    "case_id": "RW070",
+    "family": "mutable_default",
+    "clean": false,
+    "warnings": [
+      [
+        "B006",
+        1
+      ]
+    ],
+    "matched": true,
+    "safe_edit": false
+  }
+]

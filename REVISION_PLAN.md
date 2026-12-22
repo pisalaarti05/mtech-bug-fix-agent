@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 6 Docker fixtures verified and Ruff baseline recorded. | [Replay, guide review and viva](repowise/study/README.md). All 70 outcomes matched. Ruff detected 30/50, flagged 0/20 clean cases and supplied no safe edits. | Pin model configurations and verify prompt budgets before inference. Keep model code out of the authored replay. |
 | 22 Dec 2026 | Shop isolation passed in the user's session. | [Real controls](repowise/evidence/shop-isolated.json) showed 2/5 original, 5/5 addition and 0/5 multiplication. Both restored. [Study replay](repowise/study/README.md) matched 70 rows locally. | Run Verify-Study.cmd in the same Docker session. Scoring remains on hold. |
 | 22 Dec 2026 | Phase 6 isolation retry on hold. Both Docker pipes denied access. | [Shop verification launcher](repowise/PHASE_4.md) saves each attempt. Unavailable run rejected. Simulated evidence tests cover wrong outputs, status, image identity and restoration. | Run Verify-Shop.cmd in the laptop user's session. A shop pass alone does not validate the 70-case runner. |
 | 22 Dec 2026 | Phase 6 real Colab import passed. Docker access denied on both pipes. | [7B pilot review](repowise/PHASE_5.md) and paired raw files. 27 tests and lint passed. | Verify isolation before scoring. |
