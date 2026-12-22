@@ -7,12 +7,12 @@ from pathlib import Path
 from study.paired import MODEL, REMOTE, BATCH, check, digest, read
 
 
-def verify(path, manifest):
+def verify(path, manifest, *, model=MODEL, revision=REMOTE):
     check(manifest.stat().st_size <= 16384, "manifest size")
     meta = json.loads(manifest.read_bytes())
     expected = dict(
-        model=MODEL,
-        revision=REMOTE,
+        model=model,
+        revision=revision,
         batch=BATCH,
         quantization="NF4",
         max_new_tokens=256,
@@ -24,7 +24,7 @@ def verify(path, manifest):
         all(type(meta.get(k)) is type(v) and meta[k] == v for k, v in expected.items()),
         "manifest mismatch",
     )
-    rows = read(path, MODEL, REMOTE)
+    rows = read(path, model, revision)
     for row in rows:
         check(
             type(row["output_tokens"]) is int

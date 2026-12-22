@@ -1,0 +1,38 @@
+# DeepSeek extension | Phase 6
+
+This extension was chosen after reviewing Qwen. All 70 synthetic inputs are unchanged. Keep the two new primary batches separate from the secondary schema study. No external API or paid runtime is required.
+
+## Student-run GPU evaluation
+
+Download [DeepSeek70.ipynb](DeepSeek70.ipynb) and upload it in a new Google Colab runtime. The notebook includes only frozen model inputs. Do not upload repository files. Choose a free T4 and stop if payment is requested.
+
+1. Confirm the GPU and at least 10 GiB free. Install the pinned packages. Restart only if prompted and rerun this cell.
+2. Leave RESUME false. Confirm 70 tasks and the digest beginning f19a3f04. After disconnection run cell 1 in a fresh runtime, change RESUME to True and upload only the latest deepseek-checkpoint JSONL when cell 2 prompts.
+3. Load the [pinned 6.7B Instruct checkpoint](https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct/tree/e5d64addd26a6a1db0f9b863abf6ee3141936807). Confirm NF4 and token counts. Stop on errors.
+4. Save deepseek-checkpoint-1.jsonl. Keep the recorded response even on a limit.
+5. Allow checkpoint downloads every ten cases. Keep the latest file. Wait for 70 completed IDs.
+6. Save deepseek70-results.jsonl and deepseek70-manifest.json. If blocked, download both from the Files pane. Confirm they are saved before deleting the runtime.
+
+## Local reproduction
+
+From repowise using the project Python environment in PowerShell. The [1.3B GGUF](https://huggingface.co/TheBloke/deepseek-coder-1.3b-instruct-GGUF/blob/main/deepseek-coder-1.3b-instruct.Q4_K_M.gguf) and llama.cpp tool stay outside Git. Only use one process per output directory. The runner validates the saved prefix before resuming.
+
+~~~powershell
+$py = '..\..\.venv-repowise\Scripts\python.exe'
+$exe = '..\..\pilot-runtime\llama-completion.exe'
+$deep = "$HOME\Downloads\deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
+$qwen = "$HOME\Downloads\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+$out = '..\..\private-phase6'
+& $py -B -m study.extension deep $exe $deep $out
+& $py -B -m study.extension deep-schema $exe $deep $out
+& $py -B -m study.extension qwen-schema $exe $qwen $out
+& $py -B -m study.extension import "$HOME\Downloads\deepseek70-results.jsonl" "$HOME\Downloads\deepseek70-manifest.json"
+~~~
+
+## Review
+
+The DeepSeek wrapper uses the same system instruction, Instruction and Response headings, and the same evidence as Qwen. Use identical input order, greedy decoding, 256 generated tokens and a 2048-token context. Schema runs add llama.cpp JSON enforcement only. Preserve all malformed and truncated answers. Do not run generated code on the host. New proposals require review and separate Docker tests before reporting repairs.
+
+Guide review. Compare configurations rather than attributing differences solely to parameter count. A format constraint may improve parseability without improving diagnosis or repair. The study uses 70 distinct cases even though repeated runs produce more responses.
+
+Student question. Why keep the original small-model run? It records what the model returned without assistance. The separate schema experiment measures the effect of requiring structured answers.

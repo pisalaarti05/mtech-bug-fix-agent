@@ -72,12 +72,30 @@ def read(path, model, revision, partial=False):
     return rows
 
 
-def local(exe, weights, out):
-    check(digest(exe) == CLI and digest(weights) == LOCAL, "runtime or model mismatch")
+DEEP_LOCAL = "04cebb6fafa40ae628cf6bfeb76032ec792852f54020c559ad0a56b9f2839118"
+DEEP_MODEL = "deepseek-ai/deepseek-coder-6.7b-instruct"
+DEEP_REV = "e5d64addd26a6a1db0f9b863abf6ee3141936807"
+
+
+def deep_render(t):
+    return t["system"] + "\n### Instruction:\n" + t["prompt"] + "\n### Response:"
+
+
+def local(exe, weights, out, *, deep=False, structured=False):
+    from src.repowise.providers import SCHEMA
+
+    revision = DEEP_LOCAL if deep else LOCAL
+    template = deep_render if deep else render
+    identity = weights.name + ("#schema-v1" if structured else "")
+    grammar = ["-j", canonical(SCHEMA)] if structured else []
+
+    check(
+        digest(exe) == CLI and digest(weights) == revision, "runtime or model mismatch"
+    )
     rows = tasks()
     out.mkdir(parents=True, exist_ok=True)
     path = out / "local.jsonl"
-    saved = read(path, weights.name, LOCAL, True) if path.exists() else []
+    saved = read(path, identity, revision, True) if path.exists() else []
     counts = []
     for t in rows:
         p = subprocess.run(
@@ -89,7 +107,7 @@ def local(exe, weights, out):
                 "--no-escape",
                 "--ids",
                 "-p",
-                render(t),
+                template(t),
             ],
             capture_output=True,
             check=True,
@@ -122,10 +140,11 @@ def local(exe, weights, out):
                 "-no-cnv",
                 "--no-display-prompt",
                 "--perf",
+                *grammar,
                 "--no-escape",
                 "--no-context-shift",
                 "-p",
-                render(t),
+                template(t),
             ],
             capture_output=True,
             timeout=180,
@@ -144,9 +163,9 @@ def local(exe, weights, out):
         row = {k: t[k] for k in ("case_id", "input_sha256", "request_sha256")}
         row.update(
             batch=BATCH,
-            model=weights.name,
-            revision=LOCAL,
-            result_id=sha([weights.name, LOCAL, t["request_sha256"]]),
+            model=identity,
+            revision=revision,
+            result_id=sha([identity, revision, t["request_sha256"]]),
             seconds=seconds,
             prompt_tokens=n,
             stop="eos" if raw.endswith("[end of text]") else "limit",
@@ -156,18 +175,18 @@ def local(exe, weights, out):
         with path.open("ab") as stream:
             stream.write((canonical(row) + "\n").encode())
         print(t["case_id"], row["stop"], seconds, flush=True)
-    read(path, weights.name, LOCAL)
+    read(path, identity, revision)
     (out / "local-manifest.json").write_text(
         canonical(
             dict(
                 batch=BATCH,
-                revision=LOCAL,
+                revision=revision,
                 cli=CLI,
                 results_sha256=digest(path),
                 prompt_tokens=counts,
                 seconds_scope="process including load",
                 max_new_tokens=256,
-                format="unconstrained",
+                format="schema-v1" if structured else "unconstrained",
                 temperature=0,
                 seed=42,
             )

@@ -9,6 +9,35 @@ from study.import_gpu import verify
 
 
 class Paired(unittest.TestCase):
+    def test_deep_notebook(self):
+        from study.extension import notebook
+        from study.paired import DEEP_MODEL, DEEP_REV, deep_render
+
+        text = notebook()
+        self.assertEqual((ROOT / "DeepSeek70.ipynb").read_text(), text)
+        cells = json.loads(text)["cells"]
+        self.assertEqual(cells[3]["source"], json.loads(build())["cells"][3]["source"])
+        self.assertEqual(len(cells), 12)
+        for word in (
+            DEEP_MODEL,
+            DEEP_REV,
+            "deepseek70-results.jsonl",
+            "deepseek70-manifest.json",
+            "deepseek-checkpoint-",
+        ):
+            self.assertIn(word, text)
+        for word in (
+            REMOTE,
+            MODEL,
+            "repowise70-",
+            "study-checkpoint-",
+            "apply_chat_template",
+        ):
+            self.assertNotIn(word, text)
+        for task in tasks():
+            self.assertIn(task["prompt"], deep_render(task))
+            self.assertIn(task["system"], deep_render(task))
+
     def test_notebook(self):
         text = build()
         self.assertEqual((ROOT / "RepoWise70.ipynb").read_text(), text)
@@ -26,6 +55,14 @@ class Paired(unittest.TestCase):
         self.assertIn(REMOTE, "".join(cells[5]["source"]))
 
     def test_import(self):
+        self.check_import(MODEL, REMOTE)
+
+    def test_deep_import(self):
+        from study.paired import DEEP_MODEL, DEEP_REV
+
+        self.check_import(DEEP_MODEL, DEEP_REV)
+
+    def check_import(self, model, revision):
         versions = dict(
             transformers="5.27.1", bitsandbytes="0.51.0", accelerate="1.16.0"
         )
@@ -33,12 +70,12 @@ class Paired(unittest.TestCase):
         for t in tasks():
             row = dict(
                 batch=BATCH,
-                model=MODEL,
-                revision=REMOTE,
+                model=model,
+                revision=revision,
                 case_id=t["case_id"],
                 request_sha256=t["request_sha256"],
                 input_sha256=t["input_sha256"],
-                result_id=sha([MODEL, REMOTE, t["request_sha256"]]),
+                result_id=sha([model, revision, t["request_sha256"]]),
                 raw="invalid",
                 stop="eos",
                 prompt_tokens=100,
@@ -59,8 +96,8 @@ class Paired(unittest.TestCase):
                     json.dumps(
                         dict(
                             batch=BATCH,
-                            model=MODEL,
-                            revision=REMOTE,
+                            model=model,
+                            revision=revision,
                             versions=versions,
                             results_sha256=digest(path),
                             do_sample=False,
@@ -72,10 +109,12 @@ class Paired(unittest.TestCase):
                 )
 
             save(rows)
-            self.assertEqual(len(verify(path, manifest)), 70)
+            self.assertEqual(
+                len(verify(path, manifest, model=model, revision=revision)), 70
+            )
             path.write_text("changed")
             with self.assertRaises(ValueError):
-                verify(path, manifest)
+                verify(path, manifest, model=model, revision=revision)
             for data in [
                 rows[:-1],
                 rows[::-1],
@@ -84,7 +123,7 @@ class Paired(unittest.TestCase):
             ]:
                 save(data)
                 with self.assertRaises(ValueError):
-                    verify(path, manifest)
+                    verify(path, manifest, model=model, revision=revision)
 
 
 class OutputChecks(unittest.TestCase):
