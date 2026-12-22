@@ -4,9 +4,18 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Required end-of-phase reviews adopted. | [Review procedure](docs/repowise/IMPLEMENTATION_PLAN.md#required-review-before-closing-each-phase) · [Retrospective](#phase-0-and-1-review). Seven tests and Ruff passed on f5e6afa. | Conditional GO for read-only Phase 2. Recheck the items below before dependent work. |
 | 22 Dec 2026 | RepoWise Phase 1 read-only scanner implemented. | [38d4ead and reproduction steps](repowise/README.md). Seven tests passed. Identical scans of 51 Python files and 201 functions in 1.701 and 1.679 seconds. Six warnings, zero scan errors, unchanged hashes. | Phase 2 per plan. Picker interaction, physical offline demo and restricted generated-code execution remain unverified. |
 | 21 Dec 2026 | Phase 0 local pilot, conditional GO for read-only scanner only. | [3280422](https://github.com/pisalaarti05/mtech-bug-fix-agent/commit/32804225b9e60b2a6ff9167e8f6bbba71d7e221e) · [Measurements and replay](docs/repowise/PHASE_0.md). All controls and reference rollback passed. Ruff 3/5. Qwen final 7/8 structured, 4.958 s median, one matching preview. | Confirm disconnected operation and restricted execution. No AI-generated code run, no scored study, no paid API or Colab. |
 | 21 Dec 2026 | Design and desktop preflight complete. No implementation, live API calls, model runs or guide approval. | Plan 2dd3a13 and assessment cdf1795. Local model server unavailable during preflight. | Phase 0 only when requested. Validate offline inference, fixture controls, resource use and rollback. Student runs Colab. No paid calls authorized. |
+
+## Phase 0 and 1 review
+
+22 December 2026 · Internal review of f5e6afa. Replayed all seven tests including archived packet checks, fixture rollback and scanner repeatability. Ruff passed. The model measurements below come from the archived pilot. Updated the stale planning status. No model rerun or faculty sign-off.
+
+**Phase 0 — Conditional GO.** The [pilot](docs/repowise/PHASE_0.md) supports local inference. From the guide perspective, 7/8 structured replies include six abstentions and one contradictory explanation. Only one preview matched the reference. From the student perspective, demonstrate the undefined name and explain why a plausible edit still needs a test. **Viva question — Did AI verify the repair?** No. The authored reference passed and rollback restored the failure. Test isolation before executing generated edits in Phase 4. Repeat with networking disconnected before claiming full offline operation.
+
+**Phase 1 — Conditional GO for read-only retrieval.** The [scanner](repowise/README.md) reported four loop-binding warnings and two unused imports. From the guide perspective, these are leads, not six confirmed bugs. The synthetic boundary and aggregation defects escaped the selected rules. From the student perspective, use the explicit folder command and show the broken-file test. **Viva question — Why add AI if Ruff already works?** The intended age threshold comes from the requirement. Both comparison operators are legal Python. Phase 2 must show the evidence supplied to the model and preserve Ruff warnings when AI disagrees. Check a real Windows junction before scanning unfamiliar linked trees and exercise folder selection during Phase 3 integration. The existing link test uses a mock.
 
 ## Previous study retained for traceability
 

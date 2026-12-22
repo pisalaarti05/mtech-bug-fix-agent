@@ -1,10 +1,10 @@
 # RepoWise AI implementation plan
 
-21 December 2026 · Planning only · No implementation or experiment started
+Created 21 December 2026 · Updated 22 December 2026 · See the revision log for current progress.
 
 **Part 1** — AI Agent for Open-Source Bug Fix Suggestions  
 **Working paper** — Design and Evaluation of a Local-First AI Assistant for Python Bug Detection and Repair Suggestions  
-**Decision** — Proceed next with a small pilot only. See the [feasibility assessment](FEASIBILITY.md) and [revision log](../../REVISION_PLAN.md).
+**Decision record** — See the [original feasibility assessment](FEASIBILITY.md) and [current revision log](../../REVISION_PLAN.md).
 
 ## What a user gets
 
@@ -36,7 +36,17 @@ Keep keys, raw private code, scans, environments, indexes, model weights and loc
 
 ## Build sequence
 
-Each phase ends with a short evidence entry in REVISION_PLAN.md containing commit, checks, outcome, limitation and next action. Do not start the full experiment during development.
+Apply the review below automatically to every phase from 0 through 7, including delivery. Do not wait for a reminder or routine approval. Do not start the full experiment during development.
+
+### Required review before closing each phase
+
+1. **Engineering review.** Read the code changes and trace the implemented workflow against the acceptance criteria below. Check error paths, privacy, dependencies, reproducibility and regressions in earlier phases. Run the relevant tests, lint and a representative end-to-end example. Record skipped checks and why.
+2. **Guide perspective.** Check alignment with Part 1, prior guide concerns and the approved scope. Trace each paper or demo claim to evidence. Check test validity, missing cases, fair comparisons and whether the results support the conclusion. Explain any change in approach. This internal review does not imply faculty approval.
+3. **Student perspective.** Follow the setup and demo instructions on the intended hardware. Explain the design choice in plain English, show a working example and a limitation, and write one likely viva question with a defensible answer. Correct confusing instructions and flag untested steps.
+4. **Resolve and retest.** Fix issues within scope, rerun affected checks and update documentation. Stop dependent work for unresolved correctness, safety, data integrity or evidence problems. Continue independent work only when the remaining limitation is documented with a concrete check and the phase by which it must pass. Revisit open items at the start of the next phase.
+5. **Record the decision.** Update REVISION_PLAN.md on the development branch with the reviewed commit, checks and outcomes, both perspectives, viva answer, fixes, retest results, open items and next action. Use GO when criteria pass, CONDITIONAL GO for explicitly bounded work or HOLD when blocked. Before delivery reconcile all outstanding items with the demo, paper and dissertation. Give the user a short summary after each phase.
+
+### Phase acceptance criteria
 
 | Phase | Work and deliverable | Acceptance check | Active hours |
 |---|---|---|---:|
