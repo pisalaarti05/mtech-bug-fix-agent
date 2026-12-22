@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Local 1.5B run completed. GPU batch pending. | [70 raw responses and review](repowise/study/RUN.md). One primary preview. Separate post-run format diagnostic found 39 additional structural previews. No verified repairs claimed. 33 tests and lint passed. | Import the student's 7B pair and compare under the same primary rules. |
 | 22 Dec 2026 | Phase 6 paired run started. | [Student notebook and controls](repowise/study/RUN.md). All 70 CPU prompts fit at 128 to 239 tokens. Notebook checked without execution. 31 tests passed including simulated import. | Student runs the separate 70-case notebook. Verify each batch before comparing. |
 | 22 Dec 2026 | Phase 6 Docker fixtures verified and Ruff baseline recorded. | [Replay, guide review and viva](repowise/study/README.md). All 70 outcomes matched. Ruff detected 30/50, flagged 0/20 clean cases and supplied no safe edits. | Pin model configurations and verify prompt budgets before inference. Keep model code out of the authored replay. |
 | 22 Dec 2026 | Shop isolation passed in the user's session. | [Real controls](repowise/evidence/shop-isolated.json) showed 2/5 original, 5/5 addition and 0/5 multiplication. Both restored. [Study replay](repowise/study/README.md) matched 70 rows locally. | Run Verify-Study.cmd in the same Docker session. Scoring remains on hold. |

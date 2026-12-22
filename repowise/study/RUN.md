@@ -33,3 +33,13 @@ The frozen input digest in paired.py binds the randomized order, task IDs, sourc
 The CPU uses a pinned GGUF Q4_K_M and llama.cpp binary with four threads and no GPU layers. Its time includes a new process and model loading per case. The NF4 Colab model stays loaded and reports GPU generation time separately. Do not compare these timings as equivalent. Quantization and hardware differ. GPU version information is retained per row when resuming.
 
 Viva question: Why compare the same 70 prompts? It lets us check which cases each configuration handled under identical visible evidence. This experiment cannot isolate the effect of parameter count.
+
+## Local observations on 22 December 2026
+
+The [CPU run](cpu/local.jsonl) completed all 70 requests in order. All reported end of sequence. The [manifest](cpu/local-manifest.json) binds the file and prompt lengths. Median elapsed time was 6.995 seconds including process launch and model load. Per-request times summed to 510.89 seconds excluding preflight. CPU memory and separate cold-load times were not captured.
+
+Reproduce the [format report](cpu/formats.json) with python -B -m study.inspect_outputs study/cpu. No bare JSON responses occurred. Seven were parseable after removing a single JSON fence. One met preview requirements, one reported an out-of-range line and five failed validation. The remaining 63 failed JSON parsing. The only preview (RW022) reported line 1 while the rubric targets line 2. A preview does not establish detection or repair credit. Invalid responses must not be counted as correct clean predictions.
+
+After observing triple quotes, a separate diagnostic encoded only an unambiguous triple-quoted replacement field as a JSON string, leaving the code text unchanged. Of the 63 malformed responses, 56 matched this pattern. 39 passed structural preview, 11 were rejected and six had invalid locations. Seven did not qualify. This post-hoc analysis is excluded from primary results. It measures parser sensitivity only. Preserve the same primary validator for the 7B batch. No generated code was run.
+
+For the viva, distinguish a finished generation from a usable answer. A model can describe a real issue and still produce a response the application cannot safely show as a patch. For the demonstration use the separately documented schema-constrained pilot and label its configuration clearly.

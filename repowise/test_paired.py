@@ -85,3 +85,43 @@ class Paired(unittest.TestCase):
                 save(data)
                 with self.assertRaises(ValueError):
                     verify(path, manifest)
+
+
+class OutputChecks(unittest.TestCase):
+    def test_formats(self):
+        from study.inspect_outputs import inspect_row
+
+        source = "def f(x):\n    return x-1"
+        reply = json.dumps(
+            dict(
+                reason="off by one",
+                issue="boundary",
+                line=2,
+                replacement="def f(x):\n    return x+1",
+            )
+        )
+
+        def inspect(raw, stop="eos"):
+            return inspect_row(dict(raw=raw, stop=stop), source)
+
+        self.assertEqual(inspect(reply), ("preview", "plain_json"))
+        fenced = "```json\r\n" + reply + "\r\n```"
+        self.assertEqual(inspect(fenced), ("preview", "fenced_json"))
+        self.assertEqual(inspect(reply, "limit"), ("incomplete", "limit"))
+        for bad in (reply + reply, fenced + " prose", '{"line":1,"line":2}', '"""'):
+            self.assertEqual(inspect(bad), ("invalid", "invalid_json"))
+        self.assertEqual(
+            inspect(
+                json.dumps(dict(reason="correct", issue="none", line=0, replacement=""))
+            )[0],
+            "abstain",
+        )
+
+    def test_recorded_cpu(self):
+        from study.inspect_outputs import local_rows, summarize
+
+        root = ROOT / "cpu"
+        report = summarize(local_rows(root))
+        self.assertEqual(json.loads((root / "formats.json").read_text()), report)
+        self.assertEqual(report["statuses"]["preview"], 1)
+        self.assertEqual(report["diagnostic_only"]["preview"], 39)
