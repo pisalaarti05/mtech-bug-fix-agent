@@ -36,3 +36,9 @@ The DeepSeek wrapper uses the same system instruction, Instruction and Response 
 Guide review. Compare configurations rather than attributing differences solely to parameter count. A format constraint may improve parseability without improving diagnosis or repair. The study uses 70 distinct cases even though repeated runs produce more responses.
 
 Student question. Why keep the original small-model run? It records what the model returned without assistance. The separate schema experiment measures the effect of requiring structured answers.
+
+## Primary 1.3B evidence
+
+The [raw responses](deep/local.jsonl) and [format ledger](deep/formats.json) cover 70/70 attempts. The local tokenizer measured 150 to 286 prompt tokens. Eight completions reached the output limit. The remaining 62 did not provide a parsable answer under the fixed rules. The median time including process launch and weight loading was 10.686 seconds. No primary proposal qualified for Docker. Report no usable structured decisions, including on clean cases. The absence of accepted alarms cannot be interpreted as perfect specificity.
+
+Run python -B -m study.extension report study/deep to verify hashes and reproduce the format counts. Keep the original model output as data only.

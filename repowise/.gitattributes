@@ -3,3 +3,5 @@ evidence/colab/*.jsonl -text
 evidence/colab/*.json -text
 study/cpu/*.jsonl -text
 study/gpu/*.jsonl -text
+study/deep*/local.jsonl -text
+study/qwen-schema/local.jsonl -text

@@ -164,3 +164,11 @@ class OutputChecks(unittest.TestCase):
         self.assertEqual(json.loads((root / "formats.json").read_text()), report)
         self.assertEqual(report["statuses"]["preview"], 1)
         self.assertEqual(report["diagnostic_only"]["preview"], 39)
+
+    def test_deep_cpu(self):
+        from study.extension import local_report
+
+        root = ROOT / "deep"
+        self.assertEqual(
+            local_report(root), json.loads((root / "formats.json").read_text())
+        )

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from study.notebook import build
 from study.import_gpu import verify
+from study.paired import BATCH, CLI, DEEP_LOCAL, LOCAL, check, digest, read
 from study.paired import DEEP_MODEL, DEEP_REV, ROOT, MODEL, REMOTE, deep_render, local
 from study.inspect_outputs import summarize
 
@@ -73,12 +74,45 @@ print("Prompt tokens",min(counts),max(counts))
     return json.dumps(nb, indent=1, ensure_ascii=True) + "\n"
 
 
+def local_report(folder):
+    mode = folder.name
+    check(mode in ("deep", "deep-schema", "qwen-schema"), "unknown configuration")
+    deep = mode.startswith("deep")
+    constrained = mode.endswith("schema")
+    model = (
+        "deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
+        if deep
+        else "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+    )
+    revision = DEEP_LOCAL if deep else LOCAL
+    name = model + ("#schema-v1" if constrained else "")
+    path = folder / "local.jsonl"
+    meta = json.loads((folder / "local-manifest.json").read_bytes())
+    rows = read(path, name, revision)
+    expected = dict(
+        batch=BATCH,
+        revision=revision,
+        cli=CLI,
+        results_sha256=digest(path),
+        prompt_tokens=[r["prompt_tokens"] for r in rows],
+        seconds_scope="process including load",
+        max_new_tokens=256,
+        format="schema-v1" if constrained else "unconstrained",
+        temperature=0,
+        seed=42,
+    )
+    check(meta == expected, "local manifest mismatch")
+    return summarize(rows)
+
+
 def main(mode, *paths):
     if mode == "build":
         (ROOT / "DeepSeek70.ipynb").write_bytes(notebook().encode())
     elif mode == "import":
         rows = verify(*map(Path, paths), model=DEEP_MODEL, revision=DEEP_REV)
         print(json.dumps(summarize(rows), indent=2))
+    elif mode == "report":
+        print(json.dumps(local_report(Path(paths[0])), indent=2))
     elif mode in ("deep", "deep-schema", "qwen-schema"):
         exe, weights, out = map(Path, paths)
         local(
