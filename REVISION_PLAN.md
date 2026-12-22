@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 4 partial. Copy checks passed. HOLD on execution-based repair claims. | [50cc3a9 review and replay](repowise/PHASE_4.md). 21 tests and lint passed. Arithmetic checks 2/5 original, 5/5 hinted preview and 0/5 negative control. Both restored. | Run the two isolated shop trials when Docker is accessible. Independent Phase 5 model selection may proceed. No scoring until isolation is verified. |
 | 22 Dec 2026 | Phase 3 conditional GO for Phase 4 isolation work. | [1370d74 desktop and walkthrough](repowise/README.md). Fourteen tests, lint, two live Qwen previews and PDF inspection. | Keep generated execution disabled until restricted validation works. |
 | 22 Dec 2026 | Phase 2 conditional GO for read-only Phase 3 interface. | [8a2a521 review and traces](repowise/PHASE_2.md). 12 tests and Ruff passed. Live llama.cpp CPU preview repeated. | Gate Ollama and learned search on live tests. Carry forward junction, disconnected operation and sandbox checks. |
 | 22 Dec 2026 | Required end-of-phase reviews adopted. | [Review procedure](docs/repowise/IMPLEMENTATION_PLAN.md#required-review-before-closing-each-phase) · [Retrospective](#phase-0-and-1-review). Seven tests and Ruff passed on f5e6afa. | Conditional GO for read-only Phase 2. Recheck the items below before dependent work. |

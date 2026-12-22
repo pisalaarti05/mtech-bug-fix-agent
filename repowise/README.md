@@ -14,7 +14,8 @@ The launcher looks for .venv in the checkout, then the existing sibling .venv-re
 
 1. Choose the checkout and run **Quick scan** with **Analyze repository**. Inspect the ranked warnings. Double-click a heatmap row to filter the list. Color intensity follows warning counts and saturates at four. Check Scope for omissions. Pause and resume between entries. Cancel discards unfinished work after the current operation returns.
 2. Choose **Load example** and **Scan + local AI**. Read the supplied issue aloud, including its operator hint. Press **Analyze repository**. Inspect the changed line and helper under Evidence. This is a guided example. [Earlier trials](PHASE_2.md) show what happened without that hint. No changes are applied.
-3. **Export PDF** to a new filename outside the selected repository. The summary omits filenames, prompts and code. The History tab shows up to 20 static scan summaries stored in local SQLite after scanning. Only counts, rule codes, version and time are retained there.
+3. Review the diff and select **Approve copy check + rollback**. The app backs up a temporary copy, checks the proposed change, restores the copy automatically and leaves the original untouched. See [Phase 4](PHASE_4.md) for the distinction between arithmetic checks and isolated tests.
+4. **Export PDF** to a new filename outside the selected repository. The summary omits filenames, prompts and code. The History tab shows up to 20 static scan summaries stored in local SQLite after scanning. Only counts, rule codes, version and time are retained there.
 
 AI mode targets one function. Double-clicking an eligible warning also requests one local review. A preview or abstention counts once toward unique files with a usable response. Other files remain unreviewed by AI. Use stationary, trusted local test trees until junction checks pass. No cloud provider is enabled.
 
