@@ -1,0 +1,441 @@
+{
+  "batch": "f19a3f0487aba000e947677ce7f8e3ef0c821176bce67815125435488cb98d13",
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf#schema-v1",
+  "cases": 70,
+  "diagnostic_only": {
+    "not_applicable": 70
+  },
+  "median_seconds": 5.5001,
+  "stops": {
+    "eos": 70
+  },
+  "formats": {
+    "plain_json": 70
+  },
+  "statuses": {
+    "invalid": 28,
+    "abstain": 42
+  },
+  "details": [
+    {
+      "case_id": "RW001",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW002",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW003",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW004",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW005",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW006",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW007",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW008",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW009",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW010",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW011",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW012",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW013",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW014",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW015",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW016",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW017",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW018",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW019",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW020",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW021",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW022",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW023",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW024",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW025",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW026",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW027",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW028",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW029",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW030",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW031",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW032",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW033",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW034",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW035",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW036",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW037",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW038",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW039",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW040",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW041",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW042",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW043",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW044",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW045",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW046",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW047",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW048",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW049",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW050",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW051",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW052",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW053",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW054",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW055",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW056",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW057",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW058",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW059",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW060",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW061",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW062",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW063",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW064",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW065",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW066",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW067",
+      "status": "abstain",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW068",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW069",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    },
+    {
+      "case_id": "RW070",
+      "status": "invalid",
+      "format": "plain_json",
+      "diagnostic_only": "not_applicable"
+    }
+  ]
+}

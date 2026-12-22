@@ -42,3 +42,14 @@ Student question. Why keep the original small-model run? It records what the mod
 The [raw responses](deep/local.jsonl) and [format ledger](deep/formats.json) cover 70/70 attempts. The local tokenizer measured 150 to 286 prompt tokens. Eight completions reached the output limit. The remaining 62 did not provide a parsable answer under the fixed rules. The median time including process launch and weight loading was 10.686 seconds. No primary proposal qualified for Docker. Report no usable structured decisions, including on clean cases. The absence of accepted alarms cannot be interpreted as perfect specificity.
 
 Run python -B -m study.extension report study/deep to verify hashes and reproduce the format counts. Keep the original model output as data only.
+
+## Secondary CPU evidence
+
+| Constrained model | Parseable JSON | Previews on defects | Valid abstentions | Other outputs |
+|---|---:|---:|---:|---:|
+| [DeepSeek 1.3B](deep-schema/formats.json) | 69/70 | 10/50 | 0/70 | 59 invalid or rejected and one limit |
+| [Qwen 1.5B](qwen-schema/formats.json) | 70/70 | 0/50 | 42/70 | 28 invalid |
+
+Run python -B -m study.extension report with study/deep-schema or study/qwen-schema as its final argument to reproduce the counts. All 140 secondary attempts are separate from the 280 planned primary attempts. Parseability improved for both small models but Qwen lost its sole eligible preview. A schema cannot ensure a complete function or accurate diagnosis.
+
+Run Verify-Schema.cmd from repowise in the Windows desktop session with Docker Desktop running. It uses the reviewed payload digest and one isolated container per eligible proposal. Results are saved to private-phase6/schema-repairs.jsonl beside the checkout. Count any exceptions and failed checks as unsuccessful candidates. Docker errors require resolution before scoring. No claim of verified secondary repairs until the saved file is checked.

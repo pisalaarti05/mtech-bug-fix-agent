@@ -172,3 +172,17 @@ class OutputChecks(unittest.TestCase):
         self.assertEqual(
             local_report(root), json.loads((root / "formats.json").read_text())
         )
+
+    def test_secondary(self):
+        from study.schema_trials import prepare, fingerprint, REVIEWED
+        from study.extension import local_report
+
+        jobs = prepare()
+        self.assertEqual(fingerprint(jobs), REVIEWED)
+        self.assertEqual(len(jobs), 10)
+        self.assertEqual({j[0] for j in jobs}, {"deep-schema"})
+        for mode in ("deep-schema", "qwen-schema"):
+            root = ROOT / mode
+            self.assertEqual(
+                local_report(root), json.loads((root / "formats.json").read_text())
+            )

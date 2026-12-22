@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Both exploratory schema runs complete. | [Separate secondary evidence](repowise/study/DEEPSEEK.md). 69 DeepSeek and 70 Qwen JSON responses parsed. Ten DeepSeek previews eligible. 40 tests and lint passed. | Verify-Schema.cmd requires desktop Docker access. Student 6.7B Colab run still pending. |
 | 22 Dec 2026 | DeepSeek 1.3B primary run complete. | [Evidence and review](repowise/study/DEEPSEEK.md). 62 invalid JSON and eight token limits across 70 attempts. No usable primary proposals. | Run both CPU schema trials separately and obtain the student GPU batch. |
 | 22 Dec 2026 | Phase 6 expanded to four configurations. | [DeepSeek instructions and review](repowise/study/DEEPSEEK.md). 1.3B Q4_K_M checksum verified. 6.7B notebook checked locally without execution. 38 tests and lint passed. | Collect the two DeepSeek batches. Keep the two schema runs separate. |
 | 22 Dec 2026 | Controlled repair verification complete. | [Docker records and review](repowise/study/PAIRED.md). All 47 trials accounted for. 7B passed 46/50 faults, 1.5B passed 1/50. 36 tests and lint passed. | Review diagnoses independently and complete the separate public repository study before generalizing. |

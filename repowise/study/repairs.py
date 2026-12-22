@@ -230,9 +230,13 @@ def main(docker):
         "comparison changed",
     )
     check(Counter(j[0] for j in jobs) == {"gpu": 46, "cpu": 1}, "candidate count")
+    execute_jobs(docker, jobs, image, "repairs.jsonl")
+
+
+def execute_jobs(docker, jobs, image, filename):
     folder = ROOT.parents[2] / "private-phase6"
     folder.mkdir(exist_ok=True)
-    path = folder / "repairs.jsonl"
+    path = folder / filename
     previous = (
         [json.loads(line) for line in path.read_text().splitlines()]
         if path.exists()
@@ -248,7 +252,7 @@ def main(docker):
         with path.open("a", encoding="ascii") as f:
             print(json.dumps(dict(meta, outcome=outcome)), file=f)
         print(n + 1, tag, key, outcome, flush=True)
-    print("47 trials recorded", path)
+    print(len(jobs), "trials recorded", path)
 
 
 if __name__ == "__main__":
