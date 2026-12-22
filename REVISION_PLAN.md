@@ -4,6 +4,7 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Shop isolation passed in the user's session. | [Real controls](repowise/evidence/shop-isolated.json) showed 2/5 original, 5/5 addition and 0/5 multiplication. Both restored. [Study replay](repowise/study/README.md) matched 70 rows locally. | Run Verify-Study.cmd in the same Docker session. Scoring remains on hold. |
 | 22 Dec 2026 | Phase 6 isolation retry on hold. Both Docker pipes denied access. | [Shop verification launcher](repowise/PHASE_4.md) saves each attempt. Unavailable run rejected. Simulated evidence tests cover wrong outputs, status, image identity and restoration. | Run Verify-Shop.cmd in the laptop user's session. A shop pass alone does not validate the 70-case runner. |
 | 22 Dec 2026 | Phase 6 real Colab import passed. Docker access denied on both pipes. | [7B pilot review](repowise/PHASE_5.md) and paired raw files. 27 tests and lint passed. | Verify isolation before scoring. |
 | 22 Dec 2026 | Phase 6 preflight. Desktop import now checks the paired manifest. | Simulated three-row import and eight manifest mismatch checks. Both Docker endpoints unavailable. No GPU files found locally. | Confirm the real pair and isolated controls before scoring. |

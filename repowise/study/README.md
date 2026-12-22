@@ -14,6 +14,10 @@ Each family has 10 defective functions and four clean controls. The intended cha
 
 ## Replay
 
+On 22 December the [shop pair](../evidence/shop-isolated.json) passed in the laptop user's Docker session. Both isolated baselines matched 2/5, addition matched 5/5 and multiplication matched 0/5. Both copies restored exactly. The real 7B import also passed preview checks. These checks resolve the earlier shop and import prerequisites only.
+
+Run Verify-Study.cmd in the repowise folder with Docker Desktop running. It uses the recorded image ID without downloads, mounts or networking. One disposable container runs all trusted originals and references in fresh function scopes. The output in private-phase4 includes the image, script digest and ordered outcomes. Compare all outcomes with audit.jsonl. Local script replay matched all 70 rows. Container replay remains pending. Never use this shared process for model-generated code.
+
 From repowise with the project environment active, use Python 3.12.10 and Ruff 0.11.12.
 
 ```powershell

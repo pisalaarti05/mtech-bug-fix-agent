@@ -15,6 +15,11 @@ BASE = Path(__file__).parent
 
 
 class ControlEvidence(unittest.TestCase):
+    def test_real_shop_pair(self):
+        self.assertTrue(
+            accepted(json.loads((BASE / "evidence/shop-isolated.json").read_text()))
+        )
+
     def test_pair(self):
         rows = json.loads((BASE / "evidence/phase4.json").read_text())
         self.assertFalse(accepted(rows))
