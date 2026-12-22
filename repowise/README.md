@@ -1,4 +1,30 @@
-# RepoWise AI | Quick scan
+# RepoWise AI | Desktop audit
+
+On this laptop open **Start-RepoWise.cmd** in the repowise folder. For a new Windows checkout, run these commands from the repository root with 64-bit Python 3.12.10 including Tk.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r repowise\requirements-ui.txt
+.\.venv\Scripts\python.exe -B repowise\desktop.py
+```
+
+The launcher looks for .venv in the checkout, then the existing sibling .venv-repowise. The current laptop uses ReportLab 4.4.9 from its existing Codex Python runtime when absent from the venv. Install the UI requirements on standalone machines. For local AI use trusted [Phase 0 binaries and weights](../docs/repowise/PHASE_0.md). Select llama-completion.exe under Runtime and the local Qwen file under GGUF model. Selection lasts for the session. No API keys required.
+
+### Two-minute walkthrough
+
+1. Choose the checkout and run **Quick scan** with **Analyze repository**. Inspect the ranked warnings. Double-click a heatmap row to filter the list. Color intensity follows warning counts and saturates at four. Check Scope for omissions. Pause and resume between entries. Cancel discards unfinished work after the current operation returns.
+2. Choose **Load example** and **Scan + local AI**. Read the supplied issue aloud, including its operator hint. Press **Analyze repository**. Inspect the changed line and helper under Evidence. This is a guided example. [Earlier trials](PHASE_2.md) show what happened without that hint. No changes are applied.
+3. **Export PDF** to a new filename outside the selected repository. The summary omits filenames, prompts and code. The History tab shows up to 20 static scan summaries stored in local SQLite after scanning. Only counts, rule codes, version and time are retained there.
+
+AI mode targets one function. Double-clicking an eligible warning also requests one local review. A preview or abstention counts once toward unique files with a usable response. Other files remain unreviewed by AI. Use stationary, trusted local test trees until junction checks pass. No cloud provider is enabled.
+
+### Phase 3 verification · 22 December 2026
+
+At 1370d74 the checkout test counted 61 Python files, 255 functions, 4 potential bugs, 2 maintenance warnings, 76 skipped entries and zero scan errors. Heatmap rows, dashboard, scanner JSON and rendered PDF agreed. Counts depend on checkout contents. The shop scan counted two files, three functions and zero static findings. Two live CPU reviews reproduced the hinted line 5 preview in 8.668 and 6.617 seconds, including weight hashing. One file had no usable AI response. These runs reuse the same development input.
+
+All 14 tests and Ruff passed. Tests exercised the Tk event loop with simulated picker responses. The native dialogs and launcher still need a human walkthrough. A clean standalone install and physical disconnect remain unverified. The application is read-only. AI cancellation suppresses the result and can wait for the bounded subprocess to finish.
+
+## Quick scan CLI
 
 Run from the repository root on Windows with the [Phase 0 environment](../docs/repowise/PHASE_0.md). Only Python 3.12 and Ruff 0.11.12 are needed. No weights or provider credentials are used.
 

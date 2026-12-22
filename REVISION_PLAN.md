@@ -4,11 +4,18 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 3 conditional GO for Phase 4 isolation work. | [1370d74 desktop and walkthrough](repowise/README.md). Fourteen tests, lint, two live Qwen previews and PDF inspection. | Keep generated execution disabled until restricted validation works. |
 | 22 Dec 2026 | Phase 2 conditional GO for read-only Phase 3 interface. | [8a2a521 review and traces](repowise/PHASE_2.md). 12 tests and Ruff passed. Live llama.cpp CPU preview repeated. | Gate Ollama and learned search on live tests. Carry forward junction, disconnected operation and sandbox checks. |
 | 22 Dec 2026 | Required end-of-phase reviews adopted. | [Review procedure](docs/repowise/IMPLEMENTATION_PLAN.md#required-review-before-closing-each-phase) · [Retrospective](#phase-0-and-1-review). Seven tests and Ruff passed on f5e6afa. | Conditional GO for read-only Phase 2. Recheck the items below before dependent work. |
 | 22 Dec 2026 | RepoWise Phase 1 read-only scanner implemented. | [38d4ead and reproduction steps](repowise/README.md). Seven tests passed. Identical scans of 51 Python files and 201 functions in 1.701 and 1.679 seconds. Six warnings, zero scan errors, unchanged hashes. | Phase 2 per plan. Picker interaction, physical offline demo and restricted generated-code execution remain unverified. |
 | 21 Dec 2026 | Phase 0 local pilot, conditional GO for read-only scanner only. | [3280422](https://github.com/pisalaarti05/mtech-bug-fix-agent/commit/32804225b9e60b2a6ff9167e8f6bbba71d7e221e) · [Measurements and replay](docs/repowise/PHASE_0.md). All controls and reference rollback passed. Ruff 3/5. Qwen final 7/8 structured, 4.958 s median, one matching preview. | Confirm disconnected operation and restricted execution. No AI-generated code run, no scored study, no paid API or Colab. |
 | 21 Dec 2026 | Design and desktop preflight complete. No implementation, live API calls, model runs or guide approval. | Plan 2dd3a13 and assessment cdf1795. Local model server unavailable during preflight. | Phase 0 only when requested. Validate offline inference, fixture controls, resource use and rollback. Student runs Colab. No paid calls authorized. |
+
+## Phase 3 review
+
+Engineering review found a Windows SQLite handle left open after a scan. Explicit connection closure resolved it on replay. Verified cancellation, pause/resume, retained warnings, distinct file counts and no overwrite on PDF export. Used Tk in place of unavailable Streamlit and Plotly. Check the native dialogs and launcher before showing the guide. Keep live Ollama, physical offline operation and real junction handling unverified until tested. Validate a standalone install by Phase 7.
+
+Guide review reconciled six Ruff findings against the full scan and report. No claim of six actual defects or verified repairs. Student review reproduced the hinted preview twice. **Viva question — Why does the dashboard show one file without an AI response when both were scanned?** Ruff examined both files. Qwen reviewed one function using the second file as supporting evidence. Reading a helper does not establish that it was reviewed.
 
 ## Phase 2 review
 

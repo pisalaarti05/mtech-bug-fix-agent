@@ -27,7 +27,7 @@ Use the existing project on repowise-development. Keep existing experiments and 
 | src/repowise/scan and context | Traversal, AST symbols, Ruff JSON, retrieval and prompt limits |
 | src/repowise/providers | Common request and response contract, Ollama and OpenAI adapters |
 | src/repowise/validation | Diff restrictions, syntax, rescan, controlled tests and rollback |
-| src/repowise/ui and reports | Streamlit, Plotly, SQLite history and PDF export |
+| src/repowise/ui.py and reports.py | Tk desktop, interactive file heatmap, SQLite history and ReportLab PDF export. Phase 3 used installed Tk because Streamlit and Plotly were unavailable in the isolated environment. |
 | experiments and notebooks | Versioned manifests, local scoring, user-run Colab generation |
 | tests and examples | Unit tests, offline smoke tests and small original fixtures |
 | scripts | Windows setup, launch and diagnostic commands |
