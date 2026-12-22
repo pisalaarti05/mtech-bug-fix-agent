@@ -1,0 +1,10 @@
+{
+  "seed": 22122026,
+  "python": "3.12.10",
+  "ruff": "0.11.12",
+  "rules": "F821,F823,F601,F602,F811,B006,B012,B023,B032,F401,F841",
+  "batch_sha256": "f19a3f0487aba000e947677ce7f8e3ef0c821176bce67815125435488cb98d13",
+  "case_count": 70,
+  "checks": 214,
+  "reference_checks": 153
+}
