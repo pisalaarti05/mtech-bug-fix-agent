@@ -52,4 +52,17 @@ Run python -B -m study.extension report study/deep to verify hashes and reproduc
 
 Run python -B -m study.extension report with study/deep-schema or study/qwen-schema as its final argument to reproduce the counts. All 140 secondary attempts are separate from the 280 planned primary attempts. Parseability improved for both small models but Qwen lost its sole eligible preview. A schema cannot ensure a complete function or accurate diagnosis.
 
-Run Verify-Schema.cmd from repowise in the Windows desktop session with Docker Desktop running. It uses the reviewed payload digest and one isolated container per eligible proposal. Results are saved to private-phase6/schema-repairs.jsonl beside the checkout. Count any exceptions and failed checks as unsuccessful candidates. Docker errors require resolution before scoring. No claim of verified secondary repairs until the saved file is checked.
+Run Verify-Schema.cmd from repowise in the Windows desktop session with Docker Desktop running. It uses the reviewed payload digest and one isolated container per eligible proposal. Results are saved to private-phase6/schema-repairs.jsonl beside the checkout. Count any exceptions and failed checks as unsuccessful candidates. Docker errors require resolution before scoring.
+
+## Secondary Docker results
+
+On 22 December 2026 we checked all ten [Docker records](schema-repairs.jsonl) against the reviewed batch in [schema_trials.py](schema_trials.py). The case order, model, payload hashes, pinned image and check counts matched. Each repair had to pass every check.
+
+| Schema-constrained CPU model | Eligible patches | Passed among tested | Repaired defects |
+|---|---:|---:|---:|
+| DeepSeek-Coder 1.3B | 10 | 9/10 (90%) | 9/50 (18%) |
+| Qwen2.5-Coder 1.5B | 0 | No patches tested | 0/50 (0%) |
+
+The 20 clean controls are excluded from the repair denominator. DeepSeek passed 29 individual checks (P). All three checks for RW055 raised exceptions (E). Its replacement removed the seen parameter while still using it. Qwen produced parseable JSON for every case but no eligible patch.
+
+These exploratory results cover synthetic functions only. They measure behavior on the supplied checks. Keep them separate from the primary runs and from performance on public repositories. The primary DeepSeek 6.7B batch remains pending.
