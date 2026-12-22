@@ -30,6 +30,14 @@ def simulated(task):
 
 
 class Exchange(unittest.TestCase):
+    def test_recorded_colab(self):
+        root = ex.BASE / "evidence" / "colab"
+        rows = ex.load_results(
+            root / "repowise-results.jsonl", root / "repowise-manifest.json"
+        )
+        self.assertEqual([r["status"] for r in rows], ["preview"] * 3)
+        self.assertTrue(all(r["raw"].startswith("```json") for r in rows))
+
     def test_denied(self):
         send = Mock()
         p = recorded("shop")["evidence"]
@@ -58,6 +66,14 @@ class Exchange(unittest.TestCase):
                 return ex.load_results(f)
 
             self.assertEqual([r["status"] for r in load(rows)], ["invalid"] * 3)
+            raw = ex.load_results(ex.BASE / "evidence/colab/repowise-results.jsonl")[0][
+                "raw"
+            ]
+            for bad in (raw + " extra", raw + "\n" + raw, raw[:-3]):
+                self.assertEqual(
+                    load([rows[0] | dict(raw=bad), *rows[1:]])[0]["status"], "invalid"
+                )
+            load(rows)
             manifest = f.with_suffix(".json")
             meta = dict(
                 results_sha256=hashlib.sha256(f.read_bytes()).hexdigest(),

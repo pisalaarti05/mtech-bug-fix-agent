@@ -36,6 +36,16 @@ Use [Google Colab](https://colab.research.google.com/) and **File → Upload not
 
 On the laptop run the guided shop example, then **Compare → Import Colab** and select the complete results JSONL followed by the matching manifest JSON. Only the exact matching case appears. To see another variant copy its issue from the local traces into the issue field and run a fresh scan. Rows are validated as data, never executed. The desktop checks the file digest, batch, model revision and generation settings. Review GPU and package details separately. Checksums detect accidental mix-ups, not authenticity. GPU timings cover generation only and the notebook has no JSON grammar constraint. Keep these differences visible when comparing configurations.
 
+## Real import review, 22 December 2026
+
+The [results](evidence/colab/repowise-results.jsonl) matched the [manifest](evidence/colab/repowise-manifest.json) and final checkpoint. Qwen 7B NF4 on Tesla T4 took 8.8878, 3.4497 and 4.5255 seconds for generation in notebook order. All three responses identified line 5 and suggested adding the fee.
+
+Engineering review found 0/3 strict JSON responses. After inspecting this development run we allowed a single complete Markdown JSON block in the Colab importer. All three now pass preview validation. Raw text remains unchanged. Regression tests reject trailing prose, multiple blocks and truncation.
+
+Guide review counts one example with three prompts. Keep it outside the evaluation. Record raw format compliance separately and use the same parsing policy across study models. Docker access was denied, so no isolated execution claim follows.
+
+For the viva, explain why a preview can pass without a verified repair. The parser checks the structure and syntax. Only an isolated test run can establish behaviour on the specified inputs.
+
 ## Review at 7f30a03
 
 **Engineering.** The live UI retry ran 1.5B in 6.871 s then 0.5B in 2.903 s with the scanner blocked on retry. Inputs matched. Added row checksums after review and reran all 26 tests plus lint. Import tests used simulated results. Notebook syntax and embedded inputs were checked locally without executing cells. No paid calls. Remote preview is limited to approved examples. Mock consent, credential and budget checks do not constitute a live provider. No credentials are read. Ollama remains unavailable.

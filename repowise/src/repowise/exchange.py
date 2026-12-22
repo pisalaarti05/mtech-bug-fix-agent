@@ -138,7 +138,10 @@ def load_results(path, manifest=None):
         status = "incomplete"
         if row["stop"] == "eos":
             try:
-                status = validate(json.loads(row["raw"]), p["target"])
+                    raw = row["raw"].strip()
+                    block = re.fullmatch(r"```json\r?\n(.*?)\r?\n```", raw, re.S)
+                    answer = json.loads(block[1] if block else raw)
+                    status = validate(answer, p["target"])
             except (SyntaxError, TypeError, ValueError, RecursionError):
                 status = "invalid"
         result.append(
