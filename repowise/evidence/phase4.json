@@ -1,0 +1,114 @@
+{
+  "recorded_hinted_preview": {
+    "original": "3ddf4236b48efa10d80b63dd23ee85b746d6ffa672130e1d310cd61957cabf7e",
+    "candidate": "2d43d0da1b298a77fd2cf5aed7204966eaf1b0975bf71bd1fdfa28e82d9c61b6",
+    "syntax": "passed",
+    "python_tests": {
+      "status": "unavailable"
+    },
+    "rules_before": [],
+    "rules_after": [],
+    "cases": [
+      [
+        0,
+        40
+      ],
+      [
+        100,
+        140
+      ],
+      [
+        499,
+        539
+      ],
+      [
+        500,
+        500
+      ],
+      [
+        501,
+        501
+      ]
+    ],
+    "baseline": {
+      "operator": "Sub",
+      "values": [
+        -40,
+        60,
+        459,
+        500,
+        501
+      ],
+      "passed": 2
+    },
+    "candidate_checks": {
+      "operator": "Add",
+      "values": [
+        40,
+        140,
+        539,
+        500,
+        501
+      ],
+      "passed": 5
+    },
+    "rollback": "byte-identical",
+    "original_unchanged": true
+  },
+  "authored_negative_control": {
+    "original": "3ddf4236b48efa10d80b63dd23ee85b746d6ffa672130e1d310cd61957cabf7e",
+    "candidate": "1dbe30c6d969c8facb56fa552cda6750d5fdcef5c884220b951951f37516971a",
+    "syntax": "passed",
+    "python_tests": {
+      "status": "unavailable"
+    },
+    "rules_before": [],
+    "rules_after": [],
+    "cases": [
+      [
+        0,
+        40
+      ],
+      [
+        100,
+        140
+      ],
+      [
+        499,
+        539
+      ],
+      [
+        500,
+        500
+      ],
+      [
+        501,
+        501
+      ]
+    ],
+    "baseline": {
+      "operator": "Sub",
+      "values": [
+        -40,
+        60,
+        459,
+        500,
+        501
+      ],
+      "passed": 2
+    },
+    "candidate_checks": {
+      "operator": "Mult",
+      "values": [
+        0,
+        4000,
+        19960,
+        0,
+        0
+      ],
+      "passed": 0
+    },
+    "rollback": "byte-identical",
+    "original_unchanged": true
+  }
+}

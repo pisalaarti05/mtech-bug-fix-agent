@@ -10,6 +10,7 @@ from .scan import scan
 from .context import packet
 from .providers import review
 from .reports import summary, remember, export
+from .validation import prepare, trial
 
 BASE = Path(__file__).resolve().parents[2]
 DEMO = BASE / "examples/shop"
@@ -193,7 +194,7 @@ class App(tk.Tk):
                 self.pause_btn = b
         label(
             self,
-            "¹ Files without a usable AI response. AI reviews one function at a time. All previews are unverified.",
+            "¹ Files without a usable AI response. Only passing isolated Python tests count as verified for a fixture.",
             9,
             GRAY,
         ).pack(side="bottom", fill="x", padx=22, pady=5)
@@ -240,8 +241,23 @@ class App(tk.Tk):
         )
         self.explain.config(wraplength=840, justify="left")
         self.explain.pack(fill="x", padx=14, pady=6)
+        controls = tk.Frame(page, bg="white")
+        controls.pack(fill="x", padx=12)
+        self.approve = button(
+            controls, "Approve copy check + rollback", self.check_copy, True
+        )
+        self.approve.pack(side="left")
+        self.isolated = tk.BooleanVar(value=False)
+        tk.Checkbutton(
+            controls,
+            text="Try Docker tests for approved shop fixture",
+            variable=self.isolated,
+            bg="white",
+        ).pack(side="left", padx=6)
+        self.outcome = label(page, "", 10, TEAL, True)
+        self.outcome.pack(fill="x", padx=14)
         self.left = box(page, "Original")
-        self.right = box(page, "Suggested   /   not applied")
+        self.right = box(page, "Suggested   /   original protected")
         self.detail = box(
             tab("Evidence"), "Latest request and response   /   local only"
         )
@@ -291,6 +307,8 @@ class App(tk.Tk):
         self.refresh()
         self.report = None
         self.reviews = []
+        self.approve.config(state="disabled")
+        self.outcome.config(text="")
         for tree in self.tables:
             tree.delete(*tree.get_children())
         for card in self.cards:
@@ -388,6 +406,9 @@ class App(tk.Tk):
         try:
             for _ in range(250):
                 kind, data = self.events.get_nowait()
+                if kind == "validation":
+                    self.checked(data)
+                    continue
                 if kind == "done":
                     self.busy = False
                     self.pause_btn.config(text="Pause")
@@ -434,6 +455,7 @@ class App(tk.Tk):
                     if kind == "answer":
                         self.display(*data)
                     if kind == "error":
+                        self.outcome.config(text="")
                         self.status.config(text="Stopped   /   " + data)
         except queue.Empty:
             pass
@@ -506,6 +528,21 @@ class App(tk.Tk):
             self.paths[i] = f["path"]
 
     def display(self, p, r):
+        self.outcome.config(text="")
+        self.approve.config(state="disabled")
+        if r["status"] == "preview":
+            try:
+                prepare(self.root, self.report, p, r)
+                self.approve.config(state="normal")
+            except (
+                ValueError,
+                OSError,
+                SyntaxError,
+                KeyError,
+                TypeError,
+                RecursionError,
+            ):
+                r = dict(r, status="rejected")
         self.reviews.append((p, r))
         self.metrics()
         a = r.get("answer")
@@ -534,6 +571,55 @@ class App(tk.Tk):
         )
         self.tabs.select(2)
         self.status.config(text="Review finished   /   static findings retained")
+
+    def check_copy(self):
+        if self.busy or not self.reviews:
+            return
+        p, r = self.reviews[-1]
+        if r["status"] != "preview" or "validation" in r:
+            return
+        self.approve.config(state="disabled")
+        self.outcome.config(text="Checking disposable copy…")
+        self.busy = True
+        self.scanning = False
+        self.stop = threading.Event()
+        self.gate = threading.Event()
+        docker = (
+            Path.home()
+            / "AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
+            if self.isolated.get()
+            else None
+        )
+
+        def run():
+            try:
+                data = trial(self.root, self.report, p, r, approved=True, docker=docker)
+                self.events.put(("validation", data))
+            except Exception as exc:
+                self.events.put(
+                    ("error", "Copy check blocked. Rescan. " + str(exc)[:48])
+                )
+            finally:
+                self.events.put(("done", None))
+
+        threading.Thread(target=run, daemon=True).start()
+
+    def checked(self, data):
+        p, r = self.reviews[-1]
+        r["validation"] = data
+        tests = data["python_tests"]["status"]
+        r["verified"] = tests == "passed"
+        details = f"Ruff {len(data['rules_before'])} → {len(data['rules_after'])}"
+        if "candidate_checks" in data:
+            details += f"   |   Arithmetic {data['baseline']['passed']}/5 → {data['candidate_checks']['passed']}/5"
+        self.outcome.config(
+            text=details + f"   |   Python tests: {tests}   |   Copy restored"
+        )
+        self.status.config(text="Original unchanged   /   See Evidence for details")
+        show(
+            self.detail,
+            json.dumps(dict(evidence=p, response=r), indent=2, ensure_ascii=False),
+        )
 
     def save(self):
         if not self.report or self.busy:

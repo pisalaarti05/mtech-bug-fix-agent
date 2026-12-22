@@ -20,6 +20,11 @@ def summary(report, reviews):
         bugs=sum(h["category"] == "potential_bug" for h in hits),
         attempted=len(reviews),
         previews=sum(r["status"] == "preview" for p, r in reviews),
+        copies=sum("validation" in r for p, r in reviews),
+        passed=sum(
+            r.get("validation", {}).get("python_tests", {}).get("status") == "passed"
+            for p, r in reviews
+        ),
         untouched=report["summary"]["scanned"] - len(considered),
         ruff=report["ruff"],
     )
@@ -119,7 +124,7 @@ def draw(s, stream):
     label(
         40,
         235 + offset,
-        f"Requests  {s['attempted']}   /   Unverified previews  {s['previews']}   /   Files without a usable response  {s['untouched']}",
+        f"Requests  {s['attempted']}   /   Previews  {s['previews']}   /   Files without a usable response  {s['untouched']}",
     )
     label(
         40,
@@ -144,11 +149,18 @@ def draw(s, stream):
         )
         c.setFillColor("#ECF5F4")
     c.rect(40, 94, 515, 80, stroke=0, fill=1)
-    label(55, 148, "Review before acting", 11, teal, True)
+    label(
+        55,
+        148,
+        f"Copy checks  {s.get('copies', 0)}   /   Isolated Python test suites passed  {s.get('passed', 0)}",
+        11,
+        teal,
+        True,
+    )
     label(
         55,
         125,
-        "Findings require inspection. No suggested code was executed or applied.",
+        "Original files are unchanged. Arithmetic checks alone do not verify Python repairs.",
         10,
     )
     label(

@@ -62,6 +62,11 @@ class Desktop(unittest.TestCase):
                 s = summary(app.report, app.reviews)
                 self.assertEqual((s["untouched"], s["previews"]), (1, 2))
                 self.assertTrue(app.right.tag_ranges("change"))
+                app.approve.invoke()
+                self.settle(app)
+                self.assertIn("5/5", app.outcome["text"])
+                self.assertIn("Copy restored", app.outcome["text"])
+                self.assertFalse(app.reviews[-1][1]["verified"])
                 self.assertEqual(len(remember(app.db, s)), 3)
                 self.assertNotIn(b"orders.py", app.db.read_bytes())
             finally:
