@@ -4,10 +4,17 @@
 
 | Date | Status | Evidence | Next step |
 |---|---|---|---|
+| 22 Dec 2026 | Phase 2 conditional GO for read-only Phase 3 interface. | [8a2a521 review and traces](repowise/PHASE_2.md). 12 tests and Ruff passed. Live llama.cpp CPU preview repeated. | Gate Ollama and learned search on live tests. Carry forward junction, disconnected operation and sandbox checks. |
 | 22 Dec 2026 | Required end-of-phase reviews adopted. | [Review procedure](docs/repowise/IMPLEMENTATION_PLAN.md#required-review-before-closing-each-phase) · [Retrospective](#phase-0-and-1-review). Seven tests and Ruff passed on f5e6afa. | Conditional GO for read-only Phase 2. Recheck the items below before dependent work. |
 | 22 Dec 2026 | RepoWise Phase 1 read-only scanner implemented. | [38d4ead and reproduction steps](repowise/README.md). Seven tests passed. Identical scans of 51 Python files and 201 functions in 1.701 and 1.679 seconds. Six warnings, zero scan errors, unchanged hashes. | Phase 2 per plan. Picker interaction, physical offline demo and restricted generated-code execution remain unverified. |
 | 21 Dec 2026 | Phase 0 local pilot, conditional GO for read-only scanner only. | [3280422](https://github.com/pisalaarti05/mtech-bug-fix-agent/commit/32804225b9e60b2a6ff9167e8f6bbba71d7e221e) · [Measurements and replay](docs/repowise/PHASE_0.md). All controls and reference rollback passed. Ruff 3/5. Qwen final 7/8 structured, 4.958 s median, one matching preview. | Confirm disconnected operation and restricted execution. No AI-generated code run, no scored study, no paid API or Colab. |
 | 21 Dec 2026 | Design and desktop preflight complete. No implementation, live API calls, model runs or guide approval. | Plan 2dd3a13 and assessment cdf1795. Local model server unavailable during preflight. | Phase 0 only when requested. Validate offline inference, fixture controls, resource use and rollback. Student runs Colab. No paid calls authorized. |
+
+## Phase 2 review
+
+Engineering review at 8a2a521 covered stale inputs, rejection paths, model availability and repeatability. Added local executable and weight checks, rejected invalid embedding norms and pinned fixture line endings. Retested all 12 tests and replayed the hinted case in 8.194 s. The real Windows junction check was denied. Use the controlled demo until verified. Keep Ollama choices disabled pending live checks in Phase 3. Require isolated execution before Phase 4 generated tests.
+
+Guide review found that one cross-file example supports issue-guided review, with two missed diagnoses and one correct hinted preview under the revised prompt. It cannot establish autonomous detection or model accuracy. Student walkthrough reproduced the preview. **Viva question — What did retrieval contribute?** It displayed the fee calculation beside the order function. The model still needed a function and operator hint, so a controlled comparison would be needed to measure the benefit.
 
 ## Phase 0 and 1 review
 
