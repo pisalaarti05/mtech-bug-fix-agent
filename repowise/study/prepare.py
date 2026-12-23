@@ -15,7 +15,9 @@ from pathlib import Path
 from study.cases import CASES
 from examples.controls import CASES as PILOT
 from src.repowise.scan import scan
-from src.repowise.context import canonical, packet
+from src.repowise.context import canonical, packet as _packet
+from functools import partial
+packet = partial(_packet, legacy=True)
 from src.repowise.providers import render, SYSTEM
 
 BASE = Path(__file__).resolve().parent

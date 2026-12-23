@@ -29,7 +29,7 @@ def inspect_row(row, source):
         return "invalid", "invalid_json"
     target = dict(start=1, end=len(source.splitlines()), source=source)
     try:
-        status = validate(obj, target)
+        status = validate(obj, target, legacy=True)
     except (ValueError, TypeError, SyntaxError, RecursionError, OverflowError):
         status = "invalid"
     return status, "fenced_json" if block else "plain_json"

@@ -8,6 +8,7 @@ from pathlib import Path
 from .context import digest, canonical
 from .providers import validate, render, SYSTEM
 from .validation import read_source
+from .agents import TEAM_SYSTEM
 
 BASE = Path(__file__).resolve().parents[2]
 BATCH = "502ae548194b7357d5e7dd00c2921115f8e5e779e9b7466765fb53765de14d12"
@@ -31,11 +32,7 @@ def export(path):
 
 
 def same_input(root, p, r):
-    if (r["input_sha256"], r["system"], r["prompt"]) != (
-        checksum(p),
-        SYSTEM,
-        render(p),
-    ):
+    if (r["input_sha256"], r["prompt"]) != (checksum(p), render(p)) or r["system"] not in (SYSTEM, TEAM_SYSTEM):
         raise ValueError("review settings changed")
     for item in [p["target"], *p["definitions"]]:
         read_source(root, item)
@@ -193,11 +190,11 @@ def load_results(path, manifest=None):
 def comparison(p, reviews, imports):
     key = checksum(p)
     rows = [
-        dict(r, source="Local")
+        dict(r, source="Local team" if r.get("system") == TEAM_SYSTEM else "Local")
         for packet, r in reviews
         if checksum(packet) == key
         and r["input_sha256"] == key
         and r["prompt"] == render(p)
-        and r["system"] == SYSTEM
+        and r["system"] in (SYSTEM, TEAM_SYSTEM)
     ]
     return rows + [r for r in imports if r["input_sha256"] == key]

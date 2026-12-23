@@ -1,6 +1,7 @@
 """Local issue ranking and bounded evidence. No imports from the selected repo."""
 
 import ast
+import builtins
 import hashlib
 import io
 import json
@@ -110,7 +111,9 @@ def inventory(root, report):
     return items
 
 
-def packet(root, report, issue="", finding=None, embed=None):
+def packet(root, report, issue="", finding=None, embed=None, *, legacy=False, extended=False):
+    budget = 6500 if extended else 1450
+    helper_budget = 6400 if extended else 1350
     items = inventory(root, report)
     if finding:
         choices = [i for i in items if any(w["id"] == finding for w in i["warnings"])]
@@ -148,6 +151,8 @@ def packet(root, report, issue="", finding=None, embed=None):
             if i["name"] == name
             and (i["path"], i["start"]) != (target["path"], target["start"])
         ]
+        if not legacy and not matches and name in vars(builtins):
+            continue
         if len(matches) != 1:
             result["missing"].append(name + ": unresolved or ambiguous")
         elif (
@@ -157,11 +162,11 @@ def packet(root, report, issue="", finding=None, embed=None):
                     result | {"definitions": result["definitions"] + matches}
                 ).encode()
             )
-            > 1350
+            > helper_budget
         ):
             result["missing"].append(name + ": budget")
         else:
             result["definitions"].extend(matches)
-    if len(canonical(result).encode()) > 1450:
-        raise ValueError("context exceeds pilot budget")
+    if len(canonical(result).encode()) > budget:
+        raise ValueError("context exceeds selected review budget")
     return result

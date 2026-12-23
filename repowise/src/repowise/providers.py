@@ -87,7 +87,26 @@ def embeddings(name, texts):
     return normalized
 
 
-def validate(a, t):
+def interface(fn):
+    args = fn.args
+
+    def argument(arg):
+        return ast.dump(arg) if arg else None
+
+    return (
+        tuple(map(argument, args.posonlyargs)),
+        tuple(map(argument, args.args)),
+        argument(args.vararg),
+        tuple(map(argument, args.kwonlyargs)),
+        argument(args.kwarg),
+        len(args.defaults),
+        tuple(x is None for x in args.kw_defaults),
+        argument(fn.returns),
+        tuple(map(ast.dump, fn.decorator_list)),
+    )
+
+
+def validate(a, t, *, legacy=False):
     if (
         not isinstance(a, dict)
         or set(a) != set(FIELDS)
@@ -109,6 +128,7 @@ def validate(a, t):
         len(after.body) != 1
         or type(after.body[0]) is not type(before)
         or after.body[0].name != before.name
+        or (not legacy and interface(after.body[0]) != interface(before))
         or ast.dump(after.body[0]) == ast.dump(before)
     ):
         return "rejected"

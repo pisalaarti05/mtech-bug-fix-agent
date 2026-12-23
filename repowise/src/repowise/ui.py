@@ -9,6 +9,7 @@ from tkinter import ttk, filedialog
 from .scan import scan
 from .context import packet
 from .providers import review
+from .agents import review_team, TEAM_SYSTEM
 from .reports import summary, remember, export
 from .validation import prepare, trial
 from . import exchange
@@ -148,8 +149,8 @@ class App(tk.Tk):
             bar,
             textvariable=self.mode,
             state="readonly",
-            width=16,
-            values=["Quick scan", "Scan + local AI"],
+            width=20,
+            values=["Quick scan", "Scan + local AI", "Scan + agent team"],
         ).pack(side="right", padx=8)
         bar = row("white")
         label(bar, "Issue", 10, GRAY, True).pack(side="left", padx=6)
@@ -238,7 +239,7 @@ class App(tk.Tk):
         self.tables[1].bind("<Double-1>", self.filter)
         page = tab("AI review")
         self.explain = label(
-            page, "Choose Scan + local AI to review an issue.", 10, NAVY, True
+            page, "Choose Scan + local AI or Scan + agent team to review an issue.", 10, NAVY, True
         )
         self.explain.config(wraplength=840, justify="left")
         self.explain.pack(fill="x", padx=14, pady=6)
@@ -262,6 +263,7 @@ class App(tk.Tk):
         self.detail = box(
             tab("Evidence"), "Latest request and response   /   local only"
         )
+        self.agent_trace = box(tab("Agent trace"), "Agent decisions / local / not test verification")
         self.scope = box(tab("Scope"), "Excluded entries and scan errors")
         self.history = box(tab("History"), "Recent scans   /   counts only, UTC")
         self.imports = []
@@ -336,9 +338,9 @@ class App(tk.Tk):
             tree.delete(*tree.get_children())
         for card in self.cards:
             card.config(text="—")
-        for t in [self.detail, self.left, self.right, self.scope]:
+        for t in [self.detail, self.left, self.right, self.scope, self.agent_trace]:
             show(t, "")
-        self.explain.config(text="Choose Scan + local AI to review an issue.")
+        self.explain.config(text="Choose Scan + local AI or Scan + agent team to review an issue.")
         self.status.config(text="Ready   /   Choose a scan mode")
         self.tabs.select(0)
 
@@ -383,7 +385,7 @@ class App(tk.Tk):
         except (ValueError, OSError):
             self.status.config(text="Evidence changed. Run a new scan.")
             return
-        self.analyze(reuse=p)
+        self.analyze(reuse=p, team_override=r.get("mode") == "multi-agent")
 
     def compare(self):
         if not self.reviews:
@@ -486,10 +488,11 @@ class App(tk.Tk):
                 "Remote access blocked. Only fixed development examples are eligible.",
             )
 
-    def analyze(self, finding=None, reuse=None):
+    def analyze(self, finding=None, reuse=None, team_override=None):
         if self.busy:
             return
-        use_ai = bool(reuse or finding) or self.mode.get() == "Scan + local AI"
+        team = self.mode.get() == "Scan + agent team" if team_override is None else team_override
+        use_ai = bool(reuse or finding) or team or self.mode.get() == "Scan + local AI"
         issue = reuse["issue"] if reuse else self.issue.get().strip()
         if use_ai and (
             not self.model.is_file()
@@ -526,10 +529,15 @@ class App(tk.Tk):
                     if self.stop.is_set():
                         return
                     self.events.put(("ai", None))
-                    p = reuse or packet(self.root, report, issue, finding)
+                    p = reuse or packet(self.root, report, issue, finding, extended=team)
                     if self.stop.is_set():
                         return
-                    self.events.put(("answer", (p, review(p, self.model, self.exe))))
+                    if team:
+                        r = review_team(p, self.model, self.exe, cancelled=self.stop.is_set,
+                                        progress=lambda stage: self.events.put(("agent", stage)))
+                    else:
+                        r = review(p, self.model, self.exe)
+                    self.events.put(("answer", (p, r)))
                     if reuse:
                         self.events.put(("compare", None))
             except InterruptedError:
@@ -591,6 +599,8 @@ class App(tk.Tk):
                     if kind == "ai":
                         self.scanning = False
                         self.status.config(text="Reviewing one function locally…")
+                    if kind == "agent":
+                        self.status.config(text="Agent team: " + data)
                     if kind == "answer":
                         self.display(*data)
                     if kind == "compare":
@@ -685,10 +695,19 @@ class App(tk.Tk):
             ):
                 r = dict(r, status="rejected")
         self.reviews.append((p, r))
+        if r.get("system") == TEAM_SYSTEM:
+            lines = ["Agent team / " + r["status"], r.get("team_reason", ""),
+                     "No generated code executed. Approve only for a disposable-copy check."]
+            for stage in r.get("agents", []):
+                lines.extend(["", f"{stage['agent']} | {stage.get('status')} | {stage.get('seconds', 0)} s",
+                              json.dumps(stage.get("answer", stage.get("error", "No usable answer")), indent=2, ensure_ascii=False)])
+            show(self.agent_trace, "\n".join(lines))
+        else:
+            show(self.agent_trace, "Single-agent review. Select Scan + agent team for the role-based workflow.")
         self.compare()
         self.metrics()
         a = r.get("answer")
-        reason = a.get("reason", "") if isinstance(a, dict) else ""
+        reason = a.get("reason", "") if isinstance(a, dict) else r.get("team_reason", "")
         self.explain.config(
             text=f"{p['target']['path']}   /   {r['status']}   /   {r['seconds']} s\\n{str(reason)[:220]}"
         )
@@ -712,7 +731,7 @@ class App(tk.Tk):
             json.dumps(dict(evidence=p, response=r), indent=2, ensure_ascii=False),
         )
         self.tabs.select(2)
-        self.status.config(text="Review finished   /   static findings retained")
+        self.status.config(text="Team review finished / no tests run" if r.get("mode") == "multi-agent" else "Review finished   /   static findings retained")
 
     def check_copy(self):
         if self.busy or not self.reviews:
